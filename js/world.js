@@ -64,11 +64,8 @@
   // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
     "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4",
-    "lobby->all-artists": "assets/video/trans-lobby-to-session.mp4",
     "lobby->legacy-hall": "assets/video/trans-lobby-to-legacy.mp4",
-    "lobby->merch-boutique": "assets/video/trans-lobby-to-merch.mp4",
-    "lobby->vinyl-shop": "assets/video/trans-lobby-to-vinyl.mp4",
-    "lobby->label-services": "assets/video/trans-lobby-to-services.mp4"
+    "lobby->merch-boutique": "assets/video/trans-lobby-to-merch.mp4"
   };
 
   const INTRO_BEATS = [
@@ -1159,7 +1156,7 @@
 
     vid.addEventListener("ended", () => closeLayer(false), { once: true });
     vid.addEventListener("error", () => closeLayer(false), { once: true });
-    const safetyTimer = setTimeout(() => closeLayer(false), 6200);
+    const safetyTimer = setTimeout(() => closeLayer(false), 8200);
   }
 
   function playCameraMove(targetSceneId, opts) {
@@ -1177,16 +1174,19 @@
     const fy = activeHs ? Math.round(activeHs.y * 100) : 50;
     const isBack = !!(opts && opts.back);
 
+    const fromLobby = !isBack && state.scene === "lobby";
     cameraEl.style.transformOrigin = fx + "% " + fy + "%";
     cameraEl.classList.add("is-dolly-in");
-    cameraEl.style.transform = isBack ? "scale(0.955)" : "scale(1.14)";
+    cameraEl.style.transform = isBack ? "scale(0.955)" : (fromLobby ? "scale(1.32)" : "scale(1.14)");
+    if (fromLobby) cameraEl.style.opacity = "0.86";
 
     activeCameraTimer = setTimeout(() => {
       activeCameraTimer = null;
       commitScene(targetSceneId, opts);
       cameraEl.style.transition = "none";
       cameraEl.style.transformOrigin = "50% 50%";
-      cameraEl.style.transform = isBack ? "scale(1.05)" : "scale(0.97)";
+      cameraEl.style.transform = isBack ? "scale(1.04)" : "scale(0.985)";
+      cameraEl.style.opacity = "1";
       void cameraEl.offsetWidth;
       cameraEl.style.transition = "";
       cameraEl.classList.remove("is-dolly-in");
@@ -1194,7 +1194,7 @@
       state.transitioning = false;
       state.transitionTarget = null;
       stage.classList.remove("is-transitioning");
-    }, 300);
+    }, fromLobby ? 460 : 300);
   }
 
   function go(sceneId, opts) {

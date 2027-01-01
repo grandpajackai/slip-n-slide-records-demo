@@ -346,21 +346,21 @@ window.SNS_DATA = {
       video: "assets/video/lobby.mp4",
       eyebrow: "ERA II · SLIP-N-SLIDE HEADQUARTERS · MIAMI",
       title: "Home of the Hits Lobby",
-      note: "Ted welcomes you inside. Step directly through any arched doorway into the 305 Session, Legacy Hall, Official Merch Boutique, Vinyl Room, or Ted's Label-in-a-Box.",
-      hint: "Select any real doorway in the lobby to glide directly inside",
+      note: "Step through any arched doorway into the 305 Session, Legacy Hall, Merch Boutique, Vinyl Room, or Ted's Label-in-a-Box.",
+      hint: "Select any doorway to glide inside",
       links: [
-        { label: "The 305 Session", go: "all-artists" },
-        { label: "TNT: Trick & Trina", short: "TNT Duo", go: "artist-tnt" },
+        { label: "305 Session", go: "all-artists" },
+        { label: "Legacy Hall", go: "legacy-hall" },
         { label: "Merch Boutique", short: "Merch", go: "merch-boutique" },
         { label: "Vinyl Room", short: "Vinyl", go: "vinyl-shop" },
         { label: "Label-in-a-Box", go: "label-services" }
       ],
       hotspots: [
-        { id: "desk-services", x: 0.12, y: 0.65, label: "Label-in-a-Box", short: "Command", kind: "door", go: "label-services" },
-        { id: "door-session", x: 0.23, y: 0.48, label: "The 305 Session", short: "305 Session", kind: "door", go: "all-artists" },
-        { id: "door-legacy", x: 0.34, y: 0.48, label: "Legacy Hall", short: "Legacy", kind: "door", go: "legacy-hall" },
-        { id: "door-merch", x: 0.65, y: 0.48, label: "Merch Boutique", short: "Merch", kind: "door", go: "merch-boutique" },
-        { id: "door-vinyl", x: 0.77, y: 0.48, label: "Vinyl Room", short: "Vinyl", kind: "door", go: "vinyl-shop" }
+        { id: "desk-services", x: 0.12, y: 0.54, label: "Label-in-a-Box", short: "Command", kind: "door", go: "label-services" },
+        { id: "door-session", x: 0.225, y: 0.46, label: "The 305 Session", short: "305 Session", kind: "door", go: "all-artists" },
+        { id: "door-legacy", x: 0.305, y: 0.46, label: "Legacy Hall", short: "Legacy", kind: "door", go: "legacy-hall" },
+        { id: "door-merch", x: 0.695, y: 0.46, label: "Merch Boutique", short: "Merch", kind: "door", go: "merch-boutique" },
+        { id: "door-vinyl", x: 0.775, y: 0.46, label: "Vinyl Room", short: "Vinyl", kind: "door", go: "vinyl-shop" }
       ]
     },
 
@@ -380,7 +380,7 @@ window.SNS_DATA = {
       ],
       hotspots: [
         {
-          id: "grp-trina", x: 0.08, y: 0.48, mobileFocus: 0.12, picker: "Trina", label: "Trina · Artist", short: "Trina", kind: "door", go: "artist-trina",
+          id: "grp-trina", x: 0.08, y: 0.46, mobileFocus: 0.12, picker: "Trina", label: "Trina", short: "Trina", kind: "door", go: "artist-trina",
           eyebrow: "SIGNED ARTIST · DIAMOND PRINCESS",
           title: "Trina",
           note: "Miami's Diamond Princess beneath the gold plaques. Active founding royalty alongside Trick Daddy.",
@@ -390,7 +390,7 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-trick", x: 0.23, y: 0.48, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy · Artist", short: "Trick Daddy", kind: "door", go: "artist-trick",
+          id: "grp-trick", x: 0.24, y: 0.46, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy", short: "Trick Daddy", kind: "door", go: "artist-trick",
           eyebrow: "SIGNED ARTIST · FOUNDING PILLAR",
           title: "Trick Daddy",
           note: "Writing verses beside his 1994 gold mic. The first artist Ted Lucas signed and the OG voice of Liberty City.",
@@ -400,35 +400,35 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-babii", x: 0.39, y: 0.42, mobileFocus: 0.39, picker: "Babii J", label: "Babii J · Artist", short: "Babii J", kind: "station",
+          id: "grp-babii", x: 0.39, y: 0.40, mobileFocus: 0.39, picker: "Babii J", label: "Babii J", short: "Babii J", kind: "door", go: "artist-babiij",
           eyebrow: "SIGNED ARTIST · PANAMA CITY, FL",
           title: "Babii J",
           note: "Signed Slip-N-Slide rapper out of Glenwood, Panama City, FL. Opened for Yung Bleu and Kevin Gates; collaborated with Lil Baby and Fredo Bang.",
           links: [{ label: "Fly to Babii J's Glenwood Block →", go: "artist-babiij" }]
         },
         {
-          id: "lead-tyte", x: 0.53, y: 0.52, mobileFocus: 0.53, picker: "TYTE", label: "TYTE · Artist Lead", short: "TYTE", kind: "lead",
+          id: "lead-tyte", x: 0.54, y: 0.50, mobileFocus: 0.54, picker: "TYTE", label: "TYTE · Lead", short: "TYTE", kind: "lead", go: "artist-tyte",
           eyebrow: "SIGNED ARTIST · BREAKOUT LEAD",
           title: "TYTE",
           note: "Leading Slip-N-Slide's modern wave at the SSL console behind his breakout single 'Major.'",
           links: [{ label: "Fly to TYTE's Brickell Control Room →", go: "artist-tyte" }]
         },
         {
-          id: "grp-teenear", x: 0.64, y: 0.46, mobileFocus: 0.65, picker: "Teenear", label: "Teenear · Artist", short: "Teenear", kind: "door", go: "artist-teenear",
-          eyebrow: "SIGNED ARTIST · R&B",
-          title: "Teenear",
-          note: "Seated at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide alongside records with Lil Baby and Wale.",
-          links: [{ label: "Fly to Teenear's Conservatory →", go: "artist-teenear" }]
-        },
-        {
-          id: "grp-sebastian", x: 0.74, y: 0.44, mobileFocus: 0.75, picker: "Sebastian", label: "Sebastian Mikael · Artist", short: "Sebastian", kind: "door", go: "artist-sebastian",
+          id: "grp-sebastian", x: 0.65, y: 0.39, mobileFocus: 0.65, picker: "Sebastian", label: "Sebastian Mikael", short: "Sebastian", kind: "door", go: "artist-sebastian",
           eyebrow: "SIGNED ARTIST · R&B / SOUL",
           title: "Sebastian Mikael",
           note: "Stockholm-born, Miami-backed singer-songwriter and guitarist bringing warm analog soul to the Slip-N-Slide roster.",
           links: [{ label: "Fly to Sebastian's Analog Loft →", go: "artist-sebastian" }]
         },
         {
-          id: "grp-mike", x: 0.90, y: 0.36, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff · Artist", short: "Mike Smiff", kind: "door", go: "artist-mike",
+          id: "grp-teenear", x: 0.75, y: 0.43, mobileFocus: 0.75, picker: "Teenear", label: "Teenear", short: "Teenear", kind: "door", go: "artist-teenear",
+          eyebrow: "SIGNED ARTIST · R&B",
+          title: "Teenear",
+          note: "Seated at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide alongside records with Lil Baby and Wale.",
+          links: [{ label: "Fly to Teenear's Conservatory →", go: "artist-teenear" }]
+        },
+        {
+          id: "grp-mike", x: 0.90, y: 0.34, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff", short: "Mike Smiff", kind: "door", go: "artist-mike",
           eyebrow: "SIGNED ARTIST · SOUTH MIAMI",
           title: "Mike Smiff",
           note: "The Voice of the Voiceless. Known for 'Chase Dis Money,' 'All Gas No Brakes Vol. 3,' and 'Paradise' with Trick Daddy and Trina.",
@@ -530,50 +530,54 @@ window.SNS_DATA = {
       video: "assets/video/label-services.mp4",
       eyebrow: "EXECUTIVE COMMAND CENTER · LABEL-IN-A-BOX FOR TED LUCAS",
       title: "Built to Scale the Next 30 Years",
-      note: "From a 1994 trunk hustle to a modern digital empire. Tap each pillar on Ted's command table to see the full Gil Marketing Label-in-a-Box operating system.",
-      hint: "Tap each station to inspect the six Label-in-a-Box growth pillars",
+      note: "From a 1994 trunk hustle to a modern digital empire. Select any growth pillar below to inspect the Gil Marketing Label-in-a-Box operating system.",
+      hint: "Select any pillar below to inspect the Label-in-a-Box system",
       links: [
-        { label: "Visit Official Merch Boutique →", go: "merch-boutique" },
-        { label: "The 305 Session", go: "all-artists" }
+        { label: "1 · 3D Worlds", focus: "svc-worlds" },
+        { label: "2 · Clipping", focus: "svc-clipping" },
+        { label: "3 · Merch", focus: "svc-merch" },
+        { label: "4 · Sponsors", focus: "svc-sponsors" },
+        { label: "5 · Events", focus: "svc-events" },
+        { label: "6 · AI Ops", focus: "svc-ops" }
       ],
       hotspots: [
         {
-          id: "svc-worlds", x: 0.14, y: 0.38, label: "1. 3D Artist Worlds", short: "1 · 3D Worlds", kind: "station",
+          id: "svc-worlds", x: 0.14, y: 0.34, label: "1 · 3D Worlds", short: "1 · 3D Worlds", kind: "station",
           eyebrow: "PILLAR I · IMMERSIVE RELEASES",
           title: "Turnkey 3D World Per Album Drop",
           note: "Give every roster release its own browser-native cinematic world uniting living video, Shopify merch racks, and playable vinyl — zero app download required.",
-          links: [{ label: "See Live 305 Session →", go: "all-artists" }]
+          links: [{ label: "See Live 305 Session →", go: "all-artists" }, { label: "Next: Clipping", focus: "svc-clipping" }]
         },
         {
-          id: "svc-clipping", x: 0.28, y: 0.56, label: "2. Content & Clipping", short: "2 · Clipping", kind: "station",
+          id: "svc-clipping", x: 0.25, y: 0.34, label: "2 · Clipping", short: "2 · Clipping", kind: "station",
           eyebrow: "PILLAR II · SHORT-FORM ENGINE",
           title: "High-Retention Clipping & Daily Distribution",
           note: "Turn studio sessions, classic Trick & Trina catalog moments, and new drops into viral short-form clip campaigns across TikTok, Reels, and Shorts.",
-          links: [{ label: "See TNT Cultural Stage →", go: "artist-tnt" }]
+          links: [{ label: "See TNT Cultural Stage →", go: "artist-tnt" }, { label: "Next: Merch", focus: "svc-merch" }]
         },
         {
-          id: "svc-merch", x: 0.43, y: 0.44, label: "3. Merch & Shopify", short: "3 · Merch", kind: "station",
+          id: "svc-merch", x: 0.36, y: 0.34, label: "3 · Merch", short: "3 · Merch", kind: "station",
           eyebrow: "PILLAR III · DIRECT-TO-FAN COMMERCE",
           title: "Merch Drops & Live Shopify Sync",
           note: "Design limited capsule collections and connect live Shopify inventory straight into interactive 3D boutiques so fans buy where they discover.",
-          links: [{ label: "Open Live Merch Boutique →", go: "merch-boutique" }]
+          links: [{ label: "Open Live Merch Boutique →", go: "merch-boutique" }, { label: "Next: Sponsors", focus: "svc-sponsors" }]
         },
         {
-          id: "svc-sponsors", x: 0.58, y: 0.56, label: "4. Outreach & Sponsors", short: "4 · Sponsors", kind: "station",
+          id: "svc-sponsors", x: 0.14, y: 0.48, label: "4 · Sponsors", short: "4 · Sponsors", kind: "station",
           eyebrow: "PILLAR IV · PARTNERSHIPS",
           title: "Outbound Outreach, Brand & Sponsor Deals",
           note: "Targeted founder-level outreach packaging Slip-N-Slide's 30-year Miami cultural authority into recurring brand sponsorships and commercial partnerships.",
-          links: [{ label: "Explore Legacy Hall →", go: "legacy-hall" }]
+          links: [{ label: "Explore Legacy Hall →", go: "legacy-hall" }, { label: "Next: Events", focus: "svc-events" }]
         },
         {
-          id: "svc-events", x: 0.72, y: 0.42, label: "5. Label Deals & Events", short: "5 · Events", kind: "station",
+          id: "svc-events", x: 0.25, y: 0.48, label: "5 · Events", short: "5 · Events", kind: "station",
           eyebrow: "PILLAR V · PACKAGES & ACTIVATIONS",
           title: "Label Deals, Packages & Live Events",
           note: "Custom release packages, artist rollout campaigns, Art Week / Miami activations, and VIP event sponsorships structured to drive immediate revenue.",
-          links: [{ label: "Listen in Vinyl Room →", go: "vinyl-shop" }]
+          links: [{ label: "Listen in Vinyl Room →", go: "vinyl-shop" }, { label: "Next: AI Ops", focus: "svc-ops" }]
         },
         {
-          id: "svc-ops", x: 0.87, y: 0.54, label: "6. 24/7 AI Label Ops", short: "6 · AI Ops", kind: "station",
+          id: "svc-ops", x: 0.36, y: 0.48, label: "6 · AI Ops", short: "6 · AI Ops", kind: "station",
           eyebrow: "PILLAR VI · ALWAYS-ON INFRASTRUCTURE",
           title: "Automated Release Ops & Catalog Monetization",
           note: "Round-the-clock artist intake, press kits, streaming milestone alerts, and catalog revitalization keeping every Slip-N-Slide artist moving without overhead.",
