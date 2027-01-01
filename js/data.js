@@ -123,7 +123,7 @@ window.SNS_DATA = {
     }
   ],
 
-  boutiqueRail: [[0.335, 0.398], [0.725, 0.398]],
+  boutiqueRail: [[0.514, 0.481], [0.766, 0.472]],
 
   albums: [
     {
@@ -192,7 +192,7 @@ window.SNS_DATA = {
       artist: "TYTE",
       year: "2025",
       previewQuery: "TYTE Major",
-      note: "Surpassed 10 million streams in December 2026. Leads the new wave of Slip-N-Slide Records with over 400K monthly listeners.",
+      note: "TYTE's breakout Slip-N-Slide Records single, carrying the authentic Florida sound into the label's next chapter.",
       cover: "assets/covers/tyte-major.jpg",
       url: "https://open.spotify.com/search/TYTE%20Major"
     }
@@ -243,7 +243,7 @@ window.SNS_DATA = {
         { id: "artist-trick", name: "Trick Daddy", sub: "Liberty City / Carol City Studio" },
         { id: "artist-trina", name: "Trina", sub: "Miami Beach Diamond Princess Vault" },
         { id: "artist-tnt", name: "TNT (Trick & Trina)", sub: "Downtown Miami Live Soundstage" },
-        { id: "artist-tyte", name: "TYTE", sub: "Brickell 'Major' 10M+ Control Room" },
+        { id: "artist-tyte", name: "TYTE", sub: "Brickell 'Major' SSL Control Room" },
         { id: "artist-mike", name: "Mike Smiff", sub: "Wynwood Courtyard Studio" },
         { id: "artist-teenear", name: "Teenear", sub: "Coral Gables Glass Conservatory" },
         { id: "artist-sebastian", name: "Sebastian Mikael", sub: "Design District Analog Loft" },
@@ -410,7 +410,7 @@ window.SNS_DATA = {
           id: "lead-tyte", x: 0.53, y: 0.52, mobileFocus: 0.53, picker: "TYTE", label: "TYTE · Artist Lead", short: "TYTE", kind: "lead",
           eyebrow: "SIGNED ARTIST · BREAKOUT LEAD",
           title: "TYTE",
-          note: "Leading Slip-N-Slide's modern wave at the SSL console. His breakout single 'Major' crossed 10 million streams in December 2026.",
+          note: "Leading Slip-N-Slide's modern wave at the SSL console behind his breakout single 'Major.'",
           links: [{ label: "Fly to TYTE's Brickell Control Room →", go: "artist-tyte" }]
         },
         {
@@ -671,16 +671,16 @@ window.SNS_DATA = {
       video: "assets/video/artist-tyte.mp4",
       eyebrow: "BRICKELL · SSL CONTROL TOWER",
       title: "TYTE",
-      note: "Leading Slip-N-Slide's modern streaming wave with over 400K monthly Spotify listeners. His breakout anthem 'Major' crossed 10 million streams in December 2026.",
-      hint: "Tap the framed Major platinum plaque to spin the record",
+      note: "Leading Slip-N-Slide's modern wave from his Brickell SSL control room behind his breakout single 'Major.'",
+      hint: "Tap the framed MAJOR vinyl plaque to spin the record",
       links: [
         { label: "Spin 'Major' in Vinyl Room →", go: "vinyl-shop" },
         { label: "Official Artist Page", url: "https://slipnsliderecords.com/pages/tyte" }
       ],
       hotspots: [
-        { id: "tyte-major", x: 0.25, y: 0.34, label: "“Major” · 10M+ Plaque", short: "Major 10M+", kind: "lead",
-          eyebrow: "MILESTONE · DEC 2026",
-          title: "“Major” — 10 Million+ Streams",
+        { id: "tyte-major", x: 0.72, y: 0.30, label: "“MAJOR” Vinyl Plaque", short: "MAJOR Plaque", kind: "lead",
+          eyebrow: "BREAKOUT SINGLE · SLIP-N-SLIDE",
+          title: "“MAJOR” — Framed Vinyl Plaque",
           note: "Alongside 'In Route' and 'Take The Rubber Off,' TYTE is taking the authentic Florida sound global.",
           links: [{ label: "Listen to 'Major' in Vinyl Room →", go: "vinyl-shop" }]
         }

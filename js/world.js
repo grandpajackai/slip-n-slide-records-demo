@@ -69,7 +69,19 @@
       start: 0.0,
       eyebrow: "OCEAN DRIVE · MIAMI BEACH · EST. 1994",
       title: "Slip-N-Slide Records",
-      note: "Founder Ted Lucas steps inside the Home of the Hits. Enter when you're ready."
+      note: "Cruising down Ocean Drive at dusk toward the Home of the Hits."
+    },
+    {
+      start: 6.5,
+      eyebrow: "HOME OF THE HITS · HEADQUARTERS",
+      title: "Slip-N-Slide Records",
+      note: "Pulling up to the landmark Art Deco marquee."
+    },
+    {
+      start: 10.5,
+      eyebrow: "FOUNDER · TED LUCAS",
+      title: "Welcome Inside",
+      note: "Ted Lucas steps inside the golden doors — enter when you're ready."
     }
   ];
 
@@ -994,11 +1006,15 @@
         rail: DATA.boutiqueRail
       });
       state.wardrobe = w;
-      loadMerchImages().then((loaded) => {
-        if (token === state.navToken && state.wardrobe === w) {
-          w.load(loaded);
-        }
-      });
+      if (state.merchImages) {
+        w.load(state.merchImages);
+      } else {
+        loadMerchImages().then((loaded) => {
+          if (token === state.navToken && state.wardrobe === w) {
+            w.load(loaded);
+          }
+        });
+      }
     } else if (sc.mode === "crate") {
       const crate = new window.AnuelCrate();
       const mobile = isMobile();
@@ -1300,7 +1316,9 @@
     introOverlay.classList.remove("is-fading");
     introOverlay.hidden = false;
     introVideo.classList.remove("is-ready");
-    introVideo.src = "assets/video/intro-arrival.mp4";
+    const mobIntro = isPortraitPhone();
+    introVideo.poster = mobIntro ? "assets/plates/ocean-drive-mobile.jpg" : "assets/plates/ocean-drive.jpg";
+    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4" : "assets/video/intro-arrival.mp4";
     introVideo.currentTime = 0;
 
     // Set beat 0 immediately so there's zero blank screen

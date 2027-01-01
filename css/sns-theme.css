@@ -38,17 +38,31 @@
 #cap-title {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 500;
-  font-size: clamp(32px, 4.2vw, 54px);
-  line-height: 1.03;
+  font-size: clamp(26px, 3.1vw, 44px) !important;
+  line-height: 1.18 !important;
   color: var(--ink);
-  margin: 6px 0 8px;
+  margin: 6px 0 12px !important;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 #cap-note {
   font-size: 14px;
-  line-height: 1.48;
+  line-height: 1.52 !important;
   color: var(--muted);
-  margin: 0 0 12px;
+  margin: 0 0 12px !important;
+}
+
+@media (max-width: 680px) {
+  #cap-title {
+    font-size: clamp(22px, 6.2vw, 32px) !important;
+    line-height: 1.18 !important;
+    margin: 4px 0 10px !important;
+  }
+  #cap-note {
+    font-size: 13px !important;
+    line-height: 1.48 !important;
+  }
 }
 
 #cap-links {

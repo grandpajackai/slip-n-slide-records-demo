@@ -110,12 +110,12 @@ canvas.shop-wardrobe-inspect {
   pointer-events: none;
   background: transparent;
   opacity: 0;
-  transition: filter 0.45s ease, opacity 0.55s ease;
+  transition: filter 0.45s ease;
 }
 canvas.shop-wardrobe.is-ready,
 canvas.shop-wardrobe-inspect.is-ready { opacity: 1; }
 canvas.shop-wardrobe.is-ready {
-  filter: brightness(0.96) saturate(0.94) sepia(0.06);
+  filter: brightness(0.97) saturate(0.95) sepia(0.05) drop-shadow(8px 14px 12px rgba(18, 11, 5, 0.42));
 }
 canvas.shop-wardrobe.is-defocused {
   filter: blur(7px) brightness(0.52) saturate(0.78);

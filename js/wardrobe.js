@@ -20,7 +20,7 @@
       vec2 clip = vec2((a_pos.x / u_res.x) * 2.0 - 1.0, 1.0 - (a_pos.y / u_res.y) * 2.0);
       gl_Position = vec4(clip, clamp(a_pos.z * 0.001, -0.95, 0.95), 1.0);
       v_uv = a_uv;
-      v_shade = 0.80 + 0.20 * a_uv.x;
+      v_shade = 1.06 - 0.20 * a_uv.x;
     }
   `;
 
@@ -37,7 +37,7 @@
       if (c.a < 0.06) discard;
       c.rgb *= v_shade * u_dark;
       // Warm travertine boutique bounce light
-      c.rgb = mix(c.rgb, c.rgb * vec3(1.06, 0.98, 0.88), 0.30);
+      c.rgb = mix(c.rgb, c.rgb * vec3(1.07, 0.99, 0.89), 0.32);
       outColor = vec4(c.rgb, c.a * u_opacity);
     }
   `;
@@ -97,7 +97,7 @@
     this.running = false;
     this.acc = 0;
     this.last = 0;
-    this.opacity = 0;
+    this.opacity = 1;
     this.opacityTarget = 1;
     this.inspecting = null;
     this.sliding = null;
@@ -116,7 +116,7 @@
     if (opts && opts.rail) this.rail = opts.rail;
     canvas.hidden = false;
     inspectCanvas.hidden = false;
-    this.opacity = 0;
+    this.opacity = 1;
     this.opacityTarget = 1;
 
     const glOpts = { alpha: true, premultipliedAlpha: false, antialias: true, preserveDrawingBuffer: false };
@@ -272,8 +272,10 @@
       });
     }
     this.running = true;
+    this.opacity = 1;
     this.last = performance.now();
     this.acc = 0;
+    this.draw();
     if (!this.raf) this._loop();
   };
 
