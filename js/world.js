@@ -432,23 +432,13 @@
       state.zoom = 1;
       state.panY = 0;
     }
-    document.documentElement.classList.toggle("is-fit-phone", isPortraitPhone() && (state.scene === "vinyl-shop" || (portraitAsset && !!state.fitPhone)));
-    // Portrait phones: reserve a bottom band for the editorial caption so no text sits on the room's subjects.
-    const band = isPortraitPhone() && state.scene !== "vinyl-shop";
-    document.documentElement.classList.toggle("is-band-phone", band);
-    if (band) {
-      const capTop = capEl && capEl.offsetHeight ? capEl.getBoundingClientRect().top : vh - 200;
-      const avail = Math.max(Math.round(vh * 0.5), Math.min(vh, Math.round(capTop - 6)));
-      fh = avail;
-      fw = fh * aspect;
-      if (fw < vw) {
-        // Portrait arrival plate: fill the width; its lower street fades into the caption band.
-        fw = vw;
-        fh = fw / aspect;
-      }
-      frame.style.height = Math.round(fh) + "px";
+    // Full-bleed portrait phone framing: zero black caption band, zero letterbox bars
+    document.documentElement.classList.remove("is-fit-phone", "is-band-phone");
+    if (isPortraitPhone() && fw < vw) {
+      fw = vw;
+      fh = fw / aspect;
       frame.style.width = Math.round(fw) + "px";
-      document.documentElement.style.setProperty("--band-top", avail + "px");
+      frame.style.height = Math.round(fh) + "px";
     }
     state.maxPanX = Math.max(0, (fw - vw) / 2);
     state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, state.panX));
@@ -637,15 +627,15 @@
 
   /* -------------------- Zero-Black-Frame Living Video -------------------- */
   function swapVideo(src, token) {
+    // Always remove the previous scene's video immediately so the newly swapped, preloaded
+    // destination plate is visible on the exact same frame as room overlays/banners (zero stale-room flash).
     const outgoing = state.activeVideo;
-    if (!src) {
-      if (outgoing) {
-        outgoing.pause();
-        outgoing.remove();
-        state.activeVideo = null;
-      }
-      return;
+    if (outgoing) {
+      outgoing.pause();
+      outgoing.remove();
+      state.activeVideo = null;
     }
+    if (!src) return;
     const vid = document.createElement("video");
     const scNow = DATA.scenes[state.scene];
     const useDrift = scNow && scNow.mode !== "boutique" && scNow.mode !== "crate";
@@ -1699,11 +1689,15 @@
   buildDrawer();
   buildDirectory();
   loadMerchImages();
-  // Preload all room plates so transitions swap plates on the exact same frame as room overlays
+  // Preload and retain all room plates + legacy banners so transitions swap on the exact same frame with zero flash
+  window.__snsPreloadedPlates = [];
   Object.values(DATA.scenes).forEach((sc) => {
-    if (sc && sc.plate) { const im = new Image(); im.src = sc.plate; }
-    if (sc && sc.mobilePortrait && sc.mobilePortrait.plate) { const im = new Image(); im.src = sc.mobilePortrait.plate; }
+    if (sc && sc.plate) { const im = new Image(); im.src = sc.plate; window.__snsPreloadedPlates.push(im); }
+    if (sc && sc.mobilePortrait && sc.mobilePortrait.plate) { const im = new Image(); im.src = sc.mobilePortrait.plate; window.__snsPreloadedPlates.push(im); }
   });
+  if (Array.isArray(DATA.legacyBanners)) {
+    DATA.legacyBanners.forEach((b) => { if (b && b.img) { const im = new Image(); im.src = b.img; window.__snsPreloadedPlates.push(im); } });
+  }
   buildArtistPicker();
   buildLobbyPicker();
   layoutFrame();

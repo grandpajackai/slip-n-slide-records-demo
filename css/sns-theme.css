@@ -1201,3 +1201,47 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
     flex-direction: column-reverse !important;
   }
 }
+
+
+/* ==================== v5 Polish: Full-Bleed Mobile Viewport (Zero Black Caption Box) ==================== */
+@media (max-width: 760px) and (orientation: portrait) {
+  html.is-portrait-phone .edge-hint {
+    top: 44% !important;
+  }
+  /* Soft, unboxed bottom atmospheric scrim strictly behind caption text — never a solid black half-screen box */
+  #stage::before {
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: min(40vh, 310px) !important;
+    background: linear-gradient(180deg, rgba(6, 4, 2, 0) 0%, rgba(6, 4, 2, 0.44) 44%, rgba(6, 4, 2, 0.78) 100%) !important;
+  }
+  #caption {
+    left: 5.5vw !important;
+    right: 5.5vw !important;
+    bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important;
+    max-width: 89vw !important;
+  }
+  #caption .eyebrow {
+    font-size: 9.5px !important;
+    margin: 0 0 3px !important;
+  }
+  #caption .title {
+    font-size: clamp(23px, 6.6vw, 31px) !important;
+    margin: 0 0 5px !important;
+    line-height: 1.08 !important;
+  }
+  #caption .note {
+    font-size: 12.5px !important;
+    line-height: 1.38 !important;
+    margin: 0 0 8px !important;
+  }
+  #stage[data-scene="vinyl-shop"] .vinyl-shelf-track {
+    top: 42% !important;
+  }
+  #stage[data-scene="vinyl-shop"] .vinyl-sleeve-card {
+    width: clamp(148px, 42vw, 188px) !important;
+    height: clamp(148px, 42vw, 188px) !important;
+  }
+}
