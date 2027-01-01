@@ -1328,11 +1328,14 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
   #stage[data-scene="artist-trina"] #caption {
     bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px)) !important;
   }
-  /* Keep sticky mobile directory header seamless with modal backdrop and zero box behind CLOSE */
+  /* Eliminate mobile tap-highlight blue box and match sticky directory header seamlessly to .room-dialog-inner */
+  button, a, .quiet-link, .room-nav-item {
+    -webkit-tap-highlight-color: transparent !important;
+  }
   .room-dialog-head {
-    background: rgba(6, 5, 8, 0.94) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgb(18, 14, 10) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   #close-dialog-btn,
   .room-dialog-head button {
@@ -1340,5 +1343,6 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
   }
 }
