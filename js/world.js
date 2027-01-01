@@ -63,7 +63,7 @@
   // Every Lobby door uses a true spatial Steadicam focal zoom into its real physical doorway (no spawning doors).
   // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
-    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4"
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4?v=25"
   };
 
   const INTRO_BEATS = [
@@ -463,7 +463,7 @@
     const R = document.getElementById("edge-right");
     if (!L || !R) return;
     let left = false, right = false;
-    if (isPortraitPhone() && state.scene !== "vinyl-shop" && !document.getElementById("stage").classList.contains("is-transitioning")) {
+    if (isPortraitPhone() && !document.getElementById("stage").classList.contains("is-transitioning")) {
       worldLayer.querySelectorAll(".sns-hotspot").forEach((el) => {
         const r = el.getBoundingClientRect();
         const cx = r.left + r.width / 2;
@@ -601,7 +601,7 @@
     });
     requestAnimationFrame(() => {
       capEl.classList.add("is-visible");
-      if (isPortraitPhone() && state.scene !== "vinyl-shop") relayoutBand();
+      if (isPortraitPhone()) relayoutBand();
       setTimeout(() => { layoutMobileLabels(); updateEdgeHints(); }, 80);
     });
   }
@@ -1281,7 +1281,7 @@
 
     if (state.mobilePortrait) {
       centerPlateX(sc.mobilePortrait.focus);
-    } else if (isPortraitPhone() && state.scene !== "vinyl-shop" && typeof sc.mobileFocus === "number") {
+    } else if (isPortraitPhone() && typeof sc.mobileFocus === "number") {
       centerPlateX(sc.mobileFocus);
     }
 
@@ -1633,7 +1633,7 @@
     introVideo.classList.remove("is-ready");
     const mobIntro = isPortraitPhone();
     introVideo.poster = mobIntro ? "assets/plates/ocean-drive-mobile.jpg" : "assets/plates/ocean-drive.jpg";
-    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4" : "assets/video/intro-arrival.mp4";
+    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=25" : "assets/video/intro-arrival.mp4?v=25";
     introVideo.currentTime = 0;
 
     // Set beat 0 immediately so there's zero blank screen
