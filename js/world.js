@@ -63,7 +63,7 @@
   // Every Lobby door uses a true spatial Steadicam focal zoom into its real physical doorway (no spawning doors).
   // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
-    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4?v=29"
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4?v=30"
   };
 
   const INTRO_BEATS = [
@@ -572,7 +572,12 @@
   }
 
   /* -------------------- Unboxed Editorial Caption -------------------- */
+  let captionRafId = 0;
   function setCaption(eyebrow, title, note, links) {
+    if (captionRafId) {
+      cancelAnimationFrame(captionRafId);
+      captionRafId = 0;
+    }
     capEl.classList.remove("is-visible");
     capEyebrow.textContent = eyebrow || "";
     capTitle.textContent = title || "";
@@ -599,7 +604,8 @@
         capLinks.appendChild(btn);
       }
     });
-    requestAnimationFrame(() => {
+    captionRafId = requestAnimationFrame(() => {
+      captionRafId = 0;
       capEl.classList.add("is-visible");
       if (isPortraitPhone()) relayoutBand();
       setTimeout(() => { layoutMobileLabels(); updateEdgeHints(); }, 80);
@@ -1270,6 +1276,11 @@
     updateArtistPicker();
     plate.classList.toggle("is-ambient-breathe", !!sc.ambientBreathe);
     plate.classList.toggle("is-living-still", !!sc.livingStill);
+    plate.classList.remove("is-one-way-push");
+    if (sc.oneWayPush) {
+      void plate.offsetWidth;
+      plate.classList.add("is-one-way-push");
+    }
     const livingShimmer = document.getElementById("living-shimmer");
     if (livingShimmer) livingShimmer.hidden = !sc.livingStill;
     plate.src = media.plate;
@@ -1635,7 +1646,7 @@
     introVideo.classList.remove("is-ready");
     const mobIntro = isPortraitPhone();
     introVideo.poster = mobIntro ? "assets/plates/ocean-drive-mobile.jpg" : "assets/plates/ocean-drive.jpg";
-    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=29" : "assets/video/intro-arrival.mp4?v=29";
+    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=30" : "assets/video/intro-arrival.mp4?v=30";
     introVideo.currentTime = 0;
 
     // Set beat 0 immediately so there's zero blank screen
