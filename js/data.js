@@ -380,7 +380,7 @@ window.SNS_DATA = {
       ],
       hotspots: [
         {
-          id: "grp-trina", x: 0.08, y: 0.29, mobileFocus: 0.12, picker: "Trina", label: "Trina", short: "Trina", kind: "door", go: "artist-trina",
+          id: "grp-trina", x: 0.095, y: 0.29, mobileFocus: 0.12, picker: "Trina", label: "Trina", short: "Trina", kind: "door", go: "artist-trina",
           eyebrow: "SIGNED ARTIST · DIAMOND PRINCESS",
           title: "Trina",
           note: "Miami's Diamond Princess beneath the gold plaques. Active founding royalty alongside Trick Daddy.",

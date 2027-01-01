@@ -1699,6 +1699,11 @@
   buildDrawer();
   buildDirectory();
   loadMerchImages();
+  // Preload all room plates so transitions swap plates on the exact same frame as room overlays
+  Object.values(DATA.scenes).forEach((sc) => {
+    if (sc && sc.plate) { const im = new Image(); im.src = sc.plate; }
+    if (sc && sc.mobilePortrait && sc.mobilePortrait.plate) { const im = new Image(); im.src = sc.mobilePortrait.plate; }
+  });
   buildArtistPicker();
   buildLobbyPicker();
   layoutFrame();
