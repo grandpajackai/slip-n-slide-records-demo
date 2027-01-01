@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/world.css?v=6" />
-  <link rel="stylesheet" href="css/sns-theme.css?v=6" />
+  <link rel="stylesheet" href="css/world.css?v=7" />
+  <link rel="stylesheet" href="css/sns-theme.css?v=7" />
 </head>
 <body>
   <main id="stage" class="stage" data-scene="ocean-drive">
@@ -19,25 +19,42 @@
         <img id="plate" class="plate" src="assets/plates/ocean-drive.jpg" alt="Slip-N-Slide Records — Ocean Drive, Miami Beach" />
         <canvas id="wardrobe-canvas" class="shop-wardrobe" hidden></canvas>
         <canvas id="wardrobe-inspect" class="shop-wardrobe-inspect" hidden></canvas>
+        <canvas id="celebrate-canvas" class="celebrate-canvas" hidden></canvas>
         <div id="hook-marker" class="hook-marker" hidden></div>
         <div id="world-layer" class="world-layer"></div>
       </div>
     </div>
 
-    <!-- Filmed storytelling transition video layer (zero black frame) -->
+    <!-- GTA V-Style Miami-Dade Aerial Character Switch Overlay -->
+    <div id="miami-switch" class="miami-switch" hidden aria-hidden="true">
+      <div id="miami-map-stage" class="miami-map-stage">
+        <img src="assets/plates/miami-aerial.jpg" alt="" class="miami-map-img" />
+        <div id="miami-pin" class="miami-pin">
+          <span class="miami-pin-ring"></span>
+          <span class="miami-pin-dot"></span>
+        </div>
+      </div>
+      <div class="miami-switch-hud">
+        <p id="miami-hud-area" class="eyebrow"></p>
+        <h2 id="miami-hud-name" class="title"></h2>
+        <p id="miami-hud-coords" class="coords"></p>
+      </div>
+    </div>
+
+    <!-- Filmed Entrance Transition Layer (Ocean Drive -> HQ Lobby) -->
     <div id="transition-layer" class="transition-layer" hidden aria-hidden="true">
       <button id="skip-trans-btn" class="quiet-link transition-skip" type="button">Skip →</button>
     </div>
 
-    <!-- Full Cinematic Intro Film Overlay -->
-    <div id="intro-overlay" class="intro-overlay" hidden role="region" aria-label="Slip-N-Slide Records Founding Film">
-      <video id="intro-video" class="intro-video" muted playsinline preload="auto" poster="assets/plates/origin-story.jpg"></video>
+    <!-- One-Take Movie Arrival Intro Overlay -->
+    <div id="intro-overlay" class="intro-overlay" hidden role="region" aria-label="Slip-N-Slide Records Arrival">
+      <video id="intro-video" class="intro-video" muted playsinline preload="auto" poster="assets/plates/ocean-drive.jpg"></video>
       <div class="intro-vignette" aria-hidden="true"></div>
-      <button id="skip-intro-btn" class="quiet-link intro-skip" type="button">Skip Film →</button>
+      <button id="skip-intro-btn" class="quiet-link intro-skip" type="button">Skip →</button>
       <section id="intro-caption" class="intro-caption" aria-live="polite">
-        <p id="intro-eyebrow" class="eyebrow"></p>
-        <h1 id="intro-title" class="title"></h1>
-        <p id="intro-note" class="note"></p>
+        <p id="intro-eyebrow" class="eyebrow">OCEAN DRIVE · MIAMI BEACH · EST. 1994</p>
+        <h1 id="intro-title" class="title">Slip-N-Slide Records</h1>
+        <p id="intro-note" class="note">Founder Ted Lucas welcomes you to the Home of the Hits.</p>
       </section>
       <div class="intro-progress" aria-hidden="true"><span id="intro-progress-bar"></span></div>
     </div>
@@ -46,8 +63,8 @@
       <button id="back-btn" class="quiet-link" type="button" hidden>← Back</button>
     </div>
     <div class="chrome-top-right">
-      <button id="replay-intro-btn" class="quiet-link" type="button" hidden>Replay Film</button>
-      <button id="view-all-btn" class="quiet-link" type="button" hidden>View all 6</button>
+      <button id="replay-intro-btn" class="quiet-link" type="button" hidden>Replay Arrival</button>
+      <button id="view-all-btn" class="quiet-link" type="button" hidden>View all 10</button>
       <button id="rooms-btn" class="quiet-link" type="button" aria-haspopup="dialog">Rooms</button>
     </div>
 
@@ -63,10 +80,14 @@
 
     <button id="monogram-btn" class="monogram" type="button" aria-label="Open Rooms Directory">SNS · 94</button>
 
-    <aside id="collection-drawer" class="drawer" hidden aria-label="Merch Boutique Collection">
+    <aside id="collection-drawer" class="drawer" hidden aria-label="Official Merch Boutique Collection">
       <div class="drawer-head">
-        <p class="eyebrow">DESIGN DISTRICT DROP</p>
+        <p class="eyebrow">OFFICIAL SHOPIFY STORE · IN STOCK</p>
         <h3>Slip-N-Slide Boutique</h3>
+        <div class="drawer-tabs">
+          <button id="tab-apparel" class="quiet-link is-active" type="button">Apparel (10)</button>
+          <button id="tab-hats" class="quiet-link" type="button">Hats (4)</button>
+        </div>
         <button id="close-drawer-btn" class="quiet-link" type="button">Close</button>
       </div>
       <div id="drawer-grid" class="drawer-grid"></div>
@@ -84,9 +105,9 @@
     </div>
   </main>
 
-  <script src="js/data.js?v=6"></script>
-  <script src="js/wardrobe.js?v=6"></script>
-  <script src="js/crate.js?v=6"></script>
-  <script src="js/world.js?v=6"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/wardrobe.js?v=7"></script>
+  <script src="js/crate.js?v=7"></script>
+  <script src="js/world.js?v=7"></script>
 </body>
 </html>

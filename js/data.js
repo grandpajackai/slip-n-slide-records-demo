@@ -1,93 +1,134 @@
 /*
  * Slip-N-Slide Records — "Home of the Hits" 3D Label World Data
- * All quotes sourced directly from Ted Lucas interviews (Trapital, NiteCap, CBS Miami, Billboard, Axios, Shadow League).
- * Current Roster verified from slipnsliderecords.com/pages/artist.
- * Legacy Hall strictly includes only artists with verifiable current ties to Slip-N-Slide Records.
+ * Two-Part Arc (Era I: 1994 The Grind <-> Era II: Home of the Hits HQ),
+ * 100% real in-stock Shopify catalog (10 apparel + 4 hats),
+ * GTA-style Miami-Dade aerial neighborhood coordinates, and lean audited hotspots.
  */
 window.SNS_DATA = {
-  // Exact pixel-measured brass clothing rail on assets/plates/merch-boutique.jpg
-  boutiqueRail: [[0.335, 0.398], [0.725, 0.398]],
-
-  // Exact pixel-measured wooden record crate on assets/plates/vinyl-shop.jpg
-  crateGeometry: {
-    well: [
-      [0.16, 0.58],
-      [0.51, 0.53],
-      [0.77, 0.66],
-      [0.34, 0.79]
-    ],
-    lip: [
-      [0.14, 0.58],
-      [0.34, 0.80],
-      [0.79, 0.66],
-      [0.77, 0.91],
-      [0.34, 1.00],
-      [0.15, 0.92]
-    ],
-    slotsDesktop: [
-      { quad: [[0.20, 0.43], [0.47, 0.39], [0.48, 0.64], [0.22, 0.69]] },
-      { quad: [[0.23, 0.45], [0.51, 0.41], [0.53, 0.67], [0.25, 0.72]] },
-      { quad: [[0.27, 0.48], [0.56, 0.43], [0.58, 0.70], [0.29, 0.76]] },
-      { quad: [[0.31, 0.51], [0.62, 0.46], [0.64, 0.74], [0.33, 0.80]] },
-      { quad: [[0.35, 0.55], [0.68, 0.50], [0.70, 0.79], [0.37, 0.85]] }
-    ],
-    slotsMobile: [
-      { quad: [[0.22, 0.44], [0.52, 0.40], [0.54, 0.67], [0.24, 0.72]] },
-      { quad: [[0.28, 0.49], [0.60, 0.44], [0.62, 0.73], [0.30, 0.79]] },
-      { quad: [[0.34, 0.54], [0.68, 0.49], [0.70, 0.79], [0.36, 0.85]] }
-    ]
-  },
-
   merch: [
     {
-      handle: "varsity-jacket",
-      title: "Slip-N-Slide Heritage Varsity Jacket",
-      price: "$285",
-      note: "Heavyweight black Melton wool with cream leather sleeves and gold SNS 94 chenille crest.",
-      img: "assets/merch-hanging/varsity-jacket.webp",
+      handle: "slip-n-slide-varsity-jacket",
+      title: "Slip N Slide Varsity Jacket",
+      price: "$349.99",
+      note: "Official heavyweight embroidered Slip-N-Slide Records varsity jacket. In stock now on the official store.",
+      img: "assets/merch-hanging/slip-n-slide-varsity-jacket.webp",
       url: "https://slipnsliderecords.com/products/slip-n-slide-varsity-jacket"
     },
     {
-      handle: "hits-hoodie",
-      title: "Home of the Hits Heavyweight Hoodie",
-      price: "$135",
-      note: "Sun-faded charcoal fleece with Art Deco gold and coral chest embroidery.",
-      img: "assets/merch-hanging/hits-hoodie.webp",
-      url: "https://slipnsliderecords.com/collections/merch"
+      handle: "slip-n-slide-records-black-hoodie",
+      title: "Slip-N-Slide Records Black Hoodie",
+      price: "$59.99",
+      note: "Official heavyweight black pullover hoodie featuring the iconic Slip-N-Slide Records crest.",
+      img: "assets/merch-hanging/slip-n-slide-records-black-hoodie.webp",
+      url: "https://slipnsliderecords.com/products/slip-n-slide-records-black-hoodie"
     },
     {
-      handle: "liberty-bomber",
-      title: "Est. 1994 Liberty City Satin Bomber",
-      price: "$210",
-      note: "Deep emerald satin shell with champagne-gold trim and heritage 1994 monogram.",
-      img: "assets/merch-hanging/liberty-bomber.webp",
-      url: "https://slipnsliderecords.com/collections/merch"
+      handle: "slip-n-slide-records-grey-hoodie",
+      title: "Slip N Slide Records Grey Hoodie",
+      price: "$59.99",
+      note: "Heather grey official label fleece hoodie — in stock on slipnsliderecords.com.",
+      img: "assets/merch-hanging/slip-n-slide-records-grey-hoodie.webp",
+      url: "https://slipnsliderecords.com/products/slip-n-slide-records-grey-hoodie"
     },
     {
-      handle: "design-district-tee",
-      title: "Design District Vintage Wash Tee",
-      price: "$65",
-      note: "Boxy bone-cream cotton tee celebrating the Miami Design District capsule.",
-      img: "assets/merch-hanging/design-district-tee.webp",
-      url: "https://slipnsliderecords.com/collections/merch"
+      handle: "slip-n-slide-records-capsule-collection-tee",
+      title: "Slip N Slide Capsule Collection Tee",
+      price: "$30.99",
+      note: "Official Slip-N-Slide Records Capsule Collection graphic tee celebrating three decades of Miami hits.",
+      img: "assets/merch-hanging/slip-n-slide-records-capsule-collection-tee.webp",
+      url: "https://slipnsliderecords.com/products/slip-n-slide-records-capsule-collection-tee"
     },
     {
-      handle: "platinum-track",
-      title: "305 Platinum Tour Track Jacket",
-      price: "$165",
-      note: "Pearl-white shell with Miami turquoise and metallic gold shoulder piping.",
-      img: "assets/merch-hanging/platinum-track.webp",
-      url: "https://slipnsliderecords.com/collections/merch"
+      handle: "limited-edition-trick-daddy-trina-pool-tee",
+      title: "Trick Daddy & Trina Pool Tee",
+      price: "$29.99",
+      note: "Limited Edition TNT collaboration graphic tee honoring Miami's royal duo.",
+      img: "assets/merch-hanging/limited-edition-trick-daddy-trina-pool-tee.webp",
+      url: "https://slipnsliderecords.com/products/limited-edition-trick-daddy-trina-pool-tee"
     },
     {
-      handle: "ocean-coach",
-      title: "Ocean Drive Heritage Coach Jacket",
-      price: "$155",
-      note: "Deep ocean-teal clearcoat nylon with brushed-brass snaps and Miami crest.",
-      img: "assets/merch-hanging/ocean-coach.webp",
-      url: "https://slipnsliderecords.com/collections/merch"
+      handle: "outrank-home-of-the-hits-tee",
+      title: "OUTRANK: Home of the Hits Tee",
+      price: "$29.99",
+      note: "Official OUTRANK x Slip-N-Slide Records Home of the Hits collaborative tee.",
+      img: "assets/merch-hanging/outrank-home-of-the-hits-tee.webp",
+      url: "https://slipnsliderecords.com/products/outrank-home-of-the-hits-tee"
+    },
+    {
+      handle: "outrank-long-sleeve-1990-until-shirt",
+      title: "OUTRANK: 1990 Until… Long Sleeve",
+      price: "$29.99",
+      note: "Official OUTRANK x Slip-N-Slide long sleeve paying tribute to the 1990s Miami foundation.",
+      img: "assets/merch-hanging/outrank-long-sleeve-1990-until-shirt.webp",
+      url: "https://slipnsliderecords.com/products/outrank-long-sleeve-1990-until-shirt"
+    },
+    {
+      handle: "outrank-florida-license-plate-tee",
+      title: "OUTRANK: Florida License Plate Tee",
+      price: "$29.99",
+      note: "Sunshine State heritage tee from the official OUTRANK x Slip-N-Slide drop.",
+      img: "assets/merch-hanging/outrank-florida-license-plate-tee.webp",
+      url: "https://slipnsliderecords.com/products/outrank-florida-license-plate-tee"
+    },
+    {
+      handle: "slip-n-slide-305-t-shirt",
+      title: "Slip N Slide 305 Tee",
+      price: "$25.00",
+      note: "Clean white 305 Miami flagship tee from the official Slip-N-Slide Records store.",
+      img: "assets/merch-hanging/slip-n-slide-305-t-shirt.webp",
+      url: "https://slipnsliderecords.com/products/slip-n-slide-305-t-shirt"
+    },
+    {
+      handle: "sns-women-s-tank",
+      title: "Slip N Slide Womens Tank Top",
+      price: "$20.00",
+      note: "Official Slip-N-Slide Records women's fitted tank top.",
+      img: "assets/merch-hanging/sns-women-s-tank.webp",
+      url: "https://slipnsliderecords.com/products/sns-women-s-tank"
     }
   ],
+
+  hats: [
+    {
+      handle: "black-slip-n-slide-hat",
+      title: "Black Slip-N-Slide Hat",
+      price: "$29.99",
+      note: "Official embroidered black Slip-N-Slide Records cap. In stock now.",
+      img: "assets/merch-hats/black-slip-n-slide-hat.webp",
+      url: "https://slipnsliderecords.com/products/black-slip-n-slide-hat"
+    },
+    {
+      handle: "blue-slip-n-slide-hat",
+      title: "Blue Slip-N-Slide Hat",
+      price: "$29.99",
+      note: "Official embroidered blue Slip-N-Slide Records cap. In stock now.",
+      img: "assets/merch-hats/blue-slip-n-slide-hat.webp",
+      url: "https://slipnsliderecords.com/products/blue-slip-n-slide-hat"
+    },
+    {
+      handle: "gray-slip-n-slide-hat",
+      title: "Gray Slip-N-Slide Hat",
+      price: "$29.99",
+      note: "Official embroidered heather gray Slip-N-Slide Records cap. In stock now.",
+      img: "assets/merch-hats/gray-slip-n-slide-hat.webp",
+      url: "https://slipnsliderecords.com/products/gray-slip-n-slide-hat"
+    },
+    {
+      handle: "slip-n-slide-printed-trucker-cap",
+      title: "Slip N Slide Printed Trucker Cap",
+      price: "$21.50",
+      note: "Official 5-panel black-and-white Slip-N-Slide printed trucker cap.",
+      img: "assets/merch-hats/slip-n-slide-printed-trucker-cap.webp",
+      url: "https://slipnsliderecords.com/products/slip-n-slide-printed-trucker-cap"
+    }
+  ],
+
+  boutiqueRail: {
+    left: 0.24,
+    right: 0.76,
+    y: 0.345,
+    garmentHeight: 0.45
+  },
 
   albums: [
     {
@@ -95,6 +136,7 @@ window.SNS_DATA = {
       title: "Based on a True Story",
       artist: "Trick Daddy",
       year: "1997",
+      previewQuery: "Trick Daddy Based on a True Story",
       note: "Written inside prison and backed by Ted Lucas to fulfill his vow to Hollywood. The debut that launched Slip-N-Slide.",
       cover: "assets/covers/based-on-a-true-story.jpg",
       url: "https://open.spotify.com/search/Trick%20Daddy%20Based%20on%20a%20True%20Story"
@@ -104,6 +146,7 @@ window.SNS_DATA = {
       title: "www.thug.com",
       artist: "Trick Daddy (feat. Trina)",
       year: "1998",
+      previewQuery: "Trick Daddy Nann",
       note: "Home to the breakout anthem 'Nann' introducing Trina to the world. Certified Gold and an enduring Miami classic.",
       cover: "assets/covers/www-thug-com.jpg",
       url: "https://open.spotify.com/search/Trick%20Daddy%20www.thug.com"
@@ -113,6 +156,7 @@ window.SNS_DATA = {
       title: "Da Baddest Bitch",
       artist: "Trina",
       year: "2000",
+      previewQuery: "Trina Da Baddest Bitch",
       note: "Certified Gold debut from Liberty City's Diamond Princess. Once Trina signed, Ted Lucas said it was game over.",
       cover: "assets/covers/da-baddest-bitch.jpg",
       url: "https://open.spotify.com/search/Trina%20Da%20Baddest%20Bitch"
@@ -122,6 +166,7 @@ window.SNS_DATA = {
       title: "Thugs Are Us",
       artist: "Trick Daddy",
       year: "2001",
+      previewQuery: "Trick Daddy I'm a Thug",
       note: "Certified Platinum landmark anchored by 'I'm a Thug.' Cemented Slip-N-Slide as a national hip-hop powerhouse.",
       cover: "assets/covers/thugs-are-us.jpg",
       url: "https://open.spotify.com/search/Trick%20Daddy%20Thugs%20Are%20Us"
@@ -131,6 +176,7 @@ window.SNS_DATA = {
       title: "Port of Miami",
       artist: "Rick Ross",
       year: "2006",
+      previewQuery: "Rick Ross Hustlin",
       note: "Debuted at #1 on the Billboard 200 on the strength of 'Hustlin'.' Ross returned in 2024 to feature on Teenear's Slip-N-Slide single 'Moment.'",
       cover: "assets/covers/port-of-miami.jpg",
       url: "https://open.spotify.com/search/Rick%20Ross%20Port%20of%20Miami"
@@ -140,6 +186,7 @@ window.SNS_DATA = {
       title: "The Real Testament",
       artist: "Plies",
       year: "2007",
+      previewQuery: "Plies Shawty",
       note: "Gold-certified breakout featuring 'Shawty.' Plies remains featured on Slip-N-Slide's official About page and Instagram bio.",
       cover: "assets/covers/the-real-testament.jpg",
       url: "https://open.spotify.com/search/Plies%20The%20Real%20Testament"
@@ -149,42 +196,63 @@ window.SNS_DATA = {
       title: "Major",
       artist: "TYTE",
       year: "2025",
+      previewQuery: "TYTE Major",
       note: "Surpassed 10 million streams in December 2026. Leads the new wave of Slip-N-Slide Records with over 400K monthly listeners.",
       cover: "assets/covers/tyte-major.jpg",
       url: "https://open.spotify.com/search/TYTE%20Major"
     }
   ],
 
+  artistMapCoords: {
+    "artist-trick":     { x: 0.62, y: 0.34, area: "LIBERTY CITY · CAROL CITY", coords: "25.83°N · 80.22°W", name: "Trick Daddy" },
+    "artist-trina":     { x: 0.24, y: 0.62, area: "MIAMI BEACH · DIAMOND VAULT", coords: "25.79°N · 80.13°W", name: "Trina" },
+    "artist-tnt":       { x: 0.56, y: 0.55, area: "DOWNTOWN MIAMI · 305 STAGE", coords: "25.78°N · 80.19°W", name: "TNT (Trick & Trina)" },
+    "artist-tyte":      { x: 0.54, y: 0.66, area: "BRICKELL · SSL CONTROL TOWER", coords: "25.76°N · 80.19°W", name: "TYTE" },
+    "artist-mike":      { x: 0.58, y: 0.46, area: "WYNWOOD WALLS · COURTYARD", coords: "25.80°N · 80.20°W", name: "Mike Smiff" },
+    "artist-teenear":   { x: 0.72, y: 0.76, area: "CORAL GABLES · CONSERVATORY", coords: "25.74°N · 80.26°W", name: "Teenear" },
+    "artist-sebastian": { x: 0.53, y: 0.41, area: "DESIGN DISTRICT · ANALOG LOFT", coords: "25.81°N · 80.19°W", name: "Sebastian Mikael" },
+    "artist-babiij":    { x: 0.46, y: 0.28, area: "PANAMA CITY → 305 SUITE", coords: "25.84°N · 80.18°W", name: "Babii J" }
+  },
+
+  legacyBanners: [
+    { x: 0.16, y: 0.24, img: "assets/banners/trick.jpg", name: "Trick & Trina", sub: "1994 – Present" },
+    { x: 0.34, y: 0.24, img: "assets/banners/rickross.jpg", name: "Rick Ross", sub: "Port of Miami" },
+    { x: 0.50, y: 0.20, img: "assets/banners/ted.jpg", name: "Ted Lucas", sub: "Founder · Key to Miami" },
+    { x: 0.67, y: 0.24, img: "assets/banners/plies.jpg", name: "Plies", sub: "The Real Testament" },
+    { x: 0.84, y: 0.24, img: "assets/banners/trina.jpg", name: "SNS Media", sub: "30 Years & Counting" }
+  ],
+
   directoryGroups: [
     {
-      title: "Arrival & Founding Narrative",
+      title: "Era I — 1994: The Grind",
       rooms: [
-        { id: "ocean-drive", name: "Ocean Drive Arrival", sub: "Miami Beach · Home of the Hits" },
-        { id: "origin-story", name: "1994: The Promise", sub: "Ted Lucas's True Origin Story" },
-        { id: "lobby", name: "HQ Lobby", sub: "Est. 1994 · Central Hub" }
+        { id: "origin-story", name: "1994 Origin Studio", sub: "Suntown Roots, The Promise & Trunk Hustle" }
       ]
     },
     {
-      title: "Flagship Experiences",
+      title: "Era II — Home of the Hits HQ",
       rooms: [
-        { id: "all-artists", name: "The 305 Session", sub: "All Current Artists · TYTE Lead" },
-        { id: "legacy-hall", name: "Legacy Hall", sub: "30M+ Records · Current-Tie Legends" },
-        { id: "merch-boutique", name: "Merch Boutique", sub: "Interactive WebGL Clothing Rack" },
-        { id: "vinyl-shop", name: "Greatest Hits Vinyl Room", sub: "Interactive 3D Record Crate" },
-        { id: "label-services", name: "Label Services & Label-in-a-Box", sub: "Executive War Room Demo" }
+        { id: "ocean-drive", name: "Ocean Drive Flagship", sub: "Miami Beach · Slip-N-Slide Hotel" },
+        { id: "lobby", name: "HQ Lobby", sub: "Central Hub · Real Architectural Doors" },
+        { id: "all-artists", name: "The 305 Session", sub: "All 7 Signed Artists · Miami-Dade Map Switch" },
+        { id: "artist-tnt", name: "TNT · Trick Daddy & Trina", sub: "Featured Cultural Pillar · The Royal Duo" },
+        { id: "legacy-hall", name: "Legacy Hall", sub: "30M+ Records & Key to the City" },
+        { id: "merch-boutique", name: "Official Merch Boutique", sub: "10 In-Stock Apparel + 4 Hats (Shopify Live)" },
+        { id: "vinyl-shop", name: "Greatest Hits Vinyl Room", sub: "Horizontal Shelf + 30s Audio Previews" },
+        { id: "label-services", name: "Label-in-a-Box Command Center", sub: "Ted Lucas · Executive Growth System" }
       ]
     },
     {
-      title: "Current Artist Wing",
+      title: "Current Artist Wing (Miami-Dade Map)",
       rooms: [
-        { id: "artist-trick", name: "Trick Daddy", sub: "Liberty City Studio & Gold Mic" },
-        { id: "artist-trina", name: "Trina", sub: "Diamond Princess Vault" },
-        { id: "artist-tnt", name: "TNT (Trick & Trina)", sub: "Miami Live Soundstage" },
-        { id: "artist-tyte", name: "TYTE", sub: "The 'Major' 10M+ Control Room" },
+        { id: "artist-trick", name: "Trick Daddy", sub: "Liberty City / Carol City Studio" },
+        { id: "artist-trina", name: "Trina", sub: "Miami Beach Diamond Princess Vault" },
+        { id: "artist-tnt", name: "TNT (Trick & Trina)", sub: "Downtown Miami Live Soundstage" },
+        { id: "artist-tyte", name: "TYTE", sub: "Brickell 'Major' 10M+ Control Room" },
         { id: "artist-mike", name: "Mike Smiff", sub: "Wynwood Courtyard Studio" },
-        { id: "artist-teenear", name: "Teenear", sub: "Sunset Glass Conservatory" },
-        { id: "artist-sebastian", name: "Sebastian Mikael", sub: "Stockholm-to-Miami Loft" },
-        { id: "artist-babiij", name: "Babii J", sub: "Neon Vice Creator Suite" }
+        { id: "artist-teenear", name: "Teenear", sub: "Coral Gables Glass Conservatory" },
+        { id: "artist-sebastian", name: "Sebastian Mikael", sub: "Design District Analog Loft" },
+        { id: "artist-babiij", name: "Babii J", sub: "Signed Artist · Neon Vice Suite" }
       ]
     }
   ],
@@ -192,50 +260,48 @@ window.SNS_DATA = {
   scenes: {
     "ocean-drive": {
       backTo: null,
-      mobileFocus: 0.64,
+      mobileFocus: 0.56,
       plate: "assets/plates/ocean-drive.jpg",
       video: "assets/video/ocean-drive.mp4",
       mobilePortrait: {
         plate: "assets/plates/ocean-drive-mobile.jpg",
         video: "assets/video/ocean-drive-mobile.mp4",
-        focus: 0.5105
+        focus: 0.54
       },
-      eyebrow: "OCEAN DRIVE · MIAMI BEACH · EST. 1994",
-      title: "Slip-N-Slide Records",
-      note: "Welcome to the Home of the Hits. Founded by Ted Lucas in 1994, Slip-N-Slide grew from a promise in Liberty City into 30 million records sold worldwide.",
-      hint: "Tap the doors to enter HQ Lobby, or tap the car to open the 1994 trunk story",
+      eyebrow: "ERA II · OCEAN DRIVE · MIAMI BEACH",
+      title: "Slip-N-Slide Records HQ",
+      note: "Ted Lucas just stepped inside. Enter the golden Art Deco doors to tour the Home of the Hits, or rewind to Era I where it all began in 1994.",
+      hint: "Tap the golden doors to step inside HQ Lobby, or rewind to Era I (1994)",
       links: [
         { label: "Enter HQ Lobby →", go: "lobby" },
-        { label: "1994 Origin Story", short: "Origin", go: "origin-story" },
+        { label: "Era I: 1994 Origin Studio", short: "Era I · 1994", go: "origin-story" },
         { label: "The 305 Session", short: "305 Session", go: "all-artists" }
       ],
       hotspots: [
-        { id: "enter-hq", x: 0.60, y: 0.68, mx: 0.48, my: 0.49, label: "Enter HQ Lobby", short: "Enter", kind: "door", go: "lobby" },
-        { id: "ted-welcome", x: 0.70, y: 0.54, mx: 0.68, my: 0.55, label: "Ted Lucas · Founder", short: "Ted Lucas", kind: "station",
-          eyebrow: "FOUNDER & CEO · TED LUCAS",
-          title: "“Slide to the Top”",
-          note: "“I told everybody from day one: that if things slipped and I was let into the game, then we were going to slide to the top.” — Ted Lucas (Billboard)",
+        { id: "enter-hq", x: 0.64, y: 0.56, mx: 0.60, my: 0.54, label: "Enter HQ Lobby", short: "Enter HQ", kind: "door", go: "lobby" },
+        { id: "maybach", x: 0.30, y: 0.62, mx: 0.28, my: 0.64, label: "From Trunk to Flagship", short: "1994 → Now", kind: "station",
+          eyebrow: "TWO-PART ARC · BEFORE & AFTER",
+          title: "From the 1994 Trunk to Ocean Drive",
+          note: "Before the Maybach and Ocean Drive HQ, Ted drove CDs in his trunk from Homestead Flea Market to Orlando every week.",
           links: [
-            { label: "Walk Into 1994 Origin Story →", go: "origin-story" },
-            { label: "Visit Label Services Office", go: "label-services" }
+            { label: "Rewind to Era I: 1994 Origin Studio →", go: "origin-story" }
           ]
-        },
-        { id: "maybach", x: 0.30, y: 0.50, mx: 0.24, my: 0.67, label: "Open Trunk · 1994 Origin", short: "1994 Trunk", kind: "door", go: "origin-story" }
+        }
       ]
     },
 
     "origin-story": {
       backTo: "ocean-drive",
-      backLabel: "← Ocean Drive",
+      backLabel: "← Era II: Ocean Drive",
       mobileFocus: 0.52,
       plate: "assets/plates/origin-story.jpg",
       video: "assets/video/origin-story.mp4",
-      eyebrow: "1994 ORIGIN ARCHIVE · IN TED LUCAS'S OWN WORDS",
+      eyebrow: "ERA I · 1994: THE GRIND · IN TED LUCAS'S OWN WORDS",
       title: "The Promise to Hollywood",
-      note: "From the Ocean Drive flagship straight back to the 1994 trunk packed with CDs. Tap each artifact to walk through Ted Lucas's real founding story.",
-      hint: "Select each artifact to explore the five chapters of 1994",
+      note: "Before the flagship hotel on Ocean Drive, Slip-N-Slide began here in 1994. Tap each artifact to walk through Ted Lucas's real founding chapters.",
+      hint: "Tap each artifact to follow the five chapters of 1994",
       links: [
-        { label: "Continue to HQ Lobby →", go: "lobby" },
+        { label: "Step Forward to Era II: HQ Lobby →", go: "lobby" },
         { label: "Visit Legacy Hall", go: "legacy-hall" }
       ],
       hotspots: [
@@ -243,36 +309,36 @@ window.SNS_DATA = {
           id: "suntown", x: 0.21, y: 0.56, label: "1. Suntown Records", short: "1 · Suntown", kind: "station",
           eyebrow: "CHAPTER I · THE SEED",
           title: "Suntown Records & Hollywood",
-          note: "Ted's father was an electrician wiring a local studio called Suntown Records. There, Ted met Derek 'Hollywood' Harris—Trick Daddy's brother—who planted the music seed.",
-          links: [{ label: "Next: Dorm Room Lightbulb", focus: "lightbulb" }]
+          note: "Ted's father wired a local studio called Suntown Records. There, Ted met Derek 'Hollywood' Harris—Trick Daddy's brother—who planted the music seed.",
+          links: [{ label: "Next: The Lightbulb", focus: "lightbulb" }]
         },
         {
           id: "lightbulb", x: 0.35, y: 0.38, label: "2. The Lightbulb", short: "2 · Lightbulb", kind: "station",
           eyebrow: "CHAPTER II · COLLEGE PRACTICE",
           title: "Walking Away From the NFL",
-          note: "Realizing the NFL odds were slim, Ted discovered Luther Campbell owned his own label. “So you tell me a Black guy can own a record company too? That's when the light bulb clicked.”",
+          note: "Realizing the NFL odds were slim, Ted learned Luther Campbell owned his own label. “So you tell me a Black guy can own a record company too? That's when the light bulb clicked.”",
           links: [{ label: "Next: The Promise", focus: "promise" }]
         },
         {
-          id: "promise", x: 0.54, y: 0.22, label: "3. Est. 1994 Promise", short: "3 · Promise", kind: "station",
-          eyebrow: "CHAPTER III · THE VOW",
-          title: "Fulfilling Hollywood's Dream",
-          note: "Hollywood was killed and Trick Daddy went to prison at 16, writing 'Based on a True Story' inside. Ted vowed: “I would take every dollar I got and fulfill what your brother seen in you.”",
+          id: "promise", x: 0.50, y: 0.26, label: "3. The Promise (1994)", short: "3 · 1994", kind: "station",
+          eyebrow: "CHAPTER III · LIBERTY CITY",
+          title: "Keeping Word to Hollywood",
+          note: "After Hollywood was killed, Ted promised to look after Trick Daddy. While Trick wrote 'Based on a True Story' in prison, Ted founded Slip-N-Slide in 1994.",
           links: [{ label: "Next: Trunk Hustle", focus: "trunk" }]
         },
         {
-          id: "trunk", x: 0.72, y: 0.62, label: "4. Homestead → Orlando", short: "4 · Trunk Run", kind: "station",
-          eyebrow: "CHAPTER IV · INDEPENDENT GRIND",
-          title: "Out the Trunk on the Turnpike",
-          note: "Friday mornings started at Homestead Flea Market dropping CDs out the trunk, followed by daily four-hour drives up to Orlando while personally policing bootleggers.",
-          links: [{ label: "Next: Florida Map & Trina", focus: "florida-map" }]
+          id: "trunk", x: 0.72, y: 0.58, label: "4. The Trunk Hustle", short: "4 · Trunk", kind: "station",
+          eyebrow: "CHAPTER IV · FLORIDA TURNPIKE",
+          title: "Homestead Flea Market to Orlando",
+          note: "Week after week, Ted packed his sedan trunk with CDs and sold hand to hand across Florida until the entire state caught fire.",
+          links: [{ label: "Next: Trina Signs", focus: "trina-signs" }]
         },
         {
-          id: "florida-map", x: 0.88, y: 0.32, label: "5. Trina & 30M+ Sold", short: "5 · Trina", kind: "station",
-          eyebrow: "CHAPTER V · GAME OVER",
-          title: "Trina & The Home of the Hits",
-          note: "It took Ted two to three months to convince a young Trina from Northwestern High School that she was a recording artist. Once she signed, “it was game over.” Over 30 million records followed.",
-          links: [{ label: "Enter HQ Lobby →", go: "lobby" }]
+          id: "trina-signs", x: 0.87, y: 0.34, label: "5. Trina · “Game Over”", short: "5 · Trina", kind: "station",
+          eyebrow: "CHAPTER V · 1998 BREAKOUT",
+          title: "“Once Trina Signed, It Was Game Over”",
+          note: "Trick brought in Liberty City's Trina for 'Nann.' Ted signed her on the spot, launching Slip-N-Slide toward 30 million+ records sold.",
+          links: [{ label: "Enter Era II: HQ Lobby →", go: "lobby" }]
         }
       ]
     },
@@ -283,316 +349,95 @@ window.SNS_DATA = {
       mobileFocus: 0.5,
       plate: "assets/plates/lobby.jpg",
       video: "assets/video/lobby.mp4",
-      eyebrow: "SLIP-N-SLIDE HEADQUARTERS · MIAMI",
+      eyebrow: "ERA II · SLIP-N-SLIDE HEADQUARTERS · MIAMI",
       title: "Home of the Hits Lobby",
-      note: "Choose a doorway to explore the active roster, the 305 all-artists session, Legacy Hall, the Merch Boutique, the Greatest Hits Vinyl Room, or Label Services.",
-      hint: "Select any doorway or open Rooms in the top right",
+      note: "Ted welcomes you inside. Step directly through any arched doorway into the 305 Session, Legacy Hall, Official Merch Boutique, Vinyl Room, or Ted's Label-in-a-Box.",
+      hint: "Select any real doorway in the lobby to glide directly inside",
       links: [
-        { label: "The 305 Session (All Artists)", go: "all-artists" },
+        { label: "The 305 Session", go: "all-artists" },
+        { label: "TNT: Trick & Trina", short: "TNT Duo", go: "artist-tnt" },
         { label: "Merch Boutique", short: "Merch", go: "merch-boutique" },
         { label: "Vinyl Room", short: "Vinyl", go: "vinyl-shop" },
         { label: "Label-in-a-Box", go: "label-services" }
       ],
       hotspots: [
+        { id: "desk-services", x: 0.12, y: 0.65, label: "Label-in-a-Box", short: "Command", kind: "door", go: "label-services" },
         { id: "door-session", x: 0.23, y: 0.48, label: "The 305 Session", short: "305 Session", kind: "door", go: "all-artists" },
         { id: "door-legacy", x: 0.34, y: 0.48, label: "Legacy Hall", short: "Legacy", kind: "door", go: "legacy-hall" },
         { id: "door-merch", x: 0.65, y: 0.48, label: "Merch Boutique", short: "Merch", kind: "door", go: "merch-boutique" },
-        { id: "door-vinyl", x: 0.77, y: 0.48, label: "Vinyl Room", short: "Vinyl", kind: "door", go: "vinyl-shop" },
-        { id: "desk-services", x: 0.14, y: 0.67, label: "Label Services", short: "Services", kind: "door", go: "label-services" },
-        { id: "crest-origin", x: 0.50, y: 0.38, label: "1994 Origin Story", short: "Origin", kind: "door", go: "origin-story" }
+        { id: "door-vinyl", x: 0.77, y: 0.48, label: "Vinyl Room", short: "Vinyl", kind: "door", go: "vinyl-shop" }
       ]
     },
 
     "all-artists": {
       backTo: "lobby",
-      mobileTnt: {
-        id: "grp-tnt", x: 0.17, y: 0.36, mobileFocus: 0.174, label: "TNT", picker: "TNT",
-        eyebrow: "CURRENT ROSTER · THE DUO",
-        title: "TNT (Trick & Trina)",
-        note: "Trina reviews tour visuals while Trick Daddy writes beside his 1994 gold studio mic. The duo returned with their 2026 Slip-N-Slide remix.",
-        links: [{ label: "Enter TNT Soundstage →", go: "artist-tnt" }]
-      },
       backLabel: "← HQ Lobby",
-      mobileFocus: 0.47,
+      mobileFocus: 0.50,
       plate: "assets/plates/all-artists.jpg",
       video: "assets/video/all-artists.mp4",
-      eyebrow: "CURRENT ROSTER · ALL ARTISTS TOGETHER · FEATURED LEAD: TYTE",
+      eyebrow: "CURRENT ROSTER · 7 SIGNED ARTISTS · MIAMI PENTHOUSE",
       title: "The 305 Session",
-      note: "Every current Slip-N-Slide artist in motion overlooking Biscayne Bay, anchored by rising flagship lead TYTE at the SSL console. Tap any artist to focus and step into their solo room.",
-      hint: "Tap any artist in the studio to focus the camera and enter their room",
+      note: "All seven current Slip-N-Slide signed artists together overlooking Biscayne Bay. Select any artist to fly across the Miami-Dade aerial map into their personal studio.",
+      hint: "Tap any artist to fly across Miami-Dade into their solo world",
       links: [
-        { label: "Step Into TYTE's Room →", go: "artist-tyte" },
-        { label: "TNT Soundstage", go: "artist-tnt" }
+        { label: "TNT (Trick & Trina) Cultural Stage →", go: "artist-tnt" },
+        { label: "Enter TYTE's Tower", go: "artist-tyte" }
       ],
       hotspots: [
         {
-          id: "lead-tyte", x: 0.47, y: 0.61, mx: 0.44, my: 0.60, mobileFocus: 0.485, picker: "TYTE", label: "TYTE · Session Lead", short: "TYTE · Lead", kind: "lead",
-          eyebrow: "FEATURED PROTAGONIST · CURRENT ROSTER",
-          title: "TYTE",
-          note: "Leading the new Slip-N-Slide wave with over 402K monthly Spotify listeners. His breakout single 'Major' crossed 10 million streams in December 2026.",
-          links: [
-            { label: "Enter TYTE's Control Room →", go: "artist-tyte" },
-            { label: "Official Artist Page", url: "https://slipnsliderecords.com/pages/tyte" }
-          ]
-        },
-        {
-          id: "grp-trina", x: 0.10, y: 0.46, mobileFocus: 0.073, picker: "Trina", label: "Trina", kind: "station",
-          eyebrow: "CURRENT ROSTER · DIAMOND PRINCESS",
+          id: "grp-trina", x: 0.08, y: 0.48, mobileFocus: 0.12, picker: "Trina", label: "Trina · Artist", short: "Trina", kind: "station",
+          eyebrow: "SIGNED ARTIST · DIAMOND PRINCESS",
           title: "Trina",
-          note: "Reviewing tour visuals in the velvet alcove. Still setting the bar for Miami hip-hop alongside Trick Daddy on their 2026 Slip-N-Slide remix.",
+          note: "Miami's Diamond Princess beneath the gold plaques. Active founding royalty alongside Trick Daddy.",
           links: [
-            { label: "Enter Trina's Vault →", go: "artist-trina" },
+            { label: "Fly to Trina's Miami Beach Vault →", go: "artist-trina" },
             { label: "TNT Duo Stage", go: "artist-tnt" }
           ]
         },
         {
-          id: "grp-trick", x: 0.28, y: 0.46, mobileFocus: 0.275, picker: "Trick Daddy", label: "Trick Daddy", kind: "station",
-          eyebrow: "CURRENT ROSTER · FOUNDING PILLAR",
+          id: "grp-trick", x: 0.23, y: 0.48, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy · Artist", short: "Trick Daddy", kind: "station",
+          eyebrow: "SIGNED ARTIST · FOUNDING PILLAR",
           title: "Trick Daddy",
-          note: "Writing verses beside his 1994 gold studio mic and lyric notebook. The first artist Ted Lucas signed in 1994 and the heartbeat of Slip-N-Slide.",
+          note: "Writing verses beside his 1994 gold mic. The first artist Ted Lucas signed and the OG voice of Liberty City.",
           links: [
-            { label: "Enter Trick Daddy's Room →", go: "artist-trick" },
+            { label: "Fly to Trick's Liberty City Studio →", go: "artist-trick" },
             { label: "TNT Duo Stage", go: "artist-tnt" }
           ]
         },
         {
-          id: "grp-babii", x: 0.36, y: 0.28, mobileFocus: 0.365, picker: "Babii J", label: "Babii J", kind: "station",
-          eyebrow: "CURRENT ROSTER · NEXT GEN",
+          id: "grp-babii", x: 0.39, y: 0.42, mobileFocus: 0.39, picker: "Babii J", label: "Babii J · Artist", short: "Babii J", kind: "station",
+          eyebrow: "SIGNED ARTIST · PANAMA CITY, FL",
           title: "Babii J",
-          note: "Capturing vertical session visuals on a cinema gimbal. Known for '4 And A Baby' and 'Respect' on Slip-N-Slide.",
-          links: [{ label: "Enter Babii J's Suite →", go: "artist-babiij" }]
+          note: "Signed Slip-N-Slide rapper out of Glenwood, Panama City, FL. Opened for Yung Bleu and Kevin Gates; collaborated with Lil Baby and Fredo Bang.",
+          links: [{ label: "Fly to Babii J's Suite →", go: "artist-babiij" }]
         },
         {
-          id: "grp-teenear", x: 0.68, y: 0.48, mobileFocus: 0.692, picker: "Teenear", label: "Teenear", kind: "station",
-          eyebrow: "CURRENT ROSTER · R&B",
+          id: "lead-tyte", x: 0.53, y: 0.52, mobileFocus: 0.53, picker: "TYTE", label: "TYTE · Artist Lead", short: "TYTE", kind: "lead",
+          eyebrow: "SIGNED ARTIST · BREAKOUT LEAD",
+          title: "TYTE",
+          note: "Leading Slip-N-Slide's modern wave at the SSL console. His breakout single 'Major' crossed 10 million streams in December 2026.",
+          links: [{ label: "Fly to TYTE's Brickell Control Room →", go: "artist-tyte" }]
+        },
+        {
+          id: "grp-teenear", x: 0.64, y: 0.46, mobileFocus: 0.65, picker: "Teenear", label: "Teenear · Artist", short: "Teenear", kind: "station",
+          eyebrow: "SIGNED ARTIST · R&B",
           title: "Teenear",
-          note: "Warming up harmonies at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide Records alongside hits with Lil Baby and Wale.",
-          links: [{ label: "Enter Teenear's Conservatory →", go: "artist-teenear" }]
+          note: "Seated at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide alongside records with Lil Baby and Wale.",
+          links: [{ label: "Fly to Teenear's Conservatory →", go: "artist-teenear" }]
         },
         {
-          id: "grp-sebastian", x: 0.74, y: 0.30, mx: 0.725, my: 0.39, mobileFocus: 0.748, picker: "Sebastian", label: "Sebastian Mikael", short: "Sebastian", kind: "station",
-          eyebrow: "CURRENT ROSTER · R&B / SOUL",
+          id: "grp-sebastian", x: 0.74, y: 0.44, mobileFocus: 0.75, picker: "Sebastian", label: "Sebastian Mikael · Artist", short: "Sebastian", kind: "station",
+          eyebrow: "SIGNED ARTIST · R&B / SOUL",
           title: "Sebastian Mikael",
-          note: "Playing electric guitar by the Biscayne Bay window. Discovered on YouTube from Sweden and charted #8 on Billboard with 'Last Night.'",
-          links: [{ label: "Enter Sebastian's Loft →", go: "artist-sebastian" }]
+          note: "Stockholm-born, Miami-backed singer-songwriter and guitarist bringing warm analog soul to the Slip-N-Slide roster.",
+          links: [{ label: "Fly to Sebastian's Analog Loft →", go: "artist-sebastian" }]
         },
         {
-          id: "grp-mike", x: 0.88, y: 0.56, mobileFocus: 0.905, picker: "Mike Smiff", label: "Mike Smiff", kind: "station",
-          eyebrow: "CURRENT ROSTER · 305 LYRICIST",
+          id: "grp-mike", x: 0.90, y: 0.36, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff · Artist", short: "Mike Smiff", kind: "station",
+          eyebrow: "SIGNED ARTIST · SOUTH MIAMI",
           title: "Mike Smiff",
-          note: "Locking in drums on the MPC. Miami street storyteller behind 'God Is Real' featuring Toosii and collaborations with Trick Daddy.",
-          links: [{ label: "Enter Mike Smiff's Courtyard →", go: "artist-mike" }]
-        }
-      ]
-    },
-
-    "artist-trick": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.46,
-      plate: "assets/plates/artist-trick.jpg",
-      video: "assets/video/artist-trick.mp4",
-      eyebrow: "CURRENT ARTIST WING · LIBERTY CITY",
-      title: "Trick Daddy",
-      note: "The voice that started Slip-N-Slide in 1994. Trick Daddy wrote 'Based on a True Story' by hand and turned a Liberty City promise into multi-platinum classics.",
-      hint: "Tap his 1994 gold mic or lyric notebook to explore Trick Daddy's story",
-      links: [
-        { label: "TNT (Trick & Trina) Stage →", go: "artist-tnt" },
-        { label: "Official Page", url: "https://slipnsliderecords.com/pages/trick-daddy" },
-        { label: "Greatest Hits Vinyl", go: "vinyl-shop" }
-      ],
-      hotspots: [
-        { id: "trick-mic", x: 0.64, y: 0.60, label: "1994 Gold Mic", short: "Gold Mic", kind: "station",
-          eyebrow: "TRICK DADDY · CATALOG",
-          title: "Based on a True Story → Thugs Are Us",
-          note: "Trick Daddy's raw delivery turned Slip-N-Slide from a neighborhood promise into a national powerhouse.",
-          links: [{ label: "Lift His Vinyl in Record Room →", go: "vinyl-shop" }]
-        },
-        { id: "trick-notebook", x: 0.46, y: 0.80, label: "1994 Lyric Notebook", short: "Lyrics", kind: "station",
-          eyebrow: "TRICK DADDY · LIBERTY CITY",
-          title: "Written From Real Life",
-          note: "Every verse started on lined paper in Liberty City. Thirty years later, Trick Daddy remains the heartbeat of the 305.",
-          links: [{ label: "Next Artist: Trina →", go: "artist-trina" }]
-        }
-      ]
-    },
-
-    "artist-trina": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.5,
-      plate: "assets/plates/artist-trina.jpg",
-      video: "assets/video/artist-trina.mp4",
-      eyebrow: "CURRENT ARTIST WING · DIAMOND PRINCESS",
-      title: "Trina",
-      note: "Discovered out of Northwestern High School in Liberty City. After debuting on 'Nann' and dropping 'Da Baddest Bitch,' she defined Southern female rap.",
-      hint: "Tap stations in Trina's vault or continue through the Artist Wing",
-      links: [
-        { label: "TNT (Trick & Trina) Stage →", go: "artist-tnt" },
-        { label: "Official Page", url: "https://slipnsliderecords.com/pages/trina" }
-      ],
-      hotspots: [
-        { id: "trina-wardrobe", x: 0.34, y: 0.44, label: "Couture Stage Coat", short: "Stage Coat", kind: "station",
-          eyebrow: "TRINA · ICONIC ERA",
-          title: "“It Was Game Over”",
-          note: "Ted Lucas spent months convincing Trina to sign. The moment her first record dropped, hip-hop changed forever.",
-          links: [{ label: "Lift 'Da Baddest Bitch' Vinyl →", go: "vinyl-shop" }]
-        },
-        { id: "trina-mic", x: 0.68, y: 0.54, label: "Diamond Mic", kind: "station",
-          eyebrow: "TRINA · LIVE & RADIO",
-          title: "Still Running Miami",
-          note: "Active on Slip-N-Slide's current roster with new 2026 music alongside Trick Daddy.",
-          links: [{ label: "Enter TNT Soundstage →", go: "artist-tnt" }]
-        }
-      ]
-    },
-
-    "artist-tnt": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.5,
-      plate: "assets/plates/artist-tnt.jpg",
-      video: "assets/video/artist-tnt.mp4",
-      eyebrow: "CURRENT ARTIST WING · THE DUO",
-      title: "TNT (Trick & Trina)",
-      note: "Miami's royal duo back on one stage. From 'Nann' in 1998 to their February 2026 Slip-N-Slide remix, Trick and Trina remain the label's heartbeat.",
-      hint: "Explore the TNT live stage or move to TYTE's control room",
-      links: [
-        { label: "Next: TYTE's Control Room →", go: "artist-tyte" },
-        { label: "Official TNT Page", url: "https://slipnsliderecords.com/pages/trick-daddy-trina" }
-      ],
-      hotspots: [
-        { id: "tnt-stage", x: 0.50, y: 0.45, label: "TNT Live Mics", kind: "station",
-          eyebrow: "TRICK DADDY & TRINA",
-          title: "Three Decades of Chemistry",
-          note: "Named in Slip-N-Slide's official Instagram bio and headlining the label's current roster.",
-          links: [{ label: "Back to All-Artists Session", go: "all-artists" }]
-        }
-      ]
-    },
-
-    "artist-tyte": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.45,
-      plate: "assets/plates/artist-tyte.jpg",
-      video: "assets/video/artist-tyte.mp4",
-      eyebrow: "CURRENT ARTIST WING · FLAGSHIP NEW WAVE",
-      title: "TYTE",
-      note: "The highest-streaming new-generation artist on Slip-N-Slide with 402K+ monthly Spotify listeners. 'Major' surpassed 10 million streams in December 2026.",
-      hint: "Tap the 10M+ plaque or mixing console to explore TYTE's releases",
-      links: [
-        { label: "Next: Mike Smiff →", go: "artist-mike" },
-        { label: "Official TYTE Page", url: "https://slipnsliderecords.com/pages/tyte" }
-      ],
-      hotspots: [
-        { id: "tyte-plaque", x: 0.67, y: 0.34, label: "10M+ Streams Plaque", short: "10M+ Streams", kind: "station",
-          eyebrow: "MILESTONE · DEC 2026",
-          title: "“Major” — 10 Million Streams",
-          note: "Alongside 'In Route' and 'Take The Rubber Off,' TYTE is bringing the authentic Florida sound to a global streaming audience.",
-          links: [{ label: "Inspect 'Major' in Vinyl Room →", go: "vinyl-shop" }]
-        },
-        { id: "tyte-desk", x: 0.48, y: 0.72, label: "Miami Beach Console", short: "Console", kind: "station",
-          eyebrow: "THE 305 SESSION LEAD",
-          title: "Leading the Next Era",
-          note: "TYTE anchors the all-artists group room as the primary protagonist of Slip-N-Slide's modern roster.",
-          links: [{ label: "Return to The 305 Session", go: "all-artists" }]
-        }
-      ]
-    },
-
-    "artist-mike": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.48,
-      plate: "assets/plates/artist-mike.jpg",
-      video: "assets/video/artist-mike.mp4",
-      eyebrow: "CURRENT ARTIST WING · WYNWOOD COURTYARD",
-      title: "Mike Smiff",
-      note: "Raw Miami lyricism rooted in truth and street wisdom. Known for 'God Is Real' featuring Toosii and collaborations with label-mate Trick Daddy.",
-      hint: "Tap Mike Smiff's notebook or boombox",
-      links: [
-        { label: "Next: Teenear →", go: "artist-teenear" },
-        { label: "Official Page", url: "https://slipnsliderecords.com/pages/mike-smiff" }
-      ],
-      hotspots: [
-        { id: "mike-book", x: 0.48, y: 0.62, label: "Lyric Notebook", kind: "station",
-          eyebrow: "MIKE SMIFF · STORYTELLING",
-          title: "“God Is Real” & Dade x Broward",
-          note: "Unfiltered South Florida songwriting carrying the classic Slip-N-Slide authenticity into a new decade.",
-          links: [{ label: "Next Artist: Teenear →", go: "artist-teenear" }]
-        }
-      ]
-    },
-
-    "artist-teenear": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.45,
-      plate: "assets/plates/artist-teenear.jpg",
-      video: "assets/video/artist-teenear.mp4",
-      eyebrow: "CURRENT ARTIST WING · MIAMI R&B",
-      title: "Teenear",
-      note: "Silky, modern Miami R&B voice backed by collaborations with Rick Ross ('Moment'), Lil Baby, Fetty Wap, and Wale.",
-      hint: "Tap Teenear's vocal mic or grand piano",
-      links: [
-        { label: "Next: Sebastian Mikael →", go: "artist-sebastian" },
-        { label: "Official Page", url: "https://slipnsliderecords.com/pages/teenear" }
-      ],
-      hotspots: [
-        { id: "teenear-mic", x: 0.43, y: 0.42, label: "“Moment” Studio Mic", kind: "station",
-          eyebrow: "TEENEAR · 2024–2026",
-          title: "“Moment” (feat. Rick Ross)",
-          note: "Released on Slip-N-Slide Records and spotlighted by CBS Miami during Ted Lucas's studio visit.",
-          links: [{ label: "Next Artist: Sebastian Mikael →", go: "artist-sebastian" }]
-        }
-      ]
-    },
-
-    "artist-sebastian": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.60,
-      plate: "assets/plates/artist-sebastian.jpg",
-      video: "assets/video/artist-sebastian.mp4",
-      eyebrow: "CURRENT ARTIST WING · ANALOG R&B",
-      title: "Sebastian Mikael",
-      note: "Discovered by Ted Lucas on YouTube from Sweden. Charted #8 on Billboard with 'Last Night' and crafted timeless soul with Salaam Remi, Rico Love, and Jim Jonsin.",
-      hint: "Tap the guitar or reel-to-reel tape machine",
-      links: [
-        { label: "Next: Babii J →", go: "artist-babiij" },
-        { label: "Official Page", url: "https://slipnsliderecords.com/pages/sebastian-mikael" }
-      ],
-      hotspots: [
-        { id: "seb-guitar", x: 0.50, y: 0.68, label: "Sunburst Guitar", kind: "station",
-          eyebrow: "SEBASTIAN MIKAEL · CRAFT",
-          title: "Stockholm to Miami",
-          note: "Proof that Ted Lucas's ear for raw talent reaches far beyond South Florida.",
-          links: [{ label: "Next Artist: Babii J →", go: "artist-babiij" }]
-        }
-      ]
-    },
-
-    "artist-babiij": {
-      backTo: "all-artists",
-      backLabel: "← The 305 Session",
-      mobileFocus: 0.55,
-      plate: "assets/plates/artist-babiij.jpg",
-      video: "assets/video/artist-babiij.mp4",
-      eyebrow: "CURRENT ARTIST WING · NEON VICE SUITE",
-      title: "Babii J",
-      note: "High-energy Miami next-generation rap and visual performer behind '4 And A Baby' and 'Respect' on Slip-N-Slide Records.",
-      hint: "Explore Babii J's creator suite or visit Legacy Hall",
-      links: [
-        { label: "Visit Legacy Hall →", go: "legacy-hall" },
-        { label: "Official Page", url: "https://slipnsliderecords.com/pages/babii-j" }
-      ],
-      hotspots: [
-        { id: "babii-rig", x: 0.28, y: 0.58, label: "Cinema Gimbal Rig", kind: "station",
-          eyebrow: "BABII J · VISUAL ERA",
-          title: "Built for Short-Form & Stage",
-          note: "Combining raw Miami energy with modern visual-first storytelling.",
-          links: [{ label: "Return to The 305 Session", go: "all-artists" }]
+          note: "The Voice of the Voiceless. Known for 'Chase Dis Money,' 'All Gas No Brakes Vol. 3,' and 'Paradise' with Trick Daddy and Trina.",
+          links: [{ label: "Fly to Mike Smiff's Wynwood Courtyard →", go: "artist-mike" }]
         }
       ]
     },
@@ -605,47 +450,47 @@ window.SNS_DATA = {
       video: "assets/video/legacy-hall.mp4",
       eyebrow: "LEGACY HALL · 30 MILLION+ RECORDS SOLD",
       title: "Pillars of Slip-N-Slide",
-      note: "Honoring the historic milestones and past-to-present legends who built Slip-N-Slide and maintain verified ties with the label today.",
-      hint: "Tap each backlit alcove or the center Key to the City pedestal",
+      note: "Honoring the historic milestones and legends with verified current ties to Slip-N-Slide Records. Tap the center Key to the City pedestal to celebrate.",
+      hint: "Tap any legend's section or trigger the 30M+ Key to Miami celebration",
       links: [
         { label: "Greatest Hits Vinyl Room →", go: "vinyl-shop" },
-        { label: "1994 Origin Story", short: "Origin", go: "origin-story" }
+        { label: "TNT Cultural Stage", go: "artist-tnt" }
       ],
       hotspots: [
         {
-          id: "leg-tnt", x: 0.16, y: 0.52, label: "Trick & Trina", kind: "station",
+          id: "leg-tnt", x: 0.16, y: 0.56, label: "Trick & Trina", kind: "station",
           eyebrow: "FOUNDING PILLARS · 1994–PRESENT",
           title: "Trick Daddy & Trina",
           note: "The first two stars who proved an independent Miami label could dominate nationwide. Active today on the Current Roster.",
-          links: [{ label: "Visit TNT Stage →", go: "artist-tnt" }]
+          links: [{ label: "Visit TNT Cultural Stage →", go: "artist-tnt" }]
         },
         {
-          id: "leg-ross", x: 0.34, y: 0.52, label: "Rick Ross", kind: "station",
+          id: "leg-ross", x: 0.34, y: 0.56, label: "Rick Ross", kind: "station",
           eyebrow: "VERIFIED CURRENT TIE · 2006 & 2024",
           title: "Rick Ross — Port of Miami",
-          note: "Ted Lucas developed Ross for years before 'Hustlin'' shook the world. Ross returned in 2024 to feature on Teenear's Slip-N-Slide single 'Moment' alongside Ted on CBS Miami.",
-          links: [{ label: "Inspect 'Port of Miami' Vinyl →", go: "vinyl-shop" }]
+          note: "Ted Lucas developed Ross for years before 'Hustlin'' shook the world. Ross returned in 2024 to feature on Teenear's Slip-N-Slide single 'Moment.'",
+          links: [{ label: "Spin 'Port of Miami' in Vinyl Room →", go: "vinyl-shop" }]
         },
         {
-          id: "leg-ted", x: 0.50, y: 0.52, label: "30M+ & Key to Miami", short: "30M+ · Key", kind: "lead",
+          id: "leg-ted", x: 0.50, y: 0.54, label: "30M+ & Key to Miami", short: "30M+ · Key", kind: "lead", celebrate: true,
           eyebrow: "TED LUCAS · CULTURAL ARCHITECT",
           title: "30 Million Records & Key to the City",
-          note: "Billboard's #1 Independent Record Label. Honored with the City of Miami Key to the City (Dec 2023), founder of TechNolij, and launched Slip-N-Slide Media in May 2025.",
-          links: [{ label: "Read 1994 Origin Story", go: "origin-story" }]
+          note: "Billboard's #1 Independent Record Label. Honored with the City of Miami Key to the City (Dec 2023), founder of TechNolij, and launched Slip-N-Slide Media.",
+          links: [{ label: "Rewind to Era I: 1994 Origin Studio", go: "origin-story" }]
         },
         {
-          id: "leg-plies", x: 0.67, y: 0.52, label: "Plies", kind: "station",
-          eyebrow: "VERIFIED CURRENT TIE · OFFICIAL ROSTER BIO",
+          id: "leg-plies", x: 0.67, y: 0.56, label: "Plies", kind: "station",
+          eyebrow: "VERIFIED CURRENT TIE · OFFICIAL ROSTER",
           title: "Plies — The Real Testament",
           note: "Gold and platinum Florida powerhouse featured today on Slip-N-Slide's official About page and Instagram bio.",
-          links: [{ label: "Inspect 'The Real Testament' Vinyl →", go: "vinyl-shop" }]
+          links: [{ label: "Spin 'The Real Testament' in Vinyl Room →", go: "vinyl-shop" }]
         },
         {
-          id: "leg-media", x: 0.85, y: 0.52, label: "Slip-N-Slide Media", short: "SNS Media", kind: "station",
-          eyebrow: "2025–2026 EXPANSION",
+          id: "leg-media", x: 0.85, y: 0.56, label: "Slip-N-Slide Media", short: "SNS Media", kind: "station",
+          eyebrow: "2025–2027 EXPANSION",
           title: "Film, Tech & Community",
-          note: "Extending the legacy through Slip-N-Slide Media ('Miami Kingpins'), the Ted Lucas Foundation, and TechNolij at Florida Memorial University.",
-          links: [{ label: "Explore Label-in-a-Box →", go: "label-services" }]
+          note: "Extending the legacy through Slip-N-Slide Media, the Ted Lucas Foundation, and TechNolij at Florida Memorial University.",
+          links: [{ label: "Enter Ted's Label-in-a-Box →", go: "label-services" }]
         }
       ]
     },
@@ -653,17 +498,15 @@ window.SNS_DATA = {
     "merch-boutique": {
       backTo: "lobby",
       backLabel: "← HQ Lobby",
-      mobileFocus: 0.52,
-      plate: "assets/plates/merch-boutique.jpg",
-      video: null,
       mode: "boutique",
-      eyebrow: "MIAMI DESIGN DISTRICT · SEPARATE MERCH BOUTIQUE",
-      title: "Slip-N-Slide Boutique",
-      note: "Drag sideways to glide garments across the brass rail. Pull down or tap any piece to inspect the fabric and twist it in 3D.",
-      hint: "Drag sideways to slide rack · Pull down or tap any garment to inspect",
+      mobileFocus: 0.5,
+      plate: "assets/plates/merch-boutique.jpg",
+      eyebrow: "OFFICIAL SHOPIFY BOUTIQUE · ALL 10 IN-STOCK APPAREL + 4 HATS",
+      title: "Slip-N-Slide Merch Boutique",
+      note: "Every garment on this wooden-hanger rack is real, in stock, and linked directly to slipnsliderecords.com. Slide horizontally to browse or pull down to inspect.",
+      hint: "Drag sideways to slide hangers · Pull down or tap a piece to inspect",
       links: [
-        { label: "Visit Greatest Hits Vinyl Room →", go: "vinyl-shop" },
-        { label: "Official Store", url: "https://slipnsliderecords.com/collections/merch" }
+        { label: "Shop All on slipnsliderecords.com →", url: "https://slipnsliderecords.com/collections/all" }
       ],
       hotspots: []
     },
@@ -671,16 +514,15 @@ window.SNS_DATA = {
     "vinyl-shop": {
       backTo: "lobby",
       backLabel: "← HQ Lobby",
-      plate: "assets/plates/vinyl-shop.jpg",
-      video: null,
       mode: "crate",
-      eyebrow: "HI-FI LISTENING BAR · SEPARATE RECORD SHOP",
-      title: "Greatest Hits Vinyl Crate",
-      note: "Seven landmark releases from Slip-N-Slide's current roster and verified-tie legends. Tap or pull up a sleeve to inspect, or swipe sideways to browse.",
-      hint: "Tap or pull up a sleeve · Swipe sideways to flip through Greatest Hits",
+      mobileFocus: 0.5,
+      plate: "assets/plates/vinyl-shop.jpg",
+      eyebrow: "GREATEST HITS VINYL ROOM · 30s AUDIO PREVIEWS",
+      title: "Home of the Hits Listening Shelf",
+      note: "Browse three decades of Slip-N-Slide classics side by side. Tap any sleeve to lift it, hear a 30-second preview, and open the full album on Spotify.",
+      hint: "Drag sideways or use arrows to browse · Tap any record to lift and listen",
       links: [
-        { label: "Visit Merch Boutique →", go: "merch-boutique" },
-        { label: "Visit Legacy Hall", go: "legacy-hall" }
+        { label: "Explore Legacy Hall", go: "legacy-hall" }
       ],
       hotspots: []
     },
@@ -688,45 +530,260 @@ window.SNS_DATA = {
     "label-services": {
       backTo: "lobby",
       backLabel: "← HQ Lobby",
-      mobileFocus: 0.7,
+      mobileFocus: 0.65,
       plate: "assets/plates/label-services.jpg",
       video: "assets/video/label-services.mp4",
-      eyebrow: "EXECUTIVE WAR ROOM · GIL MARKETING DEMO",
-      title: "Label Services & Label-in-a-Box",
-      note: "A turnkey digital operating system built for Slip-N-Slide Records. Tap any station on the strategy table to preview what powers every release.",
-      hint: "Tap each war-room station to inspect the Label-in-a-Box system",
+      eyebrow: "EXECUTIVE COMMAND CENTER · LABEL-IN-A-BOX FOR TED LUCAS",
+      title: "Built to Scale the Next 30 Years",
+      note: "From a 1994 trunk hustle to a modern digital empire. Tap each pillar on Ted's command table to see the full Gil Marketing Label-in-a-Box operating system.",
+      hint: "Tap each station to inspect the six Label-in-a-Box growth pillars",
       links: [
-        { label: "Return to HQ Lobby", go: "lobby" },
-        { label: "The 305 Session", short: "305 Session", go: "all-artists" }
+        { label: "Visit Official Merch Boutique →", go: "merch-boutique" },
+        { label: "The 305 Session", go: "all-artists" }
       ],
       hotspots: [
         {
-          id: "svc-worlds", x: 0.20, y: 0.36, label: "1. 3D Artist Worlds", short: "1 · 3D Worlds", kind: "station",
-          eyebrow: "LABEL-IN-A-BOX · FLAGSHIP ENGINE",
-          title: "Turnkey 3D World Per Release",
-          note: "Launch every album drop with a bespoke browser link uniting living video, interactive merch, and vinyl crates—no app download required.",
-          links: [{ label: "See Live Merch Rack →", go: "merch-boutique" }]
+          id: "svc-worlds", x: 0.14, y: 0.38, label: "1. 3D Artist Worlds", short: "1 · 3D Worlds", kind: "station",
+          eyebrow: "PILLAR I · IMMERSIVE RELEASES",
+          title: "Turnkey 3D World Per Album Drop",
+          note: "Give every roster release its own browser-native cinematic world uniting living video, Shopify merch racks, and playable vinyl — zero app download required.",
+          links: [{ label: "See Live 305 Session →", go: "all-artists" }]
         },
         {
-          id: "svc-ops", x: 0.30, y: 0.60, label: "2. 24/7 AI Label Ops", short: "2 · AI Ops", kind: "station",
-          eyebrow: "LABEL-IN-A-BOX · AUTOMATION",
-          title: "Demo Intake, Press & Release Ops",
-          note: "Automated artist intake, press-kit generation, social clip distribution, and real-time streaming dashboards running around the clock.",
-          links: [{ label: "View Current Roster →", go: "all-artists" }]
+          id: "svc-clipping", x: 0.28, y: 0.56, label: "2. Content & Clipping", short: "2 · Clipping", kind: "station",
+          eyebrow: "PILLAR II · SHORT-FORM ENGINE",
+          title: "High-Retention Clipping & Daily Distribution",
+          note: "Turn studio sessions, classic Trick & Trina catalog moments, and new drops into viral short-form clip campaigns across TikTok, Reels, and Shorts.",
+          links: [{ label: "See TNT Cultural Stage →", go: "artist-tnt" }]
         },
         {
-          id: "svc-catalog", x: 0.62, y: 0.46, label: "3. 30M+ Catalog & Sync", short: "3 · Catalog", kind: "station",
-          eyebrow: "LABEL-IN-A-BOX · MONETIZATION",
-          title: "Catalog Revitalization & Drops",
-          note: "Turn classic Slip-N-Slide anthems into limited vinyl pressings, Design District capsule drops, and high-margin sync placements.",
-          links: [{ label: "Open Greatest Hits Crate →", go: "vinyl-shop" }]
+          id: "svc-merch", x: 0.43, y: 0.44, label: "3. Merch & Shopify", short: "3 · Merch", kind: "station",
+          eyebrow: "PILLAR III · DIRECT-TO-FAN COMMERCE",
+          title: "Merch Drops & Live Shopify Sync",
+          note: "Design limited capsule collections and connect live Shopify inventory straight into interactive 3D boutiques so fans buy where they discover.",
+          links: [{ label: "Open Live Merch Boutique →", go: "merch-boutique" }]
         },
         {
-          id: "svc-media", x: 0.88, y: 0.38, label: "4. Brand & Media Deals", short: "4 · Media Deals", kind: "station",
-          eyebrow: "LABEL-IN-A-BOX · SPONSORSHIPS",
-          title: "Slip-N-Slide Media & Partnerships",
-          note: "Package the label's Miami cultural authority—from 'Miami Kingpins' to Art Week activations—into recurring sponsor revenue.",
-          links: [{ label: "Return to Ocean Drive", go: "ocean-drive" }]
+          id: "svc-sponsors", x: 0.58, y: 0.56, label: "4. Outreach & Sponsors", short: "4 · Sponsors", kind: "station",
+          eyebrow: "PILLAR IV · PARTNERSHIPS",
+          title: "Outbound Outreach, Brand & Sponsor Deals",
+          note: "Targeted founder-level outreach packaging Slip-N-Slide's 30-year Miami cultural authority into recurring brand sponsorships and commercial partnerships.",
+          links: [{ label: "Explore Legacy Hall →", go: "legacy-hall" }]
+        },
+        {
+          id: "svc-events", x: 0.72, y: 0.42, label: "5. Label Deals & Events", short: "5 · Events", kind: "station",
+          eyebrow: "PILLAR V · PACKAGES & ACTIVATIONS",
+          title: "Label Deals, Packages & Live Events",
+          note: "Custom release packages, artist rollout campaigns, Art Week / Miami activations, and VIP event sponsorships structured to drive immediate revenue.",
+          links: [{ label: "Listen in Vinyl Room →", go: "vinyl-shop" }]
+        },
+        {
+          id: "svc-ops", x: 0.87, y: 0.54, label: "6. 24/7 AI Label Ops", short: "6 · AI Ops", kind: "station",
+          eyebrow: "PILLAR VI · ALWAYS-ON INFRASTRUCTURE",
+          title: "Automated Release Ops & Catalog Monetization",
+          note: "Round-the-clock artist intake, press kits, streaming milestone alerts, and catalog revitalization keeping every Slip-N-Slide artist moving without overhead.",
+          links: [{ label: "Return to HQ Lobby →", go: "lobby" }]
+        }
+      ]
+    },
+
+    "artist-trick": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.58,
+      plate: "assets/plates/artist-trick.jpg",
+      video: "assets/video/artist-trick.mp4",
+      eyebrow: "LIBERTY CITY · CAROL CITY ROOTS MEET LUXURY",
+      title: "Trick Daddy",
+      note: "The voice that launched Slip-N-Slide in 1994. Liberty City brick meets multi-platinum gold — writing 'Based on a True Story' by hand and carrying the 305 worldwide.",
+      hint: "Tap the 1994 gold mic or lyric notebook, or jump to the TNT stage",
+      links: [
+        { label: "TNT (Trick & Trina) Cultural Stage →", go: "artist-tnt" },
+        { label: "Official Artist Page", url: "https://slipnsliderecords.com/pages/trick-daddy" },
+        { label: "Spin His Vinyl", go: "vinyl-shop" }
+      ],
+      hotspots: [
+        { id: "trick-mic", x: 0.24, y: 0.76, label: "1994 Gold Mic", short: "Gold Mic", kind: "station",
+          eyebrow: "TRICK DADDY · CATALOG",
+          title: "Based on a True Story → Thugs Are Us",
+          note: "From Pork-n-Beans in Liberty City to multi-platinum classics. Trick Daddy's raw honesty built Slip-N-Slide's foundation.",
+          links: [{ label: "Spin 'Thugs Are Us' in Vinyl Room →", go: "vinyl-shop" }]
+        },
+        { id: "trick-notebook", x: 0.45, y: 0.82, label: "1994 Lyric Notebook", short: "Lyrics", kind: "station",
+          eyebrow: "LIBERTY CITY · WRITTEN FROM REAL LIFE",
+          title: "Street Grit & Luxury Legacy",
+          note: "Every bar started on lined paper. Thirty years later, Trick Daddy remains the unmistakable OG heartbeat of Miami hip-hop.",
+          links: [{ label: "Fly to Trina's Vault →", go: "artist-trina" }]
+        }
+      ]
+    },
+
+    "artist-trina": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.5,
+      plate: "assets/plates/artist-trina.jpg",
+      video: "assets/video/artist-trina.mp4",
+      eyebrow: "MIAMI BEACH · DIAMOND PRINCESS VAULT",
+      title: "Trina",
+      note: "Liberty City's Diamond Princess. Once Ted Lucas signed Trina after 'Nann,' he said it was game over — and she still sets the blueprint for Miami royalty.",
+      hint: "Explore the Diamond Princess Vault or step onto the TNT stage",
+      links: [
+        { label: "TNT (Trick & Trina) Cultural Stage →", go: "artist-tnt" },
+        { label: "Official Artist Page", url: "https://slipnsliderecords.com/pages/trina" },
+        { label: "Spin 'Da Baddest Bitch'", go: "vinyl-shop" }
+      ],
+      hotspots: [
+        { id: "trina-mic", x: 0.65, y: 0.54, label: "Diamond Mic", kind: "station",
+          eyebrow: "TRINA · BREAKOUT CLASSIC",
+          title: "Da Baddest Bitch (2000)",
+          note: "Gold-certified debut that redefined Southern female hip-hop and cemented Slip-N-Slide as a national powerhouse.",
+          links: [{ label: "Listen in Vinyl Room →", go: "vinyl-shop" }]
+        }
+      ]
+    },
+
+    "artist-tnt": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.5,
+      plate: "assets/plates/artist-tnt.jpg",
+      video: "assets/video/artist-tnt.mp4",
+      eyebrow: "FEATURED CULTURAL PILLAR · MIAMI ROYALTY",
+      title: "TNT — Trick Daddy & Trina",
+      note: "The two founding titans who built Slip-N-Slide from the pavement up and still carry the label's torch today — from 'Nann' in 1998 to their 2026 Slip-N-Slide remix.",
+      hint: "Celebrate Miami's royal duo or fly to Trick or Trina's solo suites",
+      links: [
+        { label: "Trick Daddy's Studio →", go: "artist-trick" },
+        { label: "Trina's Vault →", go: "artist-trina" },
+        { label: "Official TNT Page", url: "https://slipnsliderecords.com/pages/trick-daddy-trina" }
+      ],
+      hotspots: [
+        { id: "tnt-duo", x: 0.50, y: 0.44, label: "TNT · 30 Years of 305", short: "TNT Legacy", kind: "lead",
+          eyebrow: "SLIP-N-SLIDE CULTURAL NOD · 1998–PRESENT",
+          title: "Unmatched Miami Chemistry",
+          note: "Raw, unapologetic, and still active on the roster. Shop the Limited Edition Trick Daddy & Trina Pool Tee in the official boutique.",
+          links: [{ label: "See TNT Pool Tee in Merch Boutique →", go: "merch-boutique" }]
+        }
+      ]
+    },
+
+    "artist-tyte": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.5,
+      plate: "assets/plates/artist-tyte.jpg",
+      video: "assets/video/artist-tyte.mp4",
+      eyebrow: "BRICKELL · SSL CONTROL TOWER",
+      title: "TYTE",
+      note: "Leading Slip-N-Slide's modern streaming wave with over 400K monthly Spotify listeners. His breakout anthem 'Major' crossed 10 million streams in December 2026.",
+      hint: "Tap the framed Major platinum plaque to spin the record",
+      links: [
+        { label: "Spin 'Major' in Vinyl Room →", go: "vinyl-shop" },
+        { label: "Official Artist Page", url: "https://slipnsliderecords.com/pages/tyte" }
+      ],
+      hotspots: [
+        { id: "tyte-major", x: 0.25, y: 0.34, label: "“Major” · 10M+ Plaque", short: "Major 10M+", kind: "lead",
+          eyebrow: "MILESTONE · DEC 2026",
+          title: "“Major” — 10 Million+ Streams",
+          note: "Alongside 'In Route' and 'Take The Rubber Off,' TYTE is taking the authentic Florida sound global.",
+          links: [{ label: "Listen to 'Major' in Vinyl Room →", go: "vinyl-shop" }]
+        }
+      ]
+    },
+
+    "artist-mike": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.5,
+      plate: "assets/plates/artist-mike.jpg",
+      video: "assets/video/artist-mike.mp4",
+      eyebrow: "WYNWOOD WALLS · COURTYARD STUDIO",
+      title: "Mike Smiff",
+      note: "The Voice of the Voiceless. Signed to Slip-N-Slide in 2017 behind his breakout 'Chase Dis Money,' 'All Gas No Brakes Vol. 3,' and 'Paradise' with Trick Daddy and Trina.",
+      hint: "Tap Mike Smiff's courtyard booth or return to the 305 Session",
+      links: [
+        { label: "Official Artist Page →", url: "https://slipnsliderecords.com/pages/mike-smiff" },
+        { label: "Next: Teenear's Conservatory", go: "artist-teenear" }
+      ],
+      hotspots: [
+        { id: "mike-story", x: 0.34, y: 0.58, label: "Chase Dis Money", kind: "station",
+          eyebrow: "SOUTH MIAMI STORYTELLER",
+          title: "The Voice of the Voiceless",
+          note: "Over 4 million video views on 'Chase Dis Money,' collaborations with Boosie, Mozzy, and City Girls, and television placements on OWN.",
+          links: [{ label: "Back to 305 Session →", go: "all-artists" }]
+        }
+      ]
+    },
+
+    "artist-teenear": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.5,
+      plate: "assets/plates/artist-teenear.jpg",
+      video: "assets/video/artist-teenear.mp4",
+      eyebrow: "CORAL GABLES · SUNSET GLASS CONSERVATORY",
+      title: "Teenear",
+      note: "Miami R&B powerhouse carrying Slip-N-Slide's melodic side. Released 'Moment' featuring Rick Ross alongside collaborations with Lil Baby and Wale.",
+      hint: "Tap the conservatory mic or fly to Sebastian Mikael's loft",
+      links: [
+        { label: "Official Artist Page →", url: "https://slipnsliderecords.com/pages/teenear" },
+        { label: "Next: Sebastian Mikael", go: "artist-sebastian" }
+      ],
+      hotspots: [
+        { id: "teenear-moment", x: 0.54, y: 0.42, label: "“Moment” feat. Rick Ross", short: "Moment", kind: "station",
+          eyebrow: "SLIP-N-SLIDE R&B · 2024",
+          title: "Bridging Eras on Slip-N-Slide",
+          note: "Teenear reunited Rick Ross with Ted Lucas's Slip-N-Slide banner on 'Moment,' featured on CBS Miami.",
+          links: [{ label: "Visit Legacy Hall →", go: "legacy-hall" }]
+        }
+      ]
+    },
+
+    "artist-sebastian": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.5,
+      plate: "assets/plates/artist-sebastian.jpg",
+      video: "assets/video/artist-sebastian.mp4",
+      eyebrow: "DESIGN DISTRICT · ANALOG LOFT",
+      title: "Sebastian Mikael",
+      note: "Stockholm-born, Miami-backed R&B singer, songwriter, and guitarist crafting lush analog soul under the Slip-N-Slide banner.",
+      hint: "Explore Sebastian Mikael's analog loft or visit Babii J's suite",
+      links: [
+        { label: "Official Artist Page →", url: "https://slipnsliderecords.com/pages/sebastian-mikael" },
+        { label: "Next: Babii J", go: "artist-babiij" }
+      ],
+      hotspots: [
+        { id: "seb-tape", x: 0.24, y: 0.48, label: "Analog Tape Soul", kind: "station",
+          eyebrow: "SEBASTIAN MIKAEL · CRAFT",
+          title: "Stockholm to Miami",
+          note: "Blending classic guitar grooves and warm reel-to-reel textures with Slip-N-Slide's timeless hitmaking pedigree.",
+          links: [{ label: "Back to 305 Session →", go: "all-artists" }]
+        }
+      ]
+    },
+
+    "artist-babiij": {
+      backTo: "all-artists",
+      backLabel: "← The 305 Session",
+      mobileFocus: 0.5,
+      plate: "assets/plates/artist-babiij.jpg",
+      video: "assets/video/artist-babiij.mp4",
+      eyebrow: "SIGNED ARTIST · PANAMA CITY (GLENWOOD), FL",
+      title: "Babii J",
+      note: "Signed to Slip-N-Slide Records in 2021. Former high school star athlete turned trap-hip-hop artist who opened for Yung Bleu and Kevin Gates and recorded with Lil Baby and Fredo Bang.",
+      hint: "Explore Babii J's official roster page or return to the 305 Session",
+      links: [
+        { label: "Official Artist Page →", url: "https://slipnsliderecords.com/pages/babii-j" },
+        { label: "Back to 305 Session", go: "all-artists" }
+      ],
+      hotspots: [
+        { id: "babii-mixtape", x: 0.50, y: 0.46, label: "Word On The Street", kind: "station",
+          eyebrow: "BABII J · SLIP-N-SLIDE SIGNEE",
+          title: "From Glenwood to the 305",
+          note: "Hosted by Bigga Rankins on 'The Whole Truth' and followed by his Slip-N-Slide mixtape 'Word On The Street.'",
+          links: [{ label: "Back to 305 Session →", go: "all-artists" }]
         }
       ]
     }

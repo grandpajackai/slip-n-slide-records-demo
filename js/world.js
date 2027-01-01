@@ -47,76 +47,199 @@
   const transitionLayer = document.getElementById("transition-layer");
   const skipTransBtn = document.getElementById("skip-trans-btn");
 
+  const miamiSwitch = document.getElementById("miami-switch");
+  const miamiMapStage = document.getElementById("miami-map-stage");
+  const miamiPin = document.getElementById("miami-pin");
+  const miamiHudArea = document.getElementById("miami-hud-area");
+  const miamiHudName = document.getElementById("miami-hud-name");
+  const miamiHudCoords = document.getElementById("miami-hud-coords");
+  const celebrateCanvas = document.getElementById("celebrate-canvas");
+  const tabApparel = document.getElementById("tab-apparel");
+  const tabHats = document.getElementById("tab-hats");
+
+  // Only Ocean Drive -> HQ Lobby uses a filmed entrance video (Ted opens from inside).
+  // Every Lobby door uses a true spatial Steadicam focal zoom into its real physical doorway (no spawning doors).
+  // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
-    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4",
-    "ocean-drive->origin-story": "assets/video/trans-trunk-to-origin.mp4",
-    "lobby->origin-story": "assets/video/trans-lobby-to-origin.mp4",
-    "lobby->all-artists": "assets/video/trans-lobby-to-session.mp4",
-    "lobby->legacy-hall": "assets/video/trans-lobby-to-legacy.mp4",
-    "lobby->merch-boutique": "assets/video/trans-lobby-to-merch.mp4",
-    "lobby->vinyl-shop": "assets/video/trans-lobby-to-vinyl.mp4",
-    "lobby->label-services": "assets/video/trans-lobby-to-services.mp4",
-    "all-artists->lobby": "assets/video/trans-session-to-lobby.mp4",
-    "all-artists->artist-trick": "assets/video/trans-session-to-trick.mp4",
-    "all-artists->artist-trina": "assets/video/trans-session-to-trina.mp4",
-    "all-artists->artist-tnt": "assets/video/trans-session-to-tnt.mp4",
-    "all-artists->artist-tyte": "assets/video/trans-session-to-tyte.mp4",
-    "all-artists->artist-mike": "assets/video/trans-session-to-mike.mp4",
-    "all-artists->artist-teenear": "assets/video/trans-session-to-teenear.mp4",
-    "all-artists->artist-sebastian": "assets/video/trans-session-to-sebastian.mp4",
-    "all-artists->artist-babiij": "assets/video/trans-session-to-babiij.mp4"
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4"
   };
 
   const INTRO_BEATS = [
     {
       start: 0.0,
-      eyebrow: "LIBERTY CITY · SUNTOWN RECORDS",
-      title: "The Seed Was Planted",
-      note: "Ted Lucas's father wired a local studio called Suntown Records. Inside, Ted met Derek “Hollywood” Harris — Trick Daddy's brother — who sparked his love for music."
-    },
-    {
-      start: 5.55,
-      eyebrow: "COLLEGE PRACTICE · THE LIGHTBULB",
-      title: "Walking Away From the NFL",
-      note: "Realizing the NFL odds were slim, Ted learned Luther Campbell owned his own label. “So you tell me a Black guy can own a record company too? That's when the light bulb clicked.”"
-    },
-    {
-      start: 12.10,
-      eyebrow: "THE PROMISE · LIBERTY CITY",
-      title: "Keeping Word to Hollywood",
-      note: "After Hollywood was tragically killed, Ted honored his promise to look after his younger brother. While Trick Daddy wrote “Based on a True Story” in prison, Ted built a label waiting for his release."
-    },
-    {
-      start: 18.65,
-      eyebrow: "EST. 1994 · SLIP-N-SLIDE RECORDS",
-      title: "“Slide to the Top”",
-      note: "In 1994, Ted Lucas founded Slip-N-Slide Records in Miami, betting everything on the raw, unfiltered sound of Liberty City and the 305."
-    },
-    {
-      start: 23.20,
-      eyebrow: "HOMESTEAD FLEA MARKET TO ORLANDO",
-      title: "Every Record From the Trunk",
-      note: "Week after week up the Florida Turnpike, Ted packed his sedan trunk with Slip-N-Slide CDs, selling hand to hand from Homestead to Orlando until Florida caught fire."
-    },
-    {
-      start: 28.75,
-      eyebrow: "1998 · LIBERTY CITY'S DIAMOND PRINCESS",
-      title: "Trina Signs. “Game Over.”",
-      note: "Trick Daddy brought in Trina for one breakout verse on “Nann.” The moment Ted heard her in the booth, he signed her — and Miami hip-hop changed forever."
-    },
-    {
-      start: 35.30,
-      eyebrow: "30 MILLION+ RECORDS SOLD",
-      title: "Billboard #1 Indie & Key to the City",
-      note: "From multi-platinum classics to Billboard's #1 Independent Record Label and the Key to the City of Miami, Slip-N-Slide proved independent ownership could rule the world."
-    },
-    {
-      start: 39.85,
-      eyebrow: "OCEAN DRIVE · MIAMI BEACH",
-      title: "Home of the Hits",
-      note: "Thirty years later, the doors are open. Welcome to Slip-N-Slide Records HQ."
+      eyebrow: "OCEAN DRIVE · MIAMI BEACH · EST. 1994",
+      title: "Slip-N-Slide Records",
+      note: "Founder Ted Lucas steps inside the Home of the Hits. Enter when you're ready."
     }
   ];
+
+  /* -------------------- Vinyl 30-Second Preview Audio (Deezer JSONP) -------------------- */
+  let vinylAudio = null;
+  let vinylAudioPlaying = false;
+  const previewCache = {};
+
+  function stopVinylAudio() {
+    if (vinylAudio) {
+      try { vinylAudio.pause(); } catch (e) {}
+      vinylAudio = null;
+    }
+    vinylAudioPlaying = false;
+  }
+
+  function fetchPreviewUrl(query) {
+    if (!query) return Promise.resolve(null);
+    if (previewCache[query] !== undefined) return Promise.resolve(previewCache[query]);
+    return new Promise((resolve) => {
+      const cb = "snsDzCb_" + Math.random().toString(36).slice(2, 9);
+      const timer = setTimeout(() => {
+        delete window[cb];
+        previewCache[query] = null;
+        resolve(null);
+      }, 4500);
+      window[cb] = function (res) {
+        clearTimeout(timer);
+        delete window[cb];
+        const url = res && res.data && res.data[0] && res.data[0].preview ? res.data[0].preview : null;
+        previewCache[query] = url;
+        resolve(url);
+      };
+      const s = document.createElement("script");
+      s.src = "https://api.deezer.com/search?q=" + encodeURIComponent(query) + "&limit=1&output=jsonp&callback=" + cb;
+      s.onerror = () => {
+        clearTimeout(timer);
+        delete window[cb];
+        previewCache[query] = null;
+        resolve(null);
+      };
+      document.head.appendChild(s);
+      setTimeout(() => s.remove(), 5000);
+    });
+  }
+
+  function playAlbumPreview(album, onStateChange) {
+    stopVinylAudio();
+    fetchPreviewUrl(album.previewQuery).then((url) => {
+      if (!url || state.scene !== "vinyl-shop") return;
+      const a = new Audio(url);
+      a.volume = 0.72;
+      vinylAudio = a;
+      a.addEventListener("ended", () => {
+        vinylAudioPlaying = false;
+        if (onStateChange) onStateChange(false);
+      });
+      const p = a.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          vinylAudioPlaying = true;
+          if (onStateChange) onStateChange(true);
+        }).catch(() => {
+          vinylAudioPlaying = false;
+          if (onStateChange) onStateChange(false);
+        });
+      }
+    });
+  }
+
+  /* -------------------- Legacy Hall 30M+ Golden Firework & Sparkle Celebration -------------------- */
+  function triggerCelebration() {
+    if (!celebrateCanvas) return;
+    celebrateCanvas.hidden = false;
+    const cw = celebrateCanvas.width = frame.clientWidth || 1280;
+    const ch = celebrateCanvas.height = frame.clientHeight || 720;
+    const ctx = celebrateCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const particles = [];
+    const bursts = [
+      { x: cw * 0.50, y: ch * 0.36, count: 55 },
+      { x: cw * 0.36, y: ch * 0.30, count: 35 },
+      { x: cw * 0.64, y: ch * 0.30, count: 35 }
+    ];
+    const palette = ["#f6e1b4", "#e6c28b", "#f08a6c", "#ffffff", "#ffd98a"];
+    bursts.forEach((b) => {
+      for (let i = 0; i < b.count; i++) {
+        const ang = (Math.PI * 2 * i) / b.count + (Math.random() - 0.5) * 0.3;
+        const spd = 1.6 + Math.random() * 5.2;
+        particles.push({
+          x: b.x, y: b.y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.2,
+          life: 1,
+          decay: 0.011 + Math.random() * 0.014,
+          r: 1.5 + Math.random() * 2.8,
+          col: palette[i % palette.length]
+        });
+      }
+    });
+
+    function tick() {
+      ctx.clearRect(0, 0, cw, ch);
+      let alive = 0;
+      for (const p of particles) {
+        if (p.life <= 0) continue;
+        alive++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.065;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (alive > 0 && state.scene === "legacy-hall") {
+        requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, cw, ch);
+        celebrateCanvas.hidden = true;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* -------------------- GTA V-Style Miami-Dade Aerial Switch -------------------- */
+  function playMiamiSwitch(targetSceneId) {
+    const pin = DATA.artistMapCoords && DATA.artistMapCoords[targetSceneId];
+    if (!pin || !miamiSwitch) {
+      playCameraMove(targetSceneId);
+      return;
+    }
+    state.transitioning = true;
+    stage.classList.add("is-transitioning");
+    drawer.hidden = true;
+    roomDialog.hidden = true;
+
+    miamiHudArea.textContent = pin.area;
+    miamiHudName.textContent = pin.name;
+    miamiHudCoords.textContent = pin.coords;
+    miamiPin.style.left = (pin.x * 100) + "%";
+    miamiPin.style.top = (pin.y * 100) + "%";
+    miamiMapStage.style.transformOrigin = (pin.x * 100) + "% " + (pin.y * 100) + "%";
+    miamiMapStage.style.transition = "none";
+    miamiMapStage.style.transform = "scale(1.0)";
+    miamiSwitch.hidden = false;
+    void miamiSwitch.offsetWidth;
+    miamiSwitch.classList.add("is-open");
+
+    // Step 1: Lock on aerial map -> Step 2: GTA-style zoom straight into the neighborhood pin
+    setTimeout(() => {
+      miamiMapStage.style.transition = "transform 0.92s cubic-bezier(0.22, 1, 0.36, 1)";
+      miamiMapStage.style.transform = "scale(2.55)";
+      commitScene(targetSceneId);
+    }, 340);
+
+    setTimeout(() => {
+      miamiSwitch.classList.remove("is-open");
+      state.transitioning = false;
+      stage.classList.remove("is-transitioning");
+      setTimeout(() => {
+        miamiSwitch.hidden = true;
+      }, 360);
+    }, 1220);
+  }
 
   const state = {
     scene: "ocean-drive",
@@ -377,9 +500,13 @@
     });
   }
 
+  let drawerTab = "apparel";
   function buildDrawer() {
     drawerGrid.innerHTML = "";
-    DATA.merch.forEach((item, index) => {
+    const list = drawerTab === "hats" ? (DATA.hats || []) : (DATA.merch || []);
+    if (tabApparel) tabApparel.classList.toggle("is-active", drawerTab === "apparel");
+    if (tabHats) tabHats.classList.toggle("is-active", drawerTab === "hats");
+    list.forEach((item, index) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "drawer-card";
@@ -389,7 +516,17 @@
         "<span>" + item.price + "</span>";
       card.addEventListener("click", () => {
         drawer.hidden = true;
-        if (state.wardrobe) {
+        if (drawerTab === "hats") {
+          setCaption(
+            "OFFICIAL HEADWEAR · " + item.price,
+            item.title,
+            item.note,
+            [
+              { label: "Shop on slipnsliderecords.com →", url: item.url },
+              { label: "Back to Apparel Rack", onClick: () => { drawerTab = "apparel"; buildDrawer(); drawer.hidden = false; } }
+            ]
+          );
+        } else if (state.wardrobe) {
           state.wardrobe.inspect(index);
           setMerchCaption(item);
         }
@@ -397,6 +534,8 @@
       drawerGrid.appendChild(card);
     });
   }
+  if (tabApparel) tabApparel.addEventListener("click", () => { drawerTab = "apparel"; buildDrawer(); });
+  if (tabHats) tabHats.addEventListener("click", () => { drawerTab = "hats"; buildDrawer(); });
 
   function setMerchCaption(item) {
     setCaption(
@@ -418,31 +557,50 @@
   }
 
   function setAlbumCaption(album) {
-    setCaption(
-      "GREATEST HITS VINYL · " + album.year,
-      album.title,
-      album.artist + " — " + album.note,
-      [
-        { label: "Listen on Spotify →", url: album.url },
-        {
-          label: "Next Record",
-          onClick: () => {
-            if (state.crate) {
-              const next = state.crate.stepAlbum(1);
-              if (next) setAlbumCaption(next);
+    const renderCap = (isPlaying) => {
+      setCaption(
+        "GREATEST HITS VINYL · " + album.year,
+        album.title,
+        album.artist + " — " + album.note,
+        [
+          {
+            label: isPlaying ? "Pause 30s Preview" : "Play 30s Preview ♪",
+            onClick: () => {
+              if (vinylAudio && !vinylAudio.paused) {
+                vinylAudio.pause();
+                vinylAudioPlaying = false;
+                renderCap(false);
+              } else if (vinylAudio) {
+                vinylAudio.play().then(() => { vinylAudioPlaying = true; renderCap(true); }).catch(() => {});
+              } else {
+                playAlbumPreview(album, renderCap);
+              }
+            }
+          },
+          { label: "Listen on Spotify →", url: album.url },
+          {
+            label: "Next Record",
+            onClick: () => {
+              if (state.crate) {
+                const next = state.crate.stepAlbum(1);
+                if (next) setAlbumCaption(next);
+              }
+            }
+          },
+          {
+            label: "Return to Shelf",
+            onClick: () => {
+              stopVinylAudio();
+              if (state.crate) state.crate.returnLifted();
+              const sc = DATA.scenes["vinyl-shop"];
+              setCaption(sc.eyebrow, sc.title, sc.note, sc.links);
             }
           }
-        },
-        {
-          label: "Return to Crate",
-          onClick: () => {
-            if (state.crate) state.crate.returnLifted();
-            const sc = DATA.scenes["vinyl-shop"];
-            setCaption(sc.eyebrow, sc.title, sc.note, sc.links);
-          }
-        }
-      ]
-    );
+        ]
+      );
+    };
+    renderCap(false);
+    playAlbumPreview(album, renderCap);
   }
 
   /* Keep desktop labels inside the viewport at the camera's destination position */
@@ -757,6 +915,10 @@
         playFilmedTransition(TRANSITIONS[key], sceneId);
         return;
       }
+      if (sceneId.startsWith("artist-") && (state.scene === "all-artists" || state.scene.startsWith("artist-"))) {
+        playMiamiSwitch(sceneId);
+        return;
+      }
       playCameraMove(sceneId, opts);
       return;
     }
@@ -767,6 +929,8 @@
     const sc = DATA.scenes[sceneId];
     if (!sc) return;
 
+    stopVinylAudio();
+    if (celebrateCanvas) celebrateCanvas.hidden = true;
     const token = ++state.navToken;
     state.scene = sceneId;
     state.activeHotspot = null;
@@ -841,9 +1005,6 @@
       crate.mount(worldLayer, {
         mobile,
         albums: DATA.albums,
-        slots: mobile ? DATA.crateGeometry.slotsMobile : DATA.crateGeometry.slotsDesktop,
-        well: DATA.crateGeometry.well,
-        lip: DATA.crateGeometry.lip,
         plateSrc: sc.plate
       });
       state.crate = crate;
@@ -1115,7 +1276,7 @@
     introOverlay.classList.remove("is-fading");
     introOverlay.hidden = false;
     introVideo.classList.remove("is-ready");
-    introVideo.src = "assets/video/intro-film.mp4";
+    introVideo.src = "assets/video/intro-arrival.mp4";
     introVideo.currentTime = 0;
 
     // Set beat 0 immediately so there's zero blank screen
@@ -1144,7 +1305,7 @@
   introVideo.addEventListener("timeupdate", () => {
     if (!state.introActive) return;
     const t = introVideo.currentTime || 0;
-    const dur = introVideo.duration || 45.88;
+    const dur = introVideo.duration || 8.04;
     introProgressBar.style.width = Math.min(100, (t / dur) * 100) + "%";
     let beatIdx = 0;
     for (let i = 0; i < INTRO_BEATS.length; i++) {
@@ -1165,6 +1326,7 @@
   /* -------------------- Boot -------------------- */
   buildDrawer();
   buildDirectory();
+  loadMerchImages();
   buildArtistPicker();
   layoutFrame();
   const initial = window.location.hash.replace(/^#/, "");
