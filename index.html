@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Slip-N-Slide Records — Home of the Hits · Est. 1994 (Miami, FL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/world.css?v=1" />
+  <link rel="stylesheet" href="css/sns-theme.css?v=1" />
+</head>
+<body>
+  <main id="stage" class="stage" data-scene="ocean-drive">
+    <div id="camera">
+      <div id="frame">
+        <img id="plate" class="plate" src="assets/plates/ocean-drive.jpg" alt="Slip-N-Slide Records — Ocean Drive, Miami Beach" />
+        <canvas id="wardrobe-canvas" class="shop-wardrobe" hidden></canvas>
+        <canvas id="wardrobe-inspect" class="shop-wardrobe-inspect" hidden></canvas>
+        <div id="hook-marker" class="hook-marker" hidden></div>
+        <div id="world-layer" class="world-layer"></div>
+      </div>
+    </div>
+
+    <div class="chrome-top-left">
+      <button id="back-btn" class="quiet-link" type="button" hidden>← Back</button>
+    </div>
+    <div class="chrome-top-right">
+      <button id="view-all-btn" class="quiet-link" type="button" hidden>View all 6</button>
+      <button id="rooms-btn" class="quiet-link" type="button" aria-haspopup="dialog">Rooms</button>
+    </div>
+
+    <section id="caption" aria-live="polite">
+      <p id="cap-eyebrow" class="eyebrow"></p>
+      <h2 id="cap-title" class="title"></h2>
+      <p id="cap-note" class="note"></p>
+      <div id="cap-links" class="links"></div>
+    </section>
+
+    <p id="hint" class="hint" aria-hidden="true"></p>
+
+    <button id="monogram-btn" class="monogram" type="button" aria-label="Open Rooms Directory">SNS · 94</button>
+
+    <aside id="collection-drawer" class="drawer" hidden aria-label="Merch Boutique Collection">
+      <div class="drawer-head">
+        <p class="eyebrow">DESIGN DISTRICT DROP</p>
+        <h3>Slip-N-Slide Boutique</h3>
+        <button id="close-drawer-btn" class="quiet-link" type="button">Close</button>
+      </div>
+      <div id="drawer-grid" class="drawer-grid"></div>
+    </aside>
+
+    <div id="room-dialog" class="room-dialog" hidden role="dialog" aria-modal="true" aria-label="Slip-N-Slide World Directory">
+      <div class="room-dialog-inner">
+        <div class="room-dialog-head">
+          <p class="eyebrow">SLIP-N-SLIDE RECORDS · MIAMI, FL</p>
+          <h3>Home of the Hits — Directory</h3>
+          <button id="close-dialog-btn" class="quiet-link" type="button">Close</button>
+        </div>
+        <div id="room-dialog-list" class="room-dialog-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js?v=1"></script>
+  <script src="js/wardrobe.js?v=1"></script>
+  <script src="js/crate.js?v=1"></script>
+  <script src="js/world.js?v=1"></script>
+</body>
+</html>
