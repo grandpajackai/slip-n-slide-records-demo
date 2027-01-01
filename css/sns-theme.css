@@ -1278,7 +1278,7 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
   #stage[data-scene="vinyl-shop"] .vinyl-shelf-root::before {
     content: "";
     position: absolute;
-    left: 50%;
+    left: 71%;
     top: 43%;
     width: 110vw;
     height: 46vh;
@@ -1287,7 +1287,15 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
     background: radial-gradient(ellipse 68% 58% at 50% 50%, rgba(235, 178, 96, 0.20) 0%, rgba(190, 128, 58, 0.08) 48%, rgba(0, 0, 0, 0) 76%);
   }
   #stage[data-scene="vinyl-shop"] .vinyl-shelf-track {
-    top: 44% !important;
+    left: 71% !important;
+    top: 45% !important;
+  }
+  #stage[data-scene="vinyl-shop"] .vinyl-nav-prev {
+    left: calc(71% - 46vw) !important;
+  }
+  #stage[data-scene="vinyl-shop"] .vinyl-nav-next {
+    left: calc(71% + 46vw - 44px) !important;
+    right: auto !important;
   }
   #stage[data-scene="vinyl-shop"] .vinyl-sleeve-card {
     width: clamp(166px, 46vw, 202px) !important;

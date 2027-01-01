@@ -255,7 +255,7 @@ window.SNS_DATA = {
   scenes: {
     "ocean-drive": {
       backTo: null,
-      mobileFocus: 0.56,
+      mobileFocus: 0.446,
       plate: "assets/plates/ocean-drive.jpg",
       video: "assets/video/ocean-drive.mp4",
       mobilePortrait: {
@@ -288,7 +288,7 @@ window.SNS_DATA = {
     "origin-story": {
       backTo: "ocean-drive",
       backLabel: "← Ocean Drive",
-      mobileFocus: 0.52,
+      mobileFocus: 0.542,
       plate: "assets/plates/origin-story.jpg",
       video: "assets/video/origin-story.mp4",
       eyebrow: "ERA I · 1994: THE GRIND · IN TED LUCAS'S OWN WORDS",
@@ -589,7 +589,7 @@ window.SNS_DATA = {
     "artist-trick": {
       backTo: "all-artists",
       backLabel: "← 305 Session",
-      mobileFocus: 0.41,
+      mobileFocus: 0.58,
       plate: "assets/plates/artist-trick.jpg",
       video: "assets/video/artist-trick.mp4",
       eyebrow: "LIBERTY CITY · CAROL CITY ROOTS MEET LUXURY",
