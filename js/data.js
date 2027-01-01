@@ -598,13 +598,13 @@ window.SNS_DATA = {
         { label: "Spin His Vinyl", go: "vinyl-shop" }
       ],
       hotspots: [
-        { id: "trick-mic", x: 0.24, y: 0.76, label: "1994 Gold Mic", short: "Gold Mic", kind: "station",
+        { id: "trick-mic", x: 0.30, y: 0.54, label: "1994 Gold Mic", short: "Gold Mic", kind: "station",
           eyebrow: "TRICK DADDY · CATALOG",
           title: "Based on a True Story → Thugs Are Us",
           note: "From Pork-n-Beans in Liberty City to multi-platinum classics. Trick Daddy's raw honesty built Slip-N-Slide's foundation.",
           links: [{ label: "Spin 'Thugs Are Us' in Vinyl Room →", go: "vinyl-shop" }]
         },
-        { id: "trick-notebook", x: 0.45, y: 0.82, label: "1994 Lyric Notebook", short: "Lyrics", kind: "station",
+        { id: "trick-notebook", x: 0.52, y: 0.60, label: "1994 Lyric Notebook", short: "Lyrics", kind: "station",
           eyebrow: "LIBERTY CITY · WRITTEN FROM REAL LIFE",
           title: "Street Grit & Luxury Legacy",
           note: "Every bar started on lined paper. Thirty years later, Trick Daddy remains the unmistakable OG heartbeat of Miami hip-hop.",

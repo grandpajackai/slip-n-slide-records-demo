@@ -362,7 +362,7 @@
 #caption.is-visible {
   opacity: 1 !important;
   transform: translateY(0) !important;
-  pointer-events: auto !important;
+  pointer-events: none !important;
 }
 #hint.is-visible {
   opacity: 0.82 !important;
@@ -908,4 +908,4 @@ html.is-duo-phone #frame {
   border-bottom: 1px solid var(--gold);
 }
 
-#caption a, #caption button, #artist-picker { pointer-events: auto; }
+#caption a, #caption button, #artist-picker { pointer-events: auto !important; }
