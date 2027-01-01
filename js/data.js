@@ -762,7 +762,7 @@ window.SNS_DATA = {
     "artist-babiij": {
       backTo: "all-artists",
       backLabel: "← The 305 Session",
-      mobileFocus: 0.5,
+      mobileFocus: 0.60,
       plate: "assets/plates/artist-babiij.jpg",
       video: "assets/video/artist-babiij.mp4",
       eyebrow: "SIGNED ARTIST · PANAMA CITY (GLENWOOD), FL",
