@@ -722,7 +722,7 @@
 
   function buildArtistPicker() {
     const sc = DATA.scenes["all-artists"];
-    const artists = [...sc.hotspots, sc.mobileTnt].sort((a, b) => a.x - b.x);
+    const artists = [...sc.hotspots, ...(sc.mobileTnt ? [sc.mobileTnt] : [])].sort((a, b) => a.x - b.x);
     artistPicker.innerHTML = "";
     artists.forEach((h) => {
       const b = document.createElement("button");
