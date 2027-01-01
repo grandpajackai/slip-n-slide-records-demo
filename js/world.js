@@ -337,7 +337,9 @@
     frame.style.width = Math.round(fw) + "px";
     frame.style.height = Math.round(fh) + "px";
     document.documentElement.classList.toggle("is-portrait-phone", isPortraitPhone());
-    if (!isPortraitPhone() || state.scene !== "all-artists" || state.activeHotspot !== "grp-tnt") {
+    const wideSel = selectedHotspot(DATA.scenes[state.scene]);
+    const keepWide = isPortraitPhone() && ((state.scene === "all-artists" && state.activeHotspot === "grp-tnt") || (wideSel && wideSel.mobileWide));
+    if (!keepWide) {
       document.documentElement.classList.remove("is-duo-phone");
       state.zoom = 1;
       state.panY = 0;
@@ -462,9 +464,23 @@
 
   function focusMobileHotspot(h) {
     const duo = isPortraitPhone() && state.scene === "all-artists" && h.id === "grp-tnt";
-    document.documentElement.classList.toggle("is-duo-phone", duo);
+    const wide = isPortraitPhone() && h.mobileWide ? h.mobileWide : null;
+    document.documentElement.classList.toggle("is-duo-phone", duo || !!wide);
     state.zoom = 1;
     state.panY = 0;
+    if (wide) {
+      // Pull back so the artist stays in frame together with the selected detail.
+      const fw = frame.clientWidth;
+      const s = wide.scale;
+      state.zoom = s;
+      state.panX = s * fw * (0.5 - wide.focus);
+      // Center the pulled-back plate in the space above the caption band.
+      const fh = frame.clientHeight;
+      const capTop = capEl && capEl.offsetHeight ? capEl.getBoundingClientRect().top : window.innerHeight;
+      state.panY = Math.max(0, (capTop - s * fh) / 2);
+      applyTransform();
+      return;
+    }
     if (!duo) {
       centerPlateX(h.mobileFocus);
       return;

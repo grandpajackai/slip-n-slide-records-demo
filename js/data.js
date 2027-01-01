@@ -629,7 +629,7 @@ window.SNS_DATA = {
         { label: "Spin 'Da Baddest Bitch'", go: "vinyl-shop" }
       ],
       hotspots: [
-        { id: "trina-mic", x: 0.65, y: 0.54, label: "Diamond Mic", kind: "station",
+        { id: "trina-mic", x: 0.65, y: 0.54, mobileFocus: 0.5, mobileWide: { scale: 0.50, focus: 0.46 }, label: "Diamond Mic", kind: "station",
           eyebrow: "TRINA · BREAKOUT CLASSIC",
           title: "Da Baddest Bitch (2000)",
           note: "Gold-certified debut that redefined Southern female hip-hop and cemented Slip-N-Slide as a national powerhouse.",
@@ -750,7 +750,7 @@ window.SNS_DATA = {
         { label: "Next: Babii J", go: "artist-babiij" }
       ],
       hotspots: [
-        { id: "seb-tape", x: 0.24, y: 0.48, mobileFocus: 0.37, label: "Analog Tape Soul", kind: "station",
+        { id: "seb-tape", x: 0.24, y: 0.48, mobileFocus: 0.46, mobileWide: { scale: 0.40, focus: 0.47 }, label: "Analog Tape Soul", kind: "station",
           eyebrow: "SEBASTIAN MIKAEL · CRAFT",
           title: "Stockholm to Miami",
           note: "Blending classic guitar grooves and warm reel-to-reel textures with Slip-N-Slide's timeless hitmaking pedigree.",
