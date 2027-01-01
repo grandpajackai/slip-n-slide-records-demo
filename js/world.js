@@ -279,7 +279,7 @@
 
   function selectedHotspot(sc) {
     if (!sc || !state.activeHotspot) return null;
-    if (sc.mobileTnt && state.activeHotspot === sc.mobileTnt.id) return sc.mobileTnt;
+    if (sc.mobileTnt && state.activeHotspot === (sc.mobileTnt ? sc.mobileTnt.id : '')) return sc.mobileTnt;
     return (sc.hotspots || []).find((h) => h.id === state.activeHotspot) || null;
   }
 
