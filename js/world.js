@@ -54,12 +54,26 @@
     return window.innerWidth <= 760;
   }
 
+  function isPortraitPhone() {
+    return window.innerWidth <= 760 && window.innerHeight > window.innerWidth;
+  }
+
   function layoutFrame() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const aspect = 16 / 9;
     let fw, fh;
-    if (vw / vh >= aspect) {
+    if (isPortraitPhone() && state.scene === "vinyl-shop") {
+      // Vinyl room on portrait phones: fit the full crate to the screen width.
+      fw = vw;
+      fh = vw / aspect;
+      state.fitPhone = true;
+    } else if (isPortraitPhone()) {
+      // Other rooms on portrait phones: full-bleed cinematic crop, panned to the room's subject.
+      fh = vh;
+      fw = vh * aspect;
+      state.fitPhone = false;
+    } else if (vw / vh >= aspect) {
       fw = vw;
       fh = vw / aspect;
     } else {
@@ -68,11 +82,14 @@
     }
     frame.style.width = Math.round(fw) + "px";
     frame.style.height = Math.round(fh) + "px";
+    document.documentElement.classList.toggle("is-portrait-phone", isPortraitPhone());
+    document.documentElement.classList.toggle("is-fit-phone", isPortraitPhone() && state.scene === "vinyl-shop");
     state.maxPanX = Math.max(0, (fw - vw) / 2);
     state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, state.panX));
     applyTransform();
     if (state.wardrobe) state.wardrobe.resize();
     if (state.crate) state.crate.resize();
+    requestAnimationFrame(layoutMobileLabels);
   }
 
   function applyTransform() {
@@ -115,7 +132,7 @@
         capLinks.appendChild(btn);
       }
     });
-    requestAnimationFrame(() => capEl.classList.add("is-visible"));
+    requestAnimationFrame(() => { capEl.classList.add("is-visible"); setTimeout(layoutMobileLabels, 80); });
   }
 
   function showHint(key, text) {
@@ -277,6 +294,54 @@
     );
   }
 
+  /* Mobile portrait: keep station labels inside the screen and clear of the caption */
+  function layoutMobileLabels() {
+    const spots = [...worldLayer.querySelectorAll(".sns-hotspot")];
+    spots.forEach((b) => {
+      b.classList.remove("label-above", "label-left", "label-right", "label-hidden");
+      const lab = b.querySelector(".pin-label");
+      if (lab) { lab.style.transform = ""; }
+    });
+    if (!isPortraitPhone() || !spots.length) return;
+    if (state.scene !== "vinyl-shop") {
+      spots.forEach((b) => b.classList.add("label-hidden"));
+      return;
+    }
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const cap = capEl.getBoundingClientRect();
+    const placed = [];
+    const overlaps = (a, b) => a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
+    const captionZone = { left: 0, right: vw, top: cap.top - 6, bottom: vh };
+    for (const b of spots) {
+      const lab = b.querySelector(".pin-label");
+      if (!lab) continue;
+      const tries = ["", "label-above", "label-left", "label-right"];
+      let ok = false;
+      for (const cls of tries) {
+        b.classList.remove("label-above", "label-left", "label-right");
+        if (cls) b.classList.add(cls);
+        let r = lab.getBoundingClientRect();
+        let shift = 0;
+        if (r.left < 6) shift = 6 - r.left;
+        else if (r.right > vw - 6) shift = vw - 6 - r.right;
+        lab.style.transform = shift ? "translateX(" + shift.toFixed(1) + "px)" : "";
+        r = lab.getBoundingClientRect();
+        const inView = r.left >= 4 && r.right <= vw - 4 && r.top >= 4;
+        if (inView && !overlaps(r, captionZone) && !placed.some((p) => overlaps(r, p))) {
+          placed.push(r);
+          ok = true;
+          break;
+        }
+      }
+      if (!ok) {
+        b.classList.remove("label-above", "label-left", "label-right");
+        lab.style.transform = "";
+        b.classList.add("label-hidden");
+      }
+    }
+  }
+
   /* -------------------- Hotspots & Stations -------------------- */
   function focusHotspotById(id) {
     const sc = DATA.scenes[state.scene];
@@ -309,7 +374,8 @@
       btn.className = "sns-hotspot" + (h.kind === "lead" ? " is-lead" : h.kind === "door" ? " is-door" : "");
       btn.style.left = (h.x * 100).toFixed(2) + "%";
       btn.style.top = (h.y * 100).toFixed(2) + "%";
-      btn.innerHTML = '<span class="pin-dot"></span><span class="pin-label">' + h.label + "</span>";
+      const mobileLabel = isPortraitPhone() && h.short ? h.short : h.label;
+      btn.innerHTML = '<span class="pin-dot"></span><span class="pin-label">' + mobileLabel + "</span>";
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         activateHotspot(h);
@@ -376,7 +442,7 @@
     }
     viewAllBtn.hidden = sc.mode !== "boutique";
 
-    // Reset pan to center
+    // Reset pan to center (portrait phones pan toward the room's subject)
     state.panX = 0;
     state.panY = 0;
     state.zoom = 1;
@@ -385,9 +451,15 @@
     // Update plate & ambient breathe
     plate.classList.toggle("is-ambient-breathe", !!sc.ambientBreathe);
     plate.src = sc.plate;
+    const backdrop = document.getElementById("scene-backdrop");
+    if (backdrop) backdrop.style.backgroundImage = 'url("' + sc.plate + '")';
 
     // Swap living video with zero black frame
     swapVideo(sc.video || null, token);
+
+    if (isPortraitPhone() && state.scene !== "vinyl-shop" && typeof sc.mobileFocus === "number") {
+      centerPlateX(sc.mobileFocus);
+    }
 
     // Mount room-specific interactive mechanics
     if (sc.mode === "boutique") {
