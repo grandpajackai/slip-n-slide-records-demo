@@ -1047,3 +1047,22 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
   border: 1px solid rgba(221, 192, 145, 0.35) !important;
   border-radius: 4px !important;
 }
+
+.lobby-picker button {
+  background: rgba(221, 192, 145, 0.08);
+  color: #e7dbcb;
+  border: 1px solid rgba(221, 192, 145, 0.28);
+  border-radius: 3px;
+  padding: 5px 9px;
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lobby-picker button:active,
+.lobby-picker button:hover {
+  background: rgba(221, 192, 145, 0.22);
+  border-color: #ddc091;
+  color: #fff8ec;
+}
