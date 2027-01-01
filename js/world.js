@@ -19,6 +19,8 @@
   const roomsBtn = document.getElementById("rooms-btn");
   const viewAllBtn = document.getElementById("view-all-btn");
   const monogramBtn = document.getElementById("monogram-btn");
+  const soundBtn = document.getElementById("sound-btn");
+  const lobbyPicker = document.getElementById("lobby-picker");
   const hintEl = document.getElementById("hint");
 
   const capEl = document.getElementById("caption");
@@ -61,7 +63,12 @@
   // Every Lobby door uses a true spatial Steadicam focal zoom into its real physical doorway (no spawning doors).
   // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
-    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4"
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4",
+    "lobby->all-artists": "assets/video/trans-lobby-to-session.mp4",
+    "lobby->legacy-hall": "assets/video/trans-lobby-to-legacy.mp4",
+    "lobby->merch-boutique": "assets/video/trans-lobby-to-merch.mp4",
+    "lobby->vinyl-shop": "assets/video/trans-lobby-to-vinyl.mp4",
+    "lobby->label-services": "assets/video/trans-lobby-to-services.mp4"
   };
 
   const INTRO_BEATS = [
@@ -72,16 +79,16 @@
       note: "Cruising down Ocean Drive at dusk toward the Home of the Hits."
     },
     {
-      start: 6.5,
-      eyebrow: "HOME OF THE HITS · HEADQUARTERS",
-      title: "Slip-N-Slide Records",
-      note: "Pulling up to the landmark Art Deco marquee."
+      start: 4.0,
+      eyebrow: "FOUNDER · TED LUCAS",
+      title: "Home of the Hits",
+      note: "Ted Lucas arrives at the landmark Art Deco headquarters."
     },
     {
-      start: 10.5,
-      eyebrow: "FOUNDER · TED LUCAS",
-      title: "Welcome Inside",
-      note: "Ted Lucas steps inside the golden doors — enter when you're ready."
+      start: 7.5,
+      eyebrow: "WELCOME INSIDE · MIAMI, FL",
+      title: "Step Into Headquarters",
+      note: "Ted steps through the golden doors — enter when you're ready."
     }
   ];
 
@@ -90,12 +97,81 @@
   let vinylAudioPlaying = false;
   const previewCache = {};
 
+  /* -------------------- Optional Warm Miami Dusk Ambient Sound -------------------- */
+  let ambientCtx = null;
+  let ambientGain = null;
+  let ambientEnabled = false;
+
+  function duckAmbient(ducked) {
+    if (!ambientCtx || !ambientGain || !ambientEnabled) return;
+    const now = ambientCtx.currentTime;
+    ambientGain.gain.cancelScheduledValues(now);
+    ambientGain.gain.linearRampToValueAtTime(ducked ? 0.004 : 0.032, now + 0.35);
+  }
+
+  function startAmbientSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ambientCtx) {
+        ambientCtx = new AC();
+        const master = ambientCtx.createGain();
+        master.gain.value = 0.0001;
+        const filter = ambientCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 460;
+        filter.connect(master);
+        master.connect(ambientCtx.destination);
+        // Warm Maj9 lounge chord (C3, G3, B3, D4, E4)
+        [130.81, 196.0, 246.94, 293.66, 329.63].forEach((freq, i) => {
+          const osc = ambientCtx.createOscillator();
+          const g = ambientCtx.createGain();
+          osc.type = i % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.value = freq;
+          g.gain.value = i === 0 ? 0.35 : 0.16;
+          osc.connect(g);
+          g.connect(filter);
+          osc.start();
+        });
+        ambientGain = master;
+      }
+      if (ambientCtx.state === "suspended") ambientCtx.resume();
+      ambientEnabled = true;
+      const target = vinylAudioPlaying ? 0.004 : 0.032;
+      ambientGain.gain.linearRampToValueAtTime(target, ambientCtx.currentTime + 0.6);
+      if (soundBtn) {
+        soundBtn.textContent = "Sound: On";
+        soundBtn.setAttribute("aria-pressed", "true");
+      }
+    } catch (e) {}
+  }
+
+  function stopAmbientSound() {
+    ambientEnabled = false;
+    if (ambientCtx && ambientGain) {
+      try {
+        ambientGain.gain.linearRampToValueAtTime(0.0001, ambientCtx.currentTime + 0.35);
+      } catch (e) {}
+    }
+    if (soundBtn) {
+      soundBtn.textContent = "Sound: Off";
+      soundBtn.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function toggleAmbientSound() {
+    if (ambientEnabled) stopAmbientSound();
+    else startAmbientSound();
+  }
+  if (soundBtn) soundBtn.addEventListener("click", toggleAmbientSound);
+
   function stopVinylAudio() {
     if (vinylAudio) {
       try { vinylAudio.pause(); } catch (e) {}
       vinylAudio = null;
     }
     vinylAudioPlaying = false;
+    duckAmbient(false);
   }
 
   function fetchPreviewUrl(query) {
@@ -213,13 +289,26 @@
   }
 
   /* -------------------- GTA V-Style Miami-Dade Aerial Switch -------------------- */
-  function playMiamiSwitch(targetSceneId) {
+  let activeMiamiTimers = [];
+
+  function cancelMiamiSwitch() {
+    activeMiamiTimers.forEach((id) => clearTimeout(id));
+    activeMiamiTimers = [];
+    if (miamiSwitch) {
+      miamiSwitch.classList.remove("is-open");
+      miamiSwitch.hidden = true;
+    }
+  }
+
+  function playMiamiSwitch(targetSceneId, opts) {
     const pin = DATA.artistMapCoords && DATA.artistMapCoords[targetSceneId];
     if (!pin || !miamiSwitch) {
-      playCameraMove(targetSceneId);
+      playCameraMove(targetSceneId, opts);
       return;
     }
+    cancelAllTransitions();
     state.transitioning = true;
+    state.transitionTarget = targetSceneId;
     stage.classList.add("is-transitioning");
     drawer.hidden = true;
     roomDialog.hidden = true;
@@ -236,21 +325,24 @@
     void miamiSwitch.offsetWidth;
     miamiSwitch.classList.add("is-open");
 
-    // Step 1: Lock on aerial map -> Step 2: GTA-style zoom straight into the neighborhood pin
-    setTimeout(() => {
-      miamiMapStage.style.transition = "transform 0.92s cubic-bezier(0.22, 1, 0.36, 1)";
+    const t1 = setTimeout(() => {
+      miamiMapStage.style.transition = "transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)";
       miamiMapStage.style.transform = "scale(2.55)";
-      commitScene(targetSceneId);
-    }, 340);
+      commitScene(targetSceneId, opts);
+    }, 300);
 
-    setTimeout(() => {
+    const t2 = setTimeout(() => {
       miamiSwitch.classList.remove("is-open");
       state.transitioning = false;
+      state.transitionTarget = null;
       stage.classList.remove("is-transitioning");
-      setTimeout(() => {
+      const t3 = setTimeout(() => {
         miamiSwitch.hidden = true;
-      }, 360);
-    }, 1220);
+      }, 340);
+      activeMiamiTimers.push(t3);
+    }, 1120);
+
+    activeMiamiTimers.push(t1, t2);
   }
 
   const state = {
@@ -833,7 +925,20 @@
       centerPlateX(h.x);
     }
     updateArtistPicker();
-    setCaption(h.eyebrow, h.title, h.note, h.links);
+    // Preserve scene cross-room navigation links when inspecting a detail hotspot
+    const mergedLinks = [];
+    const seenGo = new Set();
+    (h.links || []).forEach((lnk) => {
+      mergedLinks.push(lnk);
+      if (lnk.go) seenGo.add(lnk.go);
+    });
+    (sc.links || []).forEach((lnk) => {
+      if (lnk.go && !seenGo.has(lnk.go) && lnk.go !== state.scene) {
+        mergedLinks.push(lnk);
+        seenGo.add(lnk.go);
+      }
+    });
+    setCaption(h.eyebrow, h.title, h.note, mergedLinks);
   }
 
   /* Mobile-only artist index: every current artist is reachable without hunting offscreen pins */
@@ -859,6 +964,23 @@
         if (state.scene === "all-artists") activateHotspot(h);
       });
       artistPicker.appendChild(b);
+    });
+  }
+
+  function buildLobbyPicker() {
+    if (!lobbyPicker) return;
+    const sc = DATA.scenes["lobby"];
+    if (!sc || !sc.hotspots) return;
+    lobbyPicker.innerHTML = "";
+    sc.hotspots.forEach((h) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.go = h.go || "";
+      b.textContent = h.short || h.label;
+      b.addEventListener("click", () => {
+        if (h.go) go(h.go);
+      });
+      lobbyPicker.appendChild(b);
     });
   }
 
@@ -907,20 +1029,47 @@
     });
   }
 
-  /* -------------------- Scene Navigation -------------------- */
+  /* -------------------- Scene Navigation (Race-Free & Cancelable) -------------------- */
   let activeTransCleanup = null;
+  let activeCameraTimer = null;
+
+  function cancelAllTransitions() {
+    if (activeCameraTimer) {
+      clearTimeout(activeCameraTimer);
+      activeCameraTimer = null;
+    }
+    cameraEl.style.transition = "none";
+    cameraEl.style.transformOrigin = "50% 50%";
+    cameraEl.style.transform = "scale(1)";
+    cameraEl.classList.remove("is-dolly-in");
+    void cameraEl.offsetWidth;
+    cameraEl.style.transition = "";
+
+    cancelMiamiSwitch();
+
+    if (typeof activeTransCleanup === "function") {
+      const fn = activeTransCleanup;
+      activeTransCleanup = null;
+      fn(true);
+    }
+
+    state.transitioning = false;
+    state.transitionTarget = null;
+    stage.classList.remove("is-transitioning");
+  }
 
   function finishTransitionNow() {
     if (typeof activeTransCleanup === "function") {
       const fn = activeTransCleanup;
       activeTransCleanup = null;
-      fn();
+      fn(false);
     }
   }
 
-  function playFilmedTransition(srcUrl, targetSceneId) {
-    finishTransitionNow();
+  function playFilmedTransition(srcUrl, targetSceneId, opts) {
+    cancelAllTransitions();
     state.transitioning = true;
+    state.transitionTarget = targetSceneId;
     stage.classList.add("is-transitioning");
     drawer.hidden = true;
     roomDialog.hidden = true;
@@ -943,27 +1092,45 @@
     let revealed = false;
     let committed = false;
     let closed = false;
+    let swapTimer = null;
+    let revealFallback = null;
+    let fadeTimer = null;
 
     const commitDest = () => {
-      if (committed) return;
+      if (committed || closed) return;
       committed = true;
-      commitScene(targetSceneId);
+      commitScene(targetSceneId, opts);
     };
 
-    const closeLayer = () => {
+    const closeLayer = (aborted) => {
       if (closed) return;
       closed = true;
       clearTimeout(safetyTimer);
-      commitDest();
-      transitionLayer.classList.add("is-fading");
+      clearTimeout(swapTimer);
+      clearTimeout(revealFallback);
+      clearTimeout(fadeTimer);
+      if (activeTransCleanup === closeLayer) activeTransCleanup = null;
+      if (!aborted && !committed) {
+        committed = true;
+        commitScene(targetSceneId, opts);
+      }
       state.transitioning = false;
+      state.transitionTarget = null;
       stage.classList.remove("is-transitioning");
-      setTimeout(() => {
+      if (aborted) {
         transitionLayer.hidden = true;
         transitionLayer.classList.remove("is-fading");
         vid.pause();
         vid.remove();
-      }, 400);
+      } else {
+        transitionLayer.classList.add("is-fading");
+        fadeTimer = setTimeout(() => {
+          transitionLayer.hidden = true;
+          transitionLayer.classList.remove("is-fading");
+          vid.pause();
+          vid.remove();
+        }, 360);
+      }
     };
 
     activeTransCleanup = closeLayer;
@@ -973,35 +1140,32 @@
       revealed = true;
       vid.classList.add("is-ready");
       // Swap underlying destination room silently behind the playing transition video
-      setTimeout(commitDest, 220);
+      swapTimer = setTimeout(commitDest, 220);
     };
 
     const p = vid.play();
-    if (p && typeof p.catch === "function") p.catch(() => closeLayer());
+    if (p && typeof p.catch === "function") p.catch(() => closeLayer(false));
 
     if (typeof vid.requestVideoFrameCallback === "function") {
       vid.requestVideoFrameCallback(reveal);
     } else {
       vid.addEventListener("playing", () => requestAnimationFrame(reveal), { once: true });
     }
-    setTimeout(() => {
-      if (!revealed && vid.readyState >= 2) reveal();
+    revealFallback = setTimeout(() => {
+      if (!revealed && !closed && vid.readyState >= 2) reveal();
     }, 600);
 
-    vid.addEventListener("ended", closeLayer, { once: true });
-    vid.addEventListener("error", closeLayer, { once: true });
-    const safetyTimer = setTimeout(closeLayer, 6500);
+    vid.addEventListener("ended", () => closeLayer(false), { once: true });
+    vid.addEventListener("error", () => closeLayer(false), { once: true });
+    const safetyTimer = setTimeout(() => closeLayer(false), 6200);
   }
 
   function playCameraMove(targetSceneId, opts) {
-    if (state.transitioning) {
-      commitScene(targetSceneId);
-      return;
-    }
+    cancelAllTransitions();
     state.transitioning = true;
+    state.transitionTarget = targetSceneId;
     stage.classList.add("is-transitioning");
 
-    // Focal point from active hotspot if moving deeper (e.g. 305 Session -> artist room)
     const curSc = DATA.scenes[state.scene];
     const activeHs = curSc && curSc.hotspots
       ? curSc.hotspots.find((h) => h.id === state.activeHotspot || h.go === targetSceneId)
@@ -1014,43 +1178,55 @@
     cameraEl.classList.add("is-dolly-in");
     cameraEl.style.transform = isBack ? "scale(0.955)" : "scale(1.14)";
 
-    setTimeout(() => {
-      commitScene(targetSceneId);
+    activeCameraTimer = setTimeout(() => {
+      activeCameraTimer = null;
+      commitScene(targetSceneId, opts);
       cameraEl.style.transition = "none";
       cameraEl.style.transformOrigin = "50% 50%";
-      cameraEl.style.transform = isBack ? "scale(1.06)" : "scale(0.965)";
-      // Force reflow then settle smoothly into destination framing
+      cameraEl.style.transform = isBack ? "scale(1.05)" : "scale(0.97)";
       void cameraEl.offsetWidth;
       cameraEl.style.transition = "";
       cameraEl.classList.remove("is-dolly-in");
       cameraEl.style.transform = "scale(1)";
       state.transitioning = false;
+      state.transitionTarget = null;
       stage.classList.remove("is-transitioning");
-    }, 340);
+    }, 300);
   }
 
   function go(sceneId, opts) {
     const sc = DATA.scenes[sceneId];
     if (!sc) return;
 
+    // Double-click guard: if already transitioning to this exact scene, finish immediately
+    if (state.transitioning && state.transitionTarget === sceneId) {
+      cancelAllTransitions();
+      if (state.scene !== sceneId) commitScene(sceneId, opts);
+      return;
+    }
+
     const instant = !!(opts && opts.instant);
+    if (state.transitioning) {
+      cancelAllTransitions();
+    }
+
     if (!instant && state.scene && state.scene !== sceneId) {
       const key = state.scene + "->" + sceneId;
       if (TRANSITIONS[key]) {
-        playFilmedTransition(TRANSITIONS[key], sceneId);
+        playFilmedTransition(TRANSITIONS[key], sceneId, opts);
         return;
       }
       if (sceneId.startsWith("artist-") && (state.scene === "all-artists" || state.scene.startsWith("artist-"))) {
-        playMiamiSwitch(sceneId);
+        playMiamiSwitch(sceneId, opts);
         return;
       }
       playCameraMove(sceneId, opts);
       return;
     }
-    commitScene(sceneId);
+    commitScene(sceneId, opts);
   }
 
-  function commitScene(sceneId) {
+  function commitScene(sceneId, opts) {
     const sc = DATA.scenes[sceneId];
     if (!sc) return;
 
@@ -1095,6 +1271,7 @@
     const media = mediaFor(sc);
     state.mobilePortrait = usesMobilePortrait(sc);
     artistPicker.hidden = sceneId !== "all-artists";
+    if (lobbyPicker) lobbyPicker.hidden = sceneId !== "lobby";
     updateArtistPicker();
     plate.classList.toggle("is-ambient-breathe", !!sc.ambientBreathe);
     plate.src = media.plate;
@@ -1174,8 +1351,10 @@
     buildDirectory();
 
     // Update URL hash cleanly for direct deep linking / QA
-    if (window.location.hash !== "#" + sceneId) {
-      history.replaceState(null, "", "#" + sceneId);
+    if (opts && opts.isInitial) {
+      history.replaceState({ scene: sceneId }, "", "#" + sceneId);
+    } else if (!(opts && opts.fromHistory) && window.location.hash !== "#" + sceneId) {
+      history.pushState({ scene: sceneId }, "", "#" + sceneId);
     }
   }
 
@@ -1407,9 +1586,17 @@
   }
   window.addEventListener("resize", handleViewportChange);
   if (portraitQuery.addEventListener) portraitQuery.addEventListener("change", handleViewportChange);
+  window.addEventListener("popstate", (e) => {
+    const id = (e.state && e.state.scene) || window.location.hash.replace(/^#/, "") || "ocean-drive";
+    if (DATA.scenes[id] && id !== state.scene) {
+      go(id, { instant: true, fromHistory: true, back: true });
+    }
+  });
   window.addEventListener("hashchange", () => {
     const id = window.location.hash.replace(/^#/, "");
-    if (id && DATA.scenes[id] && id !== state.scene) go(id, { instant: true });
+    if (id && DATA.scenes[id] && id !== state.scene) {
+      go(id, { instant: true, fromHistory: true });
+    }
   });
 
   /* -------------------- Cinematic Intro Film -------------------- */
@@ -1500,12 +1687,13 @@
   buildDirectory();
   loadMerchImages();
   buildArtistPicker();
+  buildLobbyPicker();
   layoutFrame();
   const initial = window.location.hash.replace(/^#/, "");
   if (initial && DATA.scenes[initial]) {
-    go(initial, { instant: true });
+    go(initial, { instant: true, isInitial: true });
   } else {
-    go("ocean-drive", { instant: true });
+    go("ocean-drive", { instant: true, isInitial: true });
     playIntro();
   }
 })();
