@@ -8,6 +8,7 @@
 
 /* Ensure caption is strictly unboxed type-on-picture */
 #caption {
+  pointer-events: none;
   background: none !important;
   border: none !important;
   border-radius: 0 !important;
@@ -906,3 +907,5 @@ html.is-duo-phone #frame {
   color: var(--gold);
   border-bottom: 1px solid var(--gold);
 }
+
+#caption a, #caption button, #artist-picker { pointer-events: auto; }
