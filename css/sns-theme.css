@@ -1346,3 +1346,24 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
     -webkit-tap-highlight-color: transparent !important;
   }
 }
+
+
+/* ==================== v8 Polish: Zero Intro-to-HQ Caption Overlap & Clean Mobile TNT Framing ==================== */
+#stage.is-intro-active #caption,
+#stage.is-intro-active #hint,
+#stage.is-intro-active .world-layer {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#caption {
+  transition: opacity 0.35s ease;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #stage[data-scene="artist-tnt"]::before {
+    height: min(46vh, 360px) !important;
+    background: linear-gradient(180deg, rgba(6, 4, 2, 0) 0%, rgba(6, 4, 2, 0.45) 36%, rgba(6, 4, 2, 0.85) 70%, rgba(6, 4, 2, 0.96) 100%) !important;
+  }
+  #stage[data-scene="artist-tnt"] #caption {
+    bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px)) !important;
+  }
+}
