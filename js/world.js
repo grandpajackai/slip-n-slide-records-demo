@@ -63,29 +63,21 @@
   // Every Lobby door uses a true spatial Steadicam focal zoom into its real physical doorway (no spawning doors).
   // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
-    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4",
-    "lobby->legacy-hall": "assets/video/trans-lobby-to-legacy.mp4",
-    "lobby->merch-boutique": "assets/video/trans-lobby-to-merch.mp4"
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4"
   };
 
   const INTRO_BEATS = [
     {
-      start: 0.0,
+      start: 0,
       eyebrow: "OCEAN DRIVE · MIAMI BEACH · EST. 1994",
       title: "Slip-N-Slide Records",
-      note: "Cruising down Ocean Drive at dusk toward the Home of the Hits."
+      note: "From 1994 trunks on the Turnpike to Ocean Drive — welcome to the Home of the Hits."
     },
     {
-      start: 4.0,
-      eyebrow: "FOUNDER · TED LUCAS",
-      title: "Home of the Hits",
-      note: "Ted Lucas arrives at the landmark Art Deco headquarters."
-    },
-    {
-      start: 7.5,
-      eyebrow: "WELCOME INSIDE · MIAMI, FL",
+      start: 5.2,
+      eyebrow: "FOUNDER TED LUCAS",
       title: "Step Into Headquarters",
-      note: "Ted steps through the golden doors — enter when you're ready."
+      note: "Ted arrives at Slip-N-Slide HQ and welcomes you inside three decades of Miami music."
     }
   ];
 
@@ -292,7 +284,7 @@
     activeMiamiTimers.forEach((id) => clearTimeout(id));
     activeMiamiTimers = [];
     if (miamiSwitch) {
-      miamiSwitch.classList.remove("is-open");
+      miamiSwitch.classList.remove("is-open", "is-hud-out");
       miamiSwitch.hidden = true;
     }
   }
@@ -318,29 +310,35 @@
     miamiPin.style.top = (pin.y * 100) + "%";
     miamiMapStage.style.transformOrigin = (pin.x * 100) + "% " + (pin.y * 100) + "%";
     miamiMapStage.style.transition = "none";
-    miamiMapStage.style.transform = "scale(1.0)";
+    miamiMapStage.style.transform = "scale(1.0) translate3d(0,0,0)";
+    miamiSwitch.classList.remove("is-hud-out");
     miamiSwitch.hidden = false;
     void miamiSwitch.offsetWidth;
     miamiSwitch.classList.add("is-open");
 
     const t1 = setTimeout(() => {
       miamiMapStage.style.transition = "transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)";
-      miamiMapStage.style.transform = "scale(2.55)";
+      miamiMapStage.style.transform = "scale(2.15) translate3d(0,0,0)";
       commitScene(targetSceneId, opts);
-    }, 300);
+    }, 280);
+
+    const tHud = setTimeout(() => {
+      miamiSwitch.classList.add("is-hud-out");
+    }, 900);
 
     const t2 = setTimeout(() => {
       miamiSwitch.classList.remove("is-open");
-      state.transitioning = false;
-      state.transitionTarget = null;
-      stage.classList.remove("is-transitioning");
       const t3 = setTimeout(() => {
         miamiSwitch.hidden = true;
-      }, 340);
+        miamiSwitch.classList.remove("is-hud-out");
+        state.transitioning = false;
+        state.transitionTarget = null;
+        stage.classList.remove("is-transitioning");
+      }, 360);
       activeMiamiTimers.push(t3);
-    }, 1120);
+    }, 1100);
 
-    activeMiamiTimers.push(t1, t2);
+    activeMiamiTimers.push(t1, tHud, t2);
   }
 
   const state = {
@@ -607,7 +605,8 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.textContent = lk.label;
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
           if (lk.go) go(lk.go);
           else if (lk.focus) focusHotspotById(lk.focus);
           else if (lk.onClick) lk.onClick();
@@ -1177,15 +1176,15 @@
     const fromLobby = !isBack && state.scene === "lobby";
     cameraEl.style.transformOrigin = fx + "% " + fy + "%";
     cameraEl.classList.add("is-dolly-in");
-    cameraEl.style.transform = isBack ? "scale(0.955)" : (fromLobby ? "scale(1.32)" : "scale(1.14)");
-    if (fromLobby) cameraEl.style.opacity = "0.86";
+    cameraEl.style.transform = isBack ? "scale(1.02)" : (fromLobby ? "scale(1.26)" : "scale(1.12)");
+    cameraEl.style.opacity = isBack ? "0.90" : (fromLobby ? "0.86" : "0.92");
 
     activeCameraTimer = setTimeout(() => {
       activeCameraTimer = null;
       commitScene(targetSceneId, opts);
       cameraEl.style.transition = "none";
       cameraEl.style.transformOrigin = "50% 50%";
-      cameraEl.style.transform = isBack ? "scale(1.04)" : "scale(0.985)";
+      cameraEl.style.transform = isBack ? "scale(1.04)" : "scale(1.02)";
       cameraEl.style.opacity = "1";
       void cameraEl.offsetWidth;
       cameraEl.style.transition = "";
@@ -1194,7 +1193,7 @@
       state.transitioning = false;
       state.transitionTarget = null;
       stage.classList.remove("is-transitioning");
-    }, fromLobby ? 460 : 300);
+    }, fromLobby ? 460 : 280);
   }
 
   function go(sceneId, opts) {
@@ -1285,6 +1284,9 @@
     if (lobbyPicker) lobbyPicker.hidden = sceneId !== "lobby";
     updateArtistPicker();
     plate.classList.toggle("is-ambient-breathe", !!sc.ambientBreathe);
+    plate.classList.toggle("is-living-still", !!sc.livingStill);
+    const livingShimmer = document.getElementById("living-shimmer");
+    if (livingShimmer) livingShimmer.hidden = !sc.livingStill;
     plate.src = media.plate;
     const backdrop = document.getElementById("scene-backdrop");
     if (backdrop) backdrop.style.backgroundImage = 'url("' + media.plate + '")';

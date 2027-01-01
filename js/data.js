@@ -356,7 +356,7 @@ window.SNS_DATA = {
         { label: "Label-in-a-Box", go: "label-services" }
       ],
       hotspots: [
-        { id: "desk-services", x: 0.12, y: 0.54, label: "Label-in-a-Box", short: "Command", kind: "door", go: "label-services" },
+        { id: "desk-services", x: 0.12, y: 0.48, label: "Label-in-a-Box", short: "Command", kind: "door", go: "label-services" },
         { id: "door-session", x: 0.225, y: 0.46, label: "The 305 Session", short: "305 Session", kind: "door", go: "all-artists" },
         { id: "door-legacy", x: 0.305, y: 0.46, label: "Legacy Hall", short: "Legacy", kind: "door", go: "legacy-hall" },
         { id: "door-merch", x: 0.695, y: 0.46, label: "Merch Boutique", short: "Merch", kind: "door", go: "merch-boutique" },
@@ -369,7 +369,7 @@ window.SNS_DATA = {
       backLabel: "← HQ Lobby",
       mobileFocus: 0.235,
       plate: "assets/plates/all-artists.jpg",
-      video: "assets/video/all-artists.mp4",
+      livingStill: true,
       eyebrow: "CURRENT ROSTER · 7 SIGNED ARTISTS · MIAMI PENTHOUSE",
       title: "The 305 Session",
       note: "All seven current Slip-N-Slide signed artists together overlooking Biscayne Bay. Select any artist to fly across the Miami-Dade aerial map into their personal studio.",
@@ -380,7 +380,7 @@ window.SNS_DATA = {
       ],
       hotspots: [
         {
-          id: "grp-trina", x: 0.08, y: 0.46, mobileFocus: 0.12, picker: "Trina", label: "Trina", short: "Trina", kind: "door", go: "artist-trina",
+          id: "grp-trina", x: 0.08, y: 0.29, mobileFocus: 0.12, picker: "Trina", label: "Trina", short: "Trina", kind: "door", go: "artist-trina",
           eyebrow: "SIGNED ARTIST · DIAMOND PRINCESS",
           title: "Trina",
           note: "Miami's Diamond Princess beneath the gold plaques. Active founding royalty alongside Trick Daddy.",
@@ -390,7 +390,7 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-trick", x: 0.24, y: 0.46, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy", short: "Trick Daddy", kind: "door", go: "artist-trick",
+          id: "grp-trick", x: 0.24, y: 0.28, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy", short: "Trick Daddy", kind: "door", go: "artist-trick",
           eyebrow: "SIGNED ARTIST · FOUNDING PILLAR",
           title: "Trick Daddy",
           note: "Writing verses beside his 1994 gold mic. The first artist Ted Lucas signed and the OG voice of Liberty City.",
@@ -400,35 +400,35 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-babii", x: 0.39, y: 0.40, mobileFocus: 0.39, picker: "Babii J", label: "Babii J", short: "Babii J", kind: "door", go: "artist-babiij",
+          id: "grp-babii", x: 0.38, y: 0.22, mobileFocus: 0.39, picker: "Babii J", label: "Babii J", short: "Babii J", kind: "door", go: "artist-babiij",
           eyebrow: "SIGNED ARTIST · PANAMA CITY, FL",
           title: "Babii J",
           note: "Signed Slip-N-Slide rapper out of Glenwood, Panama City, FL. Opened for Yung Bleu and Kevin Gates; collaborated with Lil Baby and Fredo Bang.",
           links: [{ label: "Fly to Babii J's Glenwood Block →", go: "artist-babiij" }]
         },
         {
-          id: "lead-tyte", x: 0.54, y: 0.50, mobileFocus: 0.54, picker: "TYTE", label: "TYTE · Lead", short: "TYTE", kind: "lead", go: "artist-tyte",
+          id: "lead-tyte", x: 0.54, y: 0.30, mobileFocus: 0.54, picker: "TYTE", label: "TYTE · Lead", short: "TYTE", kind: "lead", go: "artist-tyte",
           eyebrow: "SIGNED ARTIST · BREAKOUT LEAD",
           title: "TYTE",
           note: "Leading Slip-N-Slide's modern wave at the SSL console behind his breakout single 'Major.'",
           links: [{ label: "Fly to TYTE's Brickell Control Room →", go: "artist-tyte" }]
         },
         {
-          id: "grp-sebastian", x: 0.65, y: 0.39, mobileFocus: 0.65, picker: "Sebastian", label: "Sebastian Mikael", short: "Sebastian", kind: "door", go: "artist-sebastian",
+          id: "grp-sebastian", x: 0.66, y: 0.19, mobileFocus: 0.65, picker: "Sebastian", label: "Sebastian Mikael", short: "Sebastian", kind: "door", go: "artist-sebastian",
           eyebrow: "SIGNED ARTIST · R&B / SOUL",
           title: "Sebastian Mikael",
           note: "Stockholm-born, Miami-backed singer-songwriter and guitarist bringing warm analog soul to the Slip-N-Slide roster.",
           links: [{ label: "Fly to Sebastian's Analog Loft →", go: "artist-sebastian" }]
         },
         {
-          id: "grp-teenear", x: 0.75, y: 0.43, mobileFocus: 0.75, picker: "Teenear", label: "Teenear", short: "Teenear", kind: "door", go: "artist-teenear",
+          id: "grp-teenear", x: 0.76, y: 0.24, mobileFocus: 0.75, picker: "Teenear", label: "Teenear", short: "Teenear", kind: "door", go: "artist-teenear",
           eyebrow: "SIGNED ARTIST · R&B",
           title: "Teenear",
           note: "Seated at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide alongside records with Lil Baby and Wale.",
           links: [{ label: "Fly to Teenear's Conservatory →", go: "artist-teenear" }]
         },
         {
-          id: "grp-mike", x: 0.90, y: 0.34, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff", short: "Mike Smiff", kind: "door", go: "artist-mike",
+          id: "grp-mike", x: 0.90, y: 0.15, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff", short: "Mike Smiff", kind: "door", go: "artist-mike",
           eyebrow: "SIGNED ARTIST · SOUTH MIAMI",
           title: "Mike Smiff",
           note: "The Voice of the Voiceless. Known for 'Chase Dis Money,' 'All Gas No Brakes Vol. 3,' and 'Paradise' with Trick Daddy and Trina.",
@@ -527,7 +527,7 @@ window.SNS_DATA = {
       backLabel: "← HQ Lobby",
       mobileFocus: 0.65,
       plate: "assets/plates/label-services.jpg",
-      video: "assets/video/label-services.mp4",
+      livingStill: true,
       eyebrow: "EXECUTIVE COMMAND CENTER · LABEL-IN-A-BOX FOR TED LUCAS",
       title: "Built to Scale the Next 30 Years",
       note: "From a 1994 trunk hustle to a modern digital empire. Select any growth pillar below to inspect the Gil Marketing Label-in-a-Box operating system.",

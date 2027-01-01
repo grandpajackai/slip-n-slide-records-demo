@@ -1134,3 +1134,70 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
     margin-top: 8px;
   }
 }
+
+
+/* ==================== v4 Polish: Living Still Shimmer, Clean Scrim, Zero Overlap, Zero Double Title ==================== */
+.living-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+.living-shimmer::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(108deg, rgba(255, 214, 150, 0) 0%, rgba(255, 214, 150, 0.085) 48%, rgba(255, 238, 195, 0.03) 62%, rgba(255, 214, 150, 0) 100%);
+  transform: skewX(-16deg) translateX(0%);
+  animation: snsForwardLightSweep 14s linear infinite;
+}
+@keyframes snsForwardLightSweep {
+  0%   { transform: skewX(-16deg) translateX(0%); opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: skewX(-16deg) translateX(360%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-shimmer::before { animation: none; opacity: 0; }
+}
+
+/* Fade Miami aerial HUD out before destination #caption fades in (prevents duplicate artist title) */
+.miami-switch.is-hud-out .miami-switch-hud {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+/* Ensure world hotspots always sit above the bottom-left atmospheric scrim */
+.world-layer {
+  z-index: 15 !important;
+}
+
+/* Stronger unboxed lower-left atmospheric scrim for crisp legibility on busy foregrounds */
+#stage::before {
+  background: radial-gradient(ellipse 64% 46% at 12% 96%, rgba(6, 4, 2, 0.84) 0%, rgba(6, 4, 2, 0.44) 48%, rgba(6, 4, 2, 0) 78%) !important;
+}
+
+/* Keep 305 Session desktop caption compact in the lower-left shadow, off Trick Daddy & Babii J */
+@media (min-width: 761px) {
+  #stage[data-scene="all-artists"] #caption {
+    left: 4vw !important;
+    bottom: 42px !important;
+    max-width: min(40vw, 430px) !important;
+  }
+  #stage[data-scene="all-artists"] #caption .title {
+    font-size: clamp(24px, 2.7vw, 34px) !important;
+  }
+  #stage[data-scene="all-artists"] #caption .note {
+    font-size: 13px !important;
+    line-height: 1.42 !important;
+  }
+  /* In 305 Session, render artist pin labels cleanly ABOVE the dot so they never touch faces or hats */
+  #stage[data-scene="all-artists"] .sns-hotspot {
+    flex-direction: column-reverse !important;
+  }
+}
