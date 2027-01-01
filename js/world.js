@@ -63,7 +63,7 @@
   // Every Lobby door uses a true spatial Steadicam focal zoom into its real physical doorway (no spawning doors).
   // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
-    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4?v=30"
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4?v=31"
   };
 
   const INTRO_BEATS = [
@@ -287,6 +287,11 @@
       miamiSwitch.classList.remove("is-open", "is-hud-out");
       miamiSwitch.hidden = true;
     }
+    const bloom = document.getElementById("miami-bloom");
+    if (bloom) {
+      bloom.classList.remove("is-on", "is-out");
+      bloom.hidden = true;
+    }
   }
 
   function playMiamiSwitch(targetSceneId, opts) {
@@ -327,16 +332,36 @@
     }, 900);
 
     const t2 = setTimeout(() => {
-      miamiSwitch.classList.remove("is-open");
-      const t3 = setTimeout(() => {
+      let bloom = document.getElementById("miami-bloom");
+      if (!bloom) {
+        bloom = document.createElement("div");
+        bloom.id = "miami-bloom";
+        bloom.className = "miami-bloom";
+        bloom.setAttribute("aria-hidden", "true");
+        stage.appendChild(bloom);
+      }
+      bloom.hidden = false;
+      bloom.classList.remove("is-out");
+      bloom.classList.remove("is-on");
+      void bloom.offsetWidth;
+      bloom.classList.add("is-on");
+      const tBloom = setTimeout(() => {
+        // Map is fully covered by the bloom, so drop it with no translucent face over the city.
+        miamiSwitch.classList.remove("is-open");
         miamiSwitch.hidden = true;
         miamiSwitch.classList.remove("is-hud-out");
-        state.transitioning = false;
-        state.transitionTarget = null;
-        stage.classList.remove("is-transitioning");
-      }, 360);
-      activeMiamiTimers.push(t3);
-    }, 1100);
+        bloom.classList.add("is-out");
+        const t3 = setTimeout(() => {
+          bloom.classList.remove("is-on", "is-out");
+          bloom.hidden = true;
+          state.transitioning = false;
+          state.transitionTarget = null;
+          stage.classList.remove("is-transitioning");
+        }, 200);
+        activeMiamiTimers.push(t3);
+      }, 150);
+      activeMiamiTimers.push(tBloom);
+    }, 1130);
 
     activeMiamiTimers.push(t1, tHud, t2);
   }
@@ -1026,6 +1051,7 @@
       clearTimeout(activeCameraTimer);
       activeCameraTimer = null;
     }
+    clearDoorSnapshot();
     cameraEl.style.transition = "none";
     cameraEl.style.transformOrigin = "50% 50%";
     cameraEl.style.transform = "scale(1)";
@@ -1103,22 +1129,27 @@
         committed = true;
         commitScene(targetSceneId, opts);
       }
-      state.transitioning = false;
-      state.transitionTarget = null;
-      stage.classList.remove("is-transitioning");
       if (aborted) {
+        state.transitioning = false;
+        state.transitionTarget = null;
+        stage.classList.remove("is-transitioning");
         transitionLayer.hidden = true;
         transitionLayer.classList.remove("is-fading");
         vid.pause();
         vid.remove();
       } else {
+        // Keep the lobby caption hidden until the filmed HQ clip has fully faded out,
+        // so the caption never appears while Ted is still visible at the edge.
         transitionLayer.classList.add("is-fading");
         fadeTimer = setTimeout(() => {
           transitionLayer.hidden = true;
           transitionLayer.classList.remove("is-fading");
           vid.pause();
           vid.remove();
-        }, 360);
+          state.transitioning = false;
+          state.transitionTarget = null;
+          stage.classList.remove("is-transitioning");
+        }, 400);
       }
     };
 
@@ -1149,6 +1180,61 @@
     const safetyTimer = setTimeout(() => closeLayer(false), 8200);
   }
 
+  let doorSnapshot = null;
+  let doorSnapshotTimers = [];
+
+  function clearDoorSnapshot() {
+    doorSnapshotTimers.forEach((id) => clearTimeout(id));
+    doorSnapshotTimers = [];
+    if (doorSnapshot) {
+      doorSnapshot.remove();
+      doorSnapshot = null;
+    }
+  }
+
+  function captureDoorSnapshot() {
+    const canvas = document.createElement("canvas");
+    const w = Math.max(1, window.innerWidth);
+    const h = Math.max(1, window.innerHeight);
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.fillStyle = "#120e0a";
+    ctx.fillRect(0, 0, w, h);
+    const vid = state.activeVideo;
+    const media = (vid && vid.readyState >= 2) ? vid : plate;
+    const rect = media.getBoundingClientRect();
+    try {
+      ctx.drawImage(media, rect.left, rect.top, rect.width, rect.height);
+    } catch (err) {
+      return null;
+    }
+    // Reject an empty capture so we never cover the room with a blank plate.
+    const sample = ctx.getImageData(Math.floor(w / 2), Math.floor(h / 2), 1, 1).data;
+    if (sample[0] + sample[1] + sample[2] < 12) {
+      try {
+        const pr = plate.getBoundingClientRect();
+        ctx.drawImage(plate, pr.left, pr.top, pr.width, pr.height);
+      } catch (err) {
+        return null;
+      }
+    }
+    canvas.className = "door-snapshot";
+    canvas.setAttribute("aria-hidden", "true");
+    stage.appendChild(canvas);
+    return canvas;
+  }
+
+  function destinationPainted(targetSceneId) {
+    if (!plate.complete || !plate.naturalWidth) return false;
+    if (targetSceneId === "merch-boutique") {
+      if (!wardrobeCanvas || wardrobeCanvas.hidden) return false;
+      if (!wardrobeCanvas.classList.contains("is-ready")) return false;
+    }
+    return true;
+  }
+
   function playCameraMove(targetSceneId, opts) {
     cancelAllTransitions();
     state.prevScene = state.scene;
@@ -1165,6 +1251,55 @@
     const isBack = !!(opts && opts.back);
 
     const fromLobby = !isBack && state.scene === "lobby";
+
+    if (fromLobby) {
+      const snap = captureDoorSnapshot();
+      if (snap) {
+        doorSnapshot = snap;
+        snap.style.transformOrigin = fx + "% " + fy + "%";
+        snap.style.transform = "scale(1)";
+        snap.style.opacity = "1";
+        // Swap the destination underneath the frozen lobby frame, then push and crossfade.
+        commitScene(targetSceneId, opts);
+        cameraEl.style.transition = "none";
+        cameraEl.style.transformOrigin = "50% 50%";
+        cameraEl.style.transform = "scale(1)";
+        cameraEl.style.opacity = "1";
+        cameraEl.classList.remove("is-dolly-in");
+        requestAnimationFrame(() => {
+          if (doorSnapshot !== snap) return;
+          snap.style.transition = "transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)";
+          snap.style.transform = "scale(1.16)";
+        });
+        const started = performance.now();
+        const finishDoor = () => {
+          if (doorSnapshot !== snap) return;
+          const waited = performance.now() - started;
+          if (!destinationPainted(targetSceneId) && waited < 1600) {
+            doorSnapshotTimers.push(setTimeout(finishDoor, 40));
+            return;
+          }
+          const reveal = () => {
+            if (doorSnapshot !== snap) return;
+            snap.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+            snap.style.opacity = "0";
+            doorSnapshotTimers.push(setTimeout(() => {
+              if (doorSnapshot === snap) {
+                snap.remove();
+                doorSnapshot = null;
+              }
+              state.transitioning = false;
+              state.transitionTarget = null;
+              stage.classList.remove("is-transitioning");
+            }, 240));
+          };
+          requestAnimationFrame(() => requestAnimationFrame(reveal));
+        };
+        doorSnapshotTimers.push(setTimeout(finishDoor, 480));
+        return;
+      }
+    }
+
     cameraEl.style.transformOrigin = fx + "% " + fy + "%";
     cameraEl.classList.add("is-dolly-in");
     cameraEl.style.transform = isBack ? "scale(1.02)" : (fromLobby ? "scale(1.26)" : "scale(1.12)");
@@ -1646,7 +1781,7 @@
     introVideo.classList.remove("is-ready");
     const mobIntro = isPortraitPhone();
     introVideo.poster = mobIntro ? "assets/plates/ocean-drive-mobile.jpg" : "assets/plates/ocean-drive.jpg";
-    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=30" : "assets/video/intro-arrival.mp4?v=30";
+    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=31" : "assets/video/intro-arrival.mp4?v=31";
     introVideo.currentTime = 0;
 
     // Set beat 0 immediately so there's zero blank screen

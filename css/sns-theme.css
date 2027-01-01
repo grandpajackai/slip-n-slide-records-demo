@@ -1453,3 +1453,33 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.92) !important;
   }
 }
+
+
+/* Lobby door push: frozen outgoing frame stays on top until the destination is painted */
+.door-snapshot {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 46;
+  pointer-events: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Map-to-artist handoff: brief bright bloom hides the swap so no ghost face sits over the city */
+.miami-bloom {
+  position: fixed;
+  inset: 0;
+  z-index: 56;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 46%, #fff6e4 0%, #f3d7a4 46%, #fff1d2 100%);
+  transition: opacity 0.14s ease;
+}
+.miami-bloom[hidden] { display: none !important; }
+.miami-bloom.is-on { opacity: 1; }
+.miami-bloom.is-out {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
