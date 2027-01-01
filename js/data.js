@@ -206,7 +206,7 @@ window.SNS_DATA = {
     "artist-mike":      { x: 0.58, y: 0.46, area: "WYNWOOD WALLS · COURTYARD", coords: "25.80°N · 80.20°W", name: "Mike Smiff" },
     "artist-teenear":   { x: 0.72, y: 0.76, area: "CORAL GABLES · CONSERVATORY", coords: "25.74°N · 80.26°W", name: "Teenear" },
     "artist-sebastian": { x: 0.53, y: 0.41, area: "DESIGN DISTRICT · ANALOG LOFT", coords: "25.81°N · 80.19°W", name: "Sebastian Mikael" },
-    "artist-babiij":    { x: 0.46, y: 0.28, area: "PANAMA CITY → 305 SUITE", coords: "25.84°N · 80.18°W", name: "Babii J" }
+    "artist-babiij":    { x: 0.46, y: 0.28, area: "PANAMA CITY · GLENWOOD BLOCK", coords: "25.84°N · 80.18°W", name: "Babii J" }
   },
 
   legacyBanners: [
@@ -247,7 +247,7 @@ window.SNS_DATA = {
         { id: "artist-mike", name: "Mike Smiff", sub: "Wynwood Courtyard Studio" },
         { id: "artist-teenear", name: "Teenear", sub: "Coral Gables Glass Conservatory" },
         { id: "artist-sebastian", name: "Sebastian Mikael", sub: "Design District Analog Loft" },
-        { id: "artist-babiij", name: "Babii J", sub: "Signed Artist · Neon Vice Suite" }
+        { id: "artist-babiij", name: "Babii J", sub: "Signed Artist · Glenwood, Panama City Roots" }
       ]
     }
   ],
@@ -404,7 +404,7 @@ window.SNS_DATA = {
           eyebrow: "SIGNED ARTIST · PANAMA CITY, FL",
           title: "Babii J",
           note: "Signed Slip-N-Slide rapper out of Glenwood, Panama City, FL. Opened for Yung Bleu and Kevin Gates; collaborated with Lil Baby and Fredo Bang.",
-          links: [{ label: "Fly to Babii J's Suite →", go: "artist-babiij" }]
+          links: [{ label: "Fly to Babii J's Glenwood Block →", go: "artist-babiij" }]
         },
         {
           id: "lead-tyte", x: 0.53, y: 0.52, mobileFocus: 0.53, picker: "TYTE", label: "TYTE · Artist Lead", short: "TYTE", kind: "lead",
@@ -744,7 +744,7 @@ window.SNS_DATA = {
       eyebrow: "DESIGN DISTRICT · ANALOG LOFT",
       title: "Sebastian Mikael",
       note: "Stockholm-born, Miami-backed R&B singer, songwriter, and guitarist crafting lush analog soul under the Slip-N-Slide banner.",
-      hint: "Explore Sebastian Mikael's analog loft or visit Babii J's suite",
+      hint: "Explore Sebastian Mikael's analog loft or visit Babii J's Glenwood block",
       links: [
         { label: "Official Artist Page →", url: "https://slipnsliderecords.com/pages/sebastian-mikael" },
         { label: "Next: Babii J", go: "artist-babiij" }
