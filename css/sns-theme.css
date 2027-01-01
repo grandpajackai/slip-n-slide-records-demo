@@ -975,3 +975,94 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
   50% { opacity: 1; }
 }
 #stage.is-transitioning .edge-hint { display: none !important; }
+
+
+/* === Rebuild v2: Navigation clarity, high-contrast Directory & Transition Chrome === */
+.chrome-top-left,
+.chrome-top-right {
+  z-index: 54;
+}
+.stage.is-transitioning .world-layer {
+  pointer-events: none !important;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+.room-dialog {
+  background: rgba(8, 6, 4, 0.88) !important;
+  backdrop-filter: blur(16px);
+}
+.room-dialog-inner {
+  background: rgba(18, 14, 10, 0.96) !important;
+  border: 1px solid rgba(221, 192, 145, 0.32) !important;
+  color: #f6efe4 !important;
+}
+.room-group-title {
+  color: #ebd09e !important;
+  font-size: 11px !important;
+  letter-spacing: 0.22em !important;
+  opacity: 1 !important;
+}
+.room-nav-item {
+  background: rgba(255, 248, 236, 0.05) !important;
+  border: 1px solid rgba(221, 192, 145, 0.22) !important;
+  padding: 11px 13px !important;
+  min-height: 46px;
+}
+.room-nav-item:hover,
+.room-nav-item:focus-visible {
+  background: rgba(221, 192, 145, 0.14) !important;
+  border-color: rgba(221, 192, 145, 0.55) !important;
+}
+.room-nav-item strong {
+  color: #fbf5eb !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+.room-nav-item span {
+  color: #d9cbb5 !important;
+  font-size: 12px !important;
+  opacity: 1 !important;
+}
+.room-nav-item.is-current {
+  border-color: #ddc091 !important;
+  background: rgba(221, 192, 145, 0.18) !important;
+}
+/* Mobile portrait: show lobby-picker so all 6 lobby destinations are 1-tap reachable at rest */
+.lobby-picker {
+  display: none;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .lobby-picker:not([hidden]) {
+    display: flex;
+  }
+}
+
+.transition-skip {
+  top: auto !important;
+  bottom: max(26px, env(safe-area-inset-bottom, 26px)) !important;
+  right: 26px !important;
+  z-index: 60 !important;
+  padding: 8px 14px !important;
+  background: rgba(12, 9, 6, 0.72) !important;
+  border: 1px solid rgba(221, 192, 145, 0.35) !important;
+  border-radius: 4px !important;
+}
+
+.lobby-picker button {
+  background: rgba(221, 192, 145, 0.08);
+  color: #e7dbcb;
+  border: 1px solid rgba(221, 192, 145, 0.28);
+  border-radius: 3px;
+  padding: 5px 9px;
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lobby-picker button:active,
+.lobby-picker button:hover {
+  background: rgba(221, 192, 145, 0.22);
+  border-color: #ddc091;
+  color: #fff8ec;
+}

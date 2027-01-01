@@ -287,7 +287,7 @@ window.SNS_DATA = {
 
     "origin-story": {
       backTo: "ocean-drive",
-      backLabel: "← Era II: Ocean Drive",
+      backLabel: "← Ocean Drive",
       mobileFocus: 0.52,
       plate: "assets/plates/origin-story.jpg",
       video: "assets/video/origin-story.mp4",
@@ -373,14 +373,14 @@ window.SNS_DATA = {
       eyebrow: "CURRENT ROSTER · 7 SIGNED ARTISTS · MIAMI PENTHOUSE",
       title: "The 305 Session",
       note: "All seven current Slip-N-Slide signed artists together overlooking Biscayne Bay. Select any artist to fly across the Miami-Dade aerial map into their personal studio.",
-      hint: "Tap any artist to fly across Miami-Dade into their solo world",
+      hint: "Click any artist to fly directly across Miami-Dade into their solo studio",
       links: [
         { label: "TNT (Trick & Trina) Cultural Stage →", go: "artist-tnt" },
         { label: "Enter TYTE's Tower", go: "artist-tyte" }
       ],
       hotspots: [
         {
-          id: "grp-trina", x: 0.08, y: 0.48, mobileFocus: 0.12, picker: "Trina", label: "Trina · Artist", short: "Trina", kind: "station",
+          id: "grp-trina", x: 0.08, y: 0.48, mobileFocus: 0.12, picker: "Trina", label: "Trina · Artist", short: "Trina", kind: "door", go: "artist-trina",
           eyebrow: "SIGNED ARTIST · DIAMOND PRINCESS",
           title: "Trina",
           note: "Miami's Diamond Princess beneath the gold plaques. Active founding royalty alongside Trick Daddy.",
@@ -390,7 +390,7 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-trick", x: 0.23, y: 0.48, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy · Artist", short: "Trick Daddy", kind: "station",
+          id: "grp-trick", x: 0.23, y: 0.48, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy · Artist", short: "Trick Daddy", kind: "door", go: "artist-trick",
           eyebrow: "SIGNED ARTIST · FOUNDING PILLAR",
           title: "Trick Daddy",
           note: "Writing verses beside his 1994 gold mic. The first artist Ted Lucas signed and the OG voice of Liberty City.",
@@ -414,21 +414,21 @@ window.SNS_DATA = {
           links: [{ label: "Fly to TYTE's Brickell Control Room →", go: "artist-tyte" }]
         },
         {
-          id: "grp-teenear", x: 0.64, y: 0.46, mobileFocus: 0.65, picker: "Teenear", label: "Teenear · Artist", short: "Teenear", kind: "station",
+          id: "grp-teenear", x: 0.64, y: 0.46, mobileFocus: 0.65, picker: "Teenear", label: "Teenear · Artist", short: "Teenear", kind: "door", go: "artist-teenear",
           eyebrow: "SIGNED ARTIST · R&B",
           title: "Teenear",
           note: "Seated at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide alongside records with Lil Baby and Wale.",
           links: [{ label: "Fly to Teenear's Conservatory →", go: "artist-teenear" }]
         },
         {
-          id: "grp-sebastian", x: 0.74, y: 0.44, mobileFocus: 0.75, picker: "Sebastian", label: "Sebastian Mikael · Artist", short: "Sebastian", kind: "station",
+          id: "grp-sebastian", x: 0.74, y: 0.44, mobileFocus: 0.75, picker: "Sebastian", label: "Sebastian Mikael · Artist", short: "Sebastian", kind: "door", go: "artist-sebastian",
           eyebrow: "SIGNED ARTIST · R&B / SOUL",
           title: "Sebastian Mikael",
           note: "Stockholm-born, Miami-backed singer-songwriter and guitarist bringing warm analog soul to the Slip-N-Slide roster.",
           links: [{ label: "Fly to Sebastian's Analog Loft →", go: "artist-sebastian" }]
         },
         {
-          id: "grp-mike", x: 0.90, y: 0.36, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff · Artist", short: "Mike Smiff", kind: "station",
+          id: "grp-mike", x: 0.90, y: 0.36, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff · Artist", short: "Mike Smiff", kind: "door", go: "artist-mike",
           eyebrow: "SIGNED ARTIST · SOUTH MIAMI",
           title: "Mike Smiff",
           note: "The Voice of the Voiceless. Known for 'Chase Dis Money,' 'All Gas No Brakes Vol. 3,' and 'Paradise' with Trick Daddy and Trina.",
@@ -584,7 +584,7 @@ window.SNS_DATA = {
 
     "artist-trick": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.41,
       plate: "assets/plates/artist-trick.jpg",
       video: "assets/video/artist-trick.mp4",
@@ -615,7 +615,7 @@ window.SNS_DATA = {
 
     "artist-trina": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.5,
       plate: "assets/plates/artist-trina.jpg",
       video: "assets/video/artist-trina.mp4",
@@ -640,7 +640,7 @@ window.SNS_DATA = {
 
     "artist-tnt": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.5,
       plate: "assets/plates/artist-tnt.jpg",
       video: "assets/video/artist-tnt.mp4",
@@ -665,7 +665,7 @@ window.SNS_DATA = {
 
     "artist-tyte": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.5,
       plate: "assets/plates/artist-tyte.jpg",
       video: "assets/video/artist-tyte.mp4",
@@ -689,7 +689,7 @@ window.SNS_DATA = {
 
     "artist-mike": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.42,
       plate: "assets/plates/artist-mike.jpg",
       video: "assets/video/artist-mike.mp4",
@@ -713,7 +713,7 @@ window.SNS_DATA = {
 
     "artist-teenear": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.5,
       plate: "assets/plates/artist-teenear.jpg",
       video: "assets/video/artist-teenear.mp4",
@@ -737,7 +737,7 @@ window.SNS_DATA = {
 
     "artist-sebastian": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.5,
       plate: "assets/plates/artist-sebastian.jpg",
       video: "assets/video/artist-sebastian.mp4",
@@ -761,7 +761,7 @@ window.SNS_DATA = {
 
     "artist-babiij": {
       backTo: "all-artists",
-      backLabel: "← The 305 Session",
+      backLabel: "← 305 Session",
       mobileFocus: 0.60,
       plate: "assets/plates/artist-babiij.jpg",
       video: "assets/video/artist-babiij.mp4",
