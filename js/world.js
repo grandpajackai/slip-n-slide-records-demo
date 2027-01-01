@@ -343,6 +343,23 @@
       state.panY = 0;
     }
     document.documentElement.classList.toggle("is-fit-phone", isPortraitPhone() && (state.scene === "vinyl-shop" || (portraitAsset && !!state.fitPhone)));
+    // Portrait phones: reserve a bottom band for the editorial caption so no text sits on the room's subjects.
+    const band = isPortraitPhone() && state.scene !== "vinyl-shop";
+    document.documentElement.classList.toggle("is-band-phone", band);
+    if (band) {
+      const capTop = capEl && capEl.offsetHeight ? capEl.getBoundingClientRect().top : vh - 200;
+      const avail = Math.max(Math.round(vh * 0.5), Math.min(vh, Math.round(capTop - 6)));
+      fh = avail;
+      fw = fh * aspect;
+      if (fw < vw) {
+        // Portrait arrival plate: fill the width; its lower street fades into the caption band.
+        fw = vw;
+        fh = fw / aspect;
+      }
+      frame.style.height = Math.round(fh) + "px";
+      frame.style.width = Math.round(fw) + "px";
+      document.documentElement.style.setProperty("--band-top", avail + "px");
+    }
     state.maxPanX = Math.max(0, (fw - vw) / 2);
     state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, state.panX));
     applyTransform();
@@ -351,7 +368,83 @@
     requestAnimationFrame(layoutMobileLabels);
   }
 
+  /* Portrait phones: refit the plate above the caption band, keeping the current horizontal focus */
+  let bandFocusX = null;
+  function relayoutBand() {
+    const before = frame.clientWidth || 1;
+    const focus = 0.5 - state.panX / before;
+    layoutFrame();
+    const sc = DATA.scenes[state.scene];
+    const selected = sc ? selectedHotspot(sc) : null;
+    if (state.mobilePortrait && sc && sc.mobilePortrait) centerPlateX(sc.mobilePortrait.focus);
+    else if (selected && typeof selected.mobileFocus === "number") focusMobileHotspot(selected);
+    else centerPlateX(focus);
+    updateEdgeHints();
+  }
+
+  /* Edge chevrons: show when a hotspot sits off-screen to the left or right */
+  function updateEdgeHints() {
+    const L = document.getElementById("edge-left");
+    const R = document.getElementById("edge-right");
+    if (!L || !R) return;
+    let left = false, right = false;
+    if (isPortraitPhone() && state.scene !== "vinyl-shop" && !document.getElementById("stage").classList.contains("is-transitioning")) {
+      worldLayer.querySelectorAll(".sns-hotspot").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        if (cx < 40) left = true;
+        if (cx > window.innerWidth - 40) right = true;
+      });
+    }
+    L.hidden = !left;
+    R.hidden = !right;
+  }
+
+  function panToNearestHidden(dir) {
+    const vw = window.innerWidth;
+    const fw = frame.clientWidth || 1;
+    let best = null;
+    worldLayer.querySelectorAll(".sns-hotspot").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const hidden = dir < 0 ? cx < 40 : cx > vw - 40;
+      if (!hidden) return;
+      const d = dir < 0 ? -cx : cx - vw;
+      if (!best || d < best.d) best = { d, el };
+    });
+    if (!best) return;
+    const fr = frame.getBoundingClientRect();
+    const r = best.el.getBoundingClientRect();
+    let normX = (r.left + r.width / 2 - fr.left) / fr.width;
+    // If the nearest hidden hotspot sits close to the edge, look past it so the next one comes into view too.
+    const cx0 = r.left + r.width / 2;
+    if (cx0 > -vw * 0.25 && cx0 < vw * 1.25) {
+      let far = null;
+      worldLayer.querySelectorAll(".sns-hotspot").forEach((el) => {
+        if (el === best.el) return;
+        const q = el.getBoundingClientRect();
+        const qx = q.left + q.width / 2;
+        const beyond = dir < 0 ? qx < cx0 - 8 : qx > cx0 + 8;
+        if (!beyond) return;
+        const d = Math.abs(qx - cx0);
+        if (!far || d < far.d) far = { d, q };
+      });
+      if (far) {
+        const n2 = (far.q.left + far.q.width / 2 - fr.left) / fr.width;
+        const mid = (normX + n2) / 2;
+        const half = (vw / 2) / fr.width;
+        if (Math.abs(normX - n2) / 2 < half - 40 / fr.width) normX = mid;
+      }
+    }
+    centerPlateX(normX);
+    setTimeout(updateEdgeHints, 720);
+  }
+
+  let edgeTimer = 0;
   function applyTransform() {
+    // Any pan or zoom can move hotspots on or off screen, so refresh the edge chevrons once it settles.
+    clearTimeout(edgeTimer);
+    edgeTimer = setTimeout(updateEdgeHints, 760);
     frame.style.setProperty("--pan-x", state.panX.toFixed(1) + "px");
     frame.style.setProperty("--pan-y", state.panY.toFixed(1) + "px");
     frame.style.setProperty("--zoom", String(state.zoom));
@@ -416,7 +509,11 @@
         capLinks.appendChild(btn);
       }
     });
-    requestAnimationFrame(() => { capEl.classList.add("is-visible"); setTimeout(layoutMobileLabels, 80); });
+    requestAnimationFrame(() => {
+      capEl.classList.add("is-visible");
+      if (isPortraitPhone() && state.scene !== "vinyl-shop") relayoutBand();
+      setTimeout(() => { layoutMobileLabels(); updateEdgeHints(); }, 80);
+    });
   }
 
   function showHint(key, text) {
@@ -1242,6 +1339,16 @@
       }
     }
   });
+
+  (function bindEdgeHints() {
+    const L = document.getElementById("edge-left");
+    const R = document.getElementById("edge-right");
+    if (L) L.addEventListener("click", (e) => { e.stopPropagation(); panToNearestHidden(-1); });
+    if (R) R.addEventListener("click", (e) => { e.stopPropagation(); panToNearestHidden(1); });
+    let panTick = 0;
+    frame.addEventListener("pointermove", () => { if (!panTick) panTick = setTimeout(() => { panTick = 0; updateEdgeHints(); }, 120); });
+    frame.addEventListener("pointerup", () => setTimeout(updateEdgeHints, 80));
+  })();
 
   let lastPortrait = isPortraitPhone();
   function handleViewportChange() {

@@ -341,7 +341,7 @@ window.SNS_DATA = {
     "lobby": {
       backTo: "ocean-drive",
       backLabel: "← Ocean Drive",
-      mobileFocus: 0.5,
+      mobileFocus: 0.23,
       plate: "assets/plates/lobby.jpg",
       video: "assets/video/lobby.mp4",
       eyebrow: "ERA II · SLIP-N-SLIDE HEADQUARTERS · MIAMI",
@@ -367,7 +367,7 @@ window.SNS_DATA = {
     "all-artists": {
       backTo: "lobby",
       backLabel: "← HQ Lobby",
-      mobileFocus: 0.50,
+      mobileFocus: 0.235,
       plate: "assets/plates/all-artists.jpg",
       video: "assets/video/all-artists.mp4",
       eyebrow: "CURRENT ROSTER · 7 SIGNED ARTISTS · MIAMI PENTHOUSE",
@@ -585,7 +585,7 @@ window.SNS_DATA = {
     "artist-trick": {
       backTo: "all-artists",
       backLabel: "← The 305 Session",
-      mobileFocus: 0.58,
+      mobileFocus: 0.41,
       plate: "assets/plates/artist-trick.jpg",
       video: "assets/video/artist-trick.mp4",
       eyebrow: "LIBERTY CITY · CAROL CITY ROOTS MEET LUXURY",
@@ -690,7 +690,7 @@ window.SNS_DATA = {
     "artist-mike": {
       backTo: "all-artists",
       backLabel: "← The 305 Session",
-      mobileFocus: 0.5,
+      mobileFocus: 0.42,
       plate: "assets/plates/artist-mike.jpg",
       video: "assets/video/artist-mike.mp4",
       eyebrow: "WYNWOOD WALLS · COURTYARD STUDIO",
@@ -750,7 +750,7 @@ window.SNS_DATA = {
         { label: "Next: Babii J", go: "artist-babiij" }
       ],
       hotspots: [
-        { id: "seb-tape", x: 0.24, y: 0.48, label: "Analog Tape Soul", kind: "station",
+        { id: "seb-tape", x: 0.24, y: 0.48, mobileFocus: 0.37, label: "Analog Tape Soul", kind: "station",
           eyebrow: "SEBASTIAN MIKAEL · CRAFT",
           title: "Stockholm to Miami",
           note: "Blending classic guitar grooves and warm reel-to-reel textures with Slip-N-Slide's timeless hitmaking pedigree.",
