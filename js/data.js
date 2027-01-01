@@ -195,6 +195,11 @@ window.SNS_DATA = {
       mobileFocus: 0.64,
       plate: "assets/plates/ocean-drive.jpg",
       video: "assets/video/ocean-drive.mp4",
+      mobilePortrait: {
+        plate: "assets/plates/ocean-drive-mobile.jpg",
+        video: "assets/video/ocean-drive-mobile.mp4",
+        focus: 0.5105
+      },
       eyebrow: "OCEAN DRIVE · MIAMI BEACH · EST. 1994",
       title: "Slip-N-Slide Records",
       note: "Welcome to the Home of the Hits. Founded by Ted Lucas in 1994, Slip-N-Slide grew from a promise in Liberty City into 30 million records sold worldwide.",
@@ -205,8 +210,8 @@ window.SNS_DATA = {
         { label: "The 305 Session", short: "305 Session", go: "all-artists" }
       ],
       hotspots: [
-        { id: "enter-hq", x: 0.62, y: 0.56, label: "Enter HQ Lobby", short: "Enter", kind: "door", go: "lobby" },
-        { id: "ted-welcome", x: 0.70, y: 0.54, label: "Ted Lucas · Founder", short: "Ted Lucas", kind: "station",
+        { id: "enter-hq", x: 0.60, y: 0.68, mx: 0.48, my: 0.49, label: "Enter HQ Lobby", short: "Enter", kind: "door", go: "lobby" },
+        { id: "ted-welcome", x: 0.70, y: 0.54, mx: 0.68, my: 0.55, label: "Ted Lucas · Founder", short: "Ted Lucas", kind: "station",
           eyebrow: "FOUNDER & CEO · TED LUCAS",
           title: "“Slide to the Top”",
           note: "“I told everybody from day one: that if things slipped and I was let into the game, then we were going to slide to the top.” — Ted Lucas (Billboard)",
@@ -215,7 +220,7 @@ window.SNS_DATA = {
             { label: "Visit Label Services Office", go: "label-services" }
           ]
         },
-        { id: "maybach", x: 0.30, y: 0.50, label: "305 Flagship Arrival", short: "Flagship", kind: "station",
+        { id: "maybach", x: 0.30, y: 0.50, mx: 0.24, my: 0.67, label: "305 Flagship Arrival", short: "Flagship", kind: "station",
           eyebrow: "MIAMI BEACH · OCEAN DRIVE",
           title: "From Trunk Hustle to Flagship",
           note: "In 1994, Ted drove CDs from Homestead Flea Market to Orlando every week. Today, Slip-N-Slide stands as Billboard's celebrated #1 Independent Record Label.",
@@ -307,6 +312,13 @@ window.SNS_DATA = {
 
     "all-artists": {
       backTo: "lobby",
+      mobileTnt: {
+        id: "grp-tnt", x: 0.17, y: 0.36, mobileFocus: 0.174, label: "TNT", picker: "TNT",
+        eyebrow: "CURRENT ROSTER · THE DUO",
+        title: "TNT (Trick & Trina)",
+        note: "Trina reviews tour visuals while Trick Daddy pours Miami cafecito. The duo returned with their 2026 Slip-N-Slide remix.",
+        links: [{ label: "Enter TNT Soundstage →", go: "artist-tnt" }]
+      },
       backLabel: "← HQ Lobby",
       mobileFocus: 0.47,
       plate: "assets/plates/all-artists.jpg",
@@ -321,7 +333,7 @@ window.SNS_DATA = {
       ],
       hotspots: [
         {
-          id: "lead-tyte", x: 0.46, y: 0.46, label: "TYTE · Session Lead", short: "TYTE · Lead", kind: "lead",
+          id: "lead-tyte", x: 0.47, y: 0.61, mx: 0.44, my: 0.60, mobileFocus: 0.485, picker: "TYTE", label: "TYTE · Session Lead", short: "TYTE · Lead", kind: "lead",
           eyebrow: "FEATURED PROTAGONIST · CURRENT ROSTER",
           title: "TYTE",
           note: "Leading the new Slip-N-Slide wave with over 402K monthly Spotify listeners. His breakout single 'Major' crossed 10 million streams in December 2026.",
@@ -331,7 +343,7 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-trina", x: 0.10, y: 0.46, label: "Trina", kind: "station",
+          id: "grp-trina", x: 0.10, y: 0.46, mobileFocus: 0.073, picker: "Trina", label: "Trina", kind: "station",
           eyebrow: "CURRENT ROSTER · DIAMOND PRINCESS",
           title: "Trina",
           note: "Reviewing tour visuals in the velvet alcove. Still setting the bar for Miami hip-hop alongside Trick Daddy on their 2026 Slip-N-Slide remix.",
@@ -341,7 +353,7 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-trick", x: 0.28, y: 0.46, label: "Trick Daddy", kind: "station",
+          id: "grp-trick", x: 0.28, y: 0.46, mobileFocus: 0.275, picker: "Trick Daddy", label: "Trick Daddy", kind: "station",
           eyebrow: "CURRENT ROSTER · FOUNDING PILLAR",
           title: "Trick Daddy",
           note: "Pouring Miami cafecito at the marble bar. The first artist Ted Lucas signed in 1994 and the heartbeat of Slip-N-Slide.",
@@ -351,28 +363,28 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-babii", x: 0.36, y: 0.28, label: "Babii J", kind: "station",
+          id: "grp-babii", x: 0.36, y: 0.28, mobileFocus: 0.365, picker: "Babii J", label: "Babii J", kind: "station",
           eyebrow: "CURRENT ROSTER · NEXT GEN",
           title: "Babii J",
           note: "Capturing vertical session visuals on a cinema gimbal. Known for '4 And A Baby' and 'Respect' on Slip-N-Slide.",
           links: [{ label: "Enter Babii J's Suite →", go: "artist-babiij" }]
         },
         {
-          id: "grp-teenear", x: 0.68, y: 0.48, label: "Teenear", kind: "station",
+          id: "grp-teenear", x: 0.68, y: 0.48, mobileFocus: 0.692, picker: "Teenear", label: "Teenear", kind: "station",
           eyebrow: "CURRENT ROSTER · R&B",
           title: "Teenear",
           note: "Warming up harmonies at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide Records alongside hits with Lil Baby and Wale.",
           links: [{ label: "Enter Teenear's Conservatory →", go: "artist-teenear" }]
         },
         {
-          id: "grp-sebastian", x: 0.74, y: 0.30, label: "Sebastian Mikael", short: "Sebastian", kind: "station",
+          id: "grp-sebastian", x: 0.74, y: 0.30, mx: 0.725, my: 0.39, mobileFocus: 0.748, picker: "Sebastian", label: "Sebastian Mikael", short: "Sebastian", kind: "station",
           eyebrow: "CURRENT ROSTER · R&B / SOUL",
           title: "Sebastian Mikael",
           note: "Playing electric guitar by the Biscayne Bay window. Discovered on YouTube from Sweden and charted #8 on Billboard with 'Last Night.'",
           links: [{ label: "Enter Sebastian's Loft →", go: "artist-sebastian" }]
         },
         {
-          id: "grp-mike", x: 0.88, y: 0.56, label: "Mike Smiff", kind: "station",
+          id: "grp-mike", x: 0.88, y: 0.56, mobileFocus: 0.905, picker: "Mike Smiff", label: "Mike Smiff", kind: "station",
           eyebrow: "CURRENT ROSTER · 305 LYRICIST",
           title: "Mike Smiff",
           note: "Locking in drums on the MPC. Miami street storyteller behind 'God Is Real' featuring Toosii and collaborations with Trick Daddy.",

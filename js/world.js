@@ -58,16 +58,49 @@
     return window.innerWidth <= 760 && window.innerHeight > window.innerWidth;
   }
 
+  const portraitQuery = window.matchMedia("(max-width: 760px) and (orientation: portrait)");
+
+  function usesMobilePortrait(sc) {
+    return !!(sc && sc.mobilePortrait && isPortraitPhone());
+  }
+
+  function mediaFor(sc) {
+    return usesMobilePortrait(sc) ? sc.mobilePortrait : sc;
+  }
+
+  function selectedHotspot(sc) {
+    if (!sc || !state.activeHotspot) return null;
+    if (sc.mobileTnt && state.activeHotspot === sc.mobileTnt.id) return sc.mobileTnt;
+    return (sc.hotspots || []).find((h) => h.id === state.activeHotspot) || null;
+  }
+
   function layoutFrame() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const aspect = 16 / 9;
+    const current = DATA.scenes[state.scene];
+    const portraitAsset = usesMobilePortrait(current);
+    const aspect = portraitAsset ? 9 / 16 : 16 / 9;
     let fw, fh;
     if (isPortraitPhone() && state.scene === "vinyl-shop") {
       // Vinyl room on portrait phones: fit the full crate to the screen width.
       fw = vw;
       fh = vw / aspect;
       state.fitPhone = true;
+    } else if (portraitAsset) {
+      // Dedicated 9:16 arrival shot covers the phone.
+      if (vw / vh >= aspect) {
+        fw = vw;
+        fh = vw / aspect;
+      } else {
+        fh = vh;
+        fw = vh * aspect;
+      }
+      // On unusually tall phones, avoid cropping the marquee.
+      if (fw > vw / 0.815) {
+        fw = vw / 0.815;
+        fh = fw / aspect;
+      }
+      state.fitPhone = fh < vh - 1;
     } else if (isPortraitPhone()) {
       // Other rooms on portrait phones: full-bleed cinematic crop, panned to the room's subject.
       fh = vh;
@@ -83,7 +116,12 @@
     frame.style.width = Math.round(fw) + "px";
     frame.style.height = Math.round(fh) + "px";
     document.documentElement.classList.toggle("is-portrait-phone", isPortraitPhone());
-    document.documentElement.classList.toggle("is-fit-phone", isPortraitPhone() && state.scene === "vinyl-shop");
+    if (!isPortraitPhone() || state.scene !== "all-artists" || state.activeHotspot !== "grp-tnt") {
+      document.documentElement.classList.remove("is-duo-phone");
+      state.zoom = 1;
+      state.panY = 0;
+    }
+    document.documentElement.classList.toggle("is-fit-phone", isPortraitPhone() && (state.scene === "vinyl-shop" || (portraitAsset && !!state.fitPhone)));
     state.maxPanX = Math.max(0, (fw - vw) / 2);
     state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, state.panX));
     applyTransform();
@@ -96,12 +134,37 @@
     frame.style.setProperty("--pan-x", state.panX.toFixed(1) + "px");
     frame.style.setProperty("--pan-y", state.panY.toFixed(1) + "px");
     frame.style.setProperty("--zoom", String(state.zoom));
+    if (!isPortraitPhone() && state.scene === "all-artists") {
+      requestAnimationFrame(layoutMobileLabels);
+    }
   }
 
   function centerPlateX(normX) {
     const fw = frame.clientWidth || window.innerWidth;
     const desired = (0.5 - normX) * fw;
     state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, desired));
+    applyTransform();
+  }
+
+  function focusMobileHotspot(h) {
+    const duo = isPortraitPhone() && state.scene === "all-artists" && h.id === "grp-tnt";
+    document.documentElement.classList.toggle("is-duo-phone", duo);
+    state.zoom = 1;
+    state.panY = 0;
+    if (!duo) {
+      centerPlateX(h.mobileFocus);
+      return;
+    }
+    // Widen the view so both Trina and Trick Daddy are fully visible.
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const fw = frame.clientWidth, fh = frame.clientHeight;
+    const span = 0.365;
+    const s = Math.min(1, vw / (fw * span));
+    state.zoom = Number(s.toFixed(5));
+    const start = 0;
+    state.panX = -vw / 2 + s * 0.5 * fw - s * start * fw;
+    // Align the widened scene to the top; the caption covers the lower edge.
+    state.panY = s * 0.5 * fh - vh / 2;
     applyTransform();
   }
 
@@ -294,6 +357,31 @@
     );
   }
 
+  /* Keep desktop labels inside the viewport at the camera's destination position */
+  function layoutDesktopEdgeLabels(spots) {
+    if (state.scene !== "all-artists") return;
+    const vw = window.innerWidth;
+    const fw = frame.clientWidth;
+    const finalLeft = vw / 2 - fw / 2 + state.panX;
+    const currentLeft = frame.getBoundingClientRect().left;
+    const delta = finalLeft - currentLeft;
+    spots.forEach((b) => {
+      const lab = b.querySelector(".pin-label");
+      if (!lab) return;
+      const x = finalLeft + parseFloat(b.style.left) / 100 * fw;
+      if (x < 8 || x > vw - 8) {
+        b.classList.add("label-hidden");
+        return;
+      }
+      const r = lab.getBoundingClientRect();
+      const left = r.left + delta, right = r.right + delta;
+      let shift = 0;
+      if (left < 8) shift = 8 - left;
+      else if (right > vw - 8) shift = vw - 8 - right;
+      lab.style.transform = shift ? "translateX(" + shift.toFixed(1) + "px)" : "";
+    });
+  }
+
   /* Mobile portrait: keep station labels inside the screen and clear of the caption */
   function layoutMobileLabels() {
     const spots = [...worldLayer.querySelectorAll(".sns-hotspot")];
@@ -302,7 +390,11 @@
       const lab = b.querySelector(".pin-label");
       if (lab) { lab.style.transform = ""; }
     });
-    if (!isPortraitPhone() || !spots.length) return;
+    if (!spots.length) return;
+    if (!isPortraitPhone()) {
+      layoutDesktopEdgeLabels(spots);
+      return;
+    }
     if (state.scene !== "vinyl-shop") {
       spots.forEach((b) => b.classList.add("label-hidden"));
       return;
@@ -361,8 +453,42 @@
     worldLayer.querySelectorAll(".sns-hotspot").forEach((el) => {
       el.classList.toggle("is-active", el.dataset.id === h.id);
     });
-    centerPlateX(h.x);
+    const sc = DATA.scenes[state.scene];
+    if (usesMobilePortrait(sc)) {
+      centerPlateX(sc.mobilePortrait.focus);
+    } else if (isPortraitPhone() && typeof h.mobileFocus === "number") {
+      focusMobileHotspot(h);
+    } else {
+      centerPlateX(h.x);
+    }
+    updateArtistPicker();
     setCaption(h.eyebrow, h.title, h.note, h.links);
+  }
+
+  /* Mobile-only artist index: every current artist is reachable without hunting offscreen pins */
+  const artistPicker = document.getElementById("artist-picker");
+
+  function updateArtistPicker() {
+    artistPicker.querySelectorAll("button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.id === state.activeHotspot));
+    });
+  }
+
+  function buildArtistPicker() {
+    const sc = DATA.scenes["all-artists"];
+    const artists = [...sc.hotspots, sc.mobileTnt].sort((a, b) => a.x - b.x);
+    artistPicker.innerHTML = "";
+    artists.forEach((h) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.id = h.id;
+      b.textContent = h.picker;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        if (state.scene === "all-artists") activateHotspot(h);
+      });
+      artistPicker.appendChild(b);
+    });
   }
 
   function renderHotspots(sc) {
@@ -372,8 +498,9 @@
       btn.type = "button";
       btn.dataset.id = h.id;
       btn.className = "sns-hotspot" + (h.kind === "lead" ? " is-lead" : h.kind === "door" ? " is-door" : "");
-      btn.style.left = (h.x * 100).toFixed(2) + "%";
-      btn.style.top = (h.y * 100).toFixed(2) + "%";
+      const portrait = isPortraitPhone();
+      btn.style.left = ((portrait && typeof h.mx === "number" ? h.mx : h.x) * 100).toFixed(2) + "%";
+      btn.style.top = ((portrait && typeof h.my === "number" ? h.my : h.y) * 100).toFixed(2) + "%";
       const mobileLabel = isPortraitPhone() && h.short ? h.short : h.label;
       btn.innerHTML = '<span class="pin-dot"></span><span class="pin-label">' + mobileLabel + "</span>";
       btn.addEventListener("click", (e) => {
@@ -449,15 +576,21 @@
     layoutFrame();
 
     // Update plate & ambient breathe
+    const media = mediaFor(sc);
+    state.mobilePortrait = usesMobilePortrait(sc);
+    artistPicker.hidden = sceneId !== "all-artists";
+    updateArtistPicker();
     plate.classList.toggle("is-ambient-breathe", !!sc.ambientBreathe);
-    plate.src = sc.plate;
+    plate.src = media.plate;
     const backdrop = document.getElementById("scene-backdrop");
-    if (backdrop) backdrop.style.backgroundImage = 'url("' + sc.plate + '")';
+    if (backdrop) backdrop.style.backgroundImage = 'url("' + media.plate + '")';
 
     // Swap living video with zero black frame
-    swapVideo(sc.video || null, token);
+    swapVideo(media.video || null, token);
 
-    if (isPortraitPhone() && state.scene !== "vinyl-shop" && typeof sc.mobileFocus === "number") {
+    if (state.mobilePortrait) {
+      centerPlateX(sc.mobilePortrait.focus);
+    } else if (isPortraitPhone() && state.scene !== "vinyl-shop" && typeof sc.mobileFocus === "number") {
       centerPlateX(sc.mobileFocus);
     }
 
@@ -599,7 +732,7 @@
       return;
     }
 
-    if (ptr.mode === "pan" && state.maxPanX > 0) {
+    if (ptr.mode === "pan" && state.maxPanX > 0 && state.zoom === 1) {
       state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, ptr.startPanX + dx));
       applyTransform();
     }
@@ -649,14 +782,15 @@
   closeDrawerBtn.addEventListener("click", () => {
     drawer.hidden = true;
   });
-  roomsBtn.addEventListener("click", () => {
+  function openDirectory() {
     buildDirectory();
     roomDialog.hidden = false;
-  });
-  monogramBtn.addEventListener("click", () => {
-    buildDirectory();
-    roomDialog.hidden = false;
-  });
+    roomDialog.scrollTop = 0;
+    roomDialog.querySelector(".room-dialog-inner").scrollTop = 0;
+    roomDialogList.scrollTop = 0;
+  }
+  roomsBtn.addEventListener("click", openDirectory);
+  monogramBtn.addEventListener("click", openDirectory);
   closeDialogBtn.addEventListener("click", () => {
     roomDialog.hidden = true;
   });
@@ -681,7 +815,40 @@
     }
   });
 
-  window.addEventListener("resize", layoutFrame);
+  let lastPortrait = isPortraitPhone();
+  function handleViewportChange() {
+    const sc = DATA.scenes[state.scene];
+    const portraitNow = isPortraitPhone();
+    const mediaChanged = usesMobilePortrait(sc) !== !!state.mobilePortrait;
+    const orientationChanged = portraitNow !== lastPortrait;
+    lastPortrait = portraitNow;
+    const selected = selectedHotspot(sc);
+    if (mediaChanged) {
+      // Orientation changed on Ocean Drive: switch between landscape and portrait media.
+      go(state.scene);
+      return;
+    }
+    if (orientationChanged && sc && !state.wardrobe && !state.crate) {
+      renderHotspots(sc);
+      worldLayer.querySelectorAll(".sns-hotspot").forEach((el) => {
+        el.classList.toggle("is-active", el.dataset.id === state.activeHotspot);
+      });
+    }
+    layoutFrame();
+    if (usesMobilePortrait(sc)) {
+      centerPlateX(sc.mobilePortrait.focus);
+    } else if (isPortraitPhone() && selected && typeof selected.mobileFocus === "number") {
+      focusMobileHotspot(selected);
+    } else if (isPortraitPhone() && state.scene !== "vinyl-shop" && (orientationChanged || selected === null) && typeof sc.mobileFocus === "number") {
+      // Preserve a manually dragged position during ordinary mobile browser resizes
+      // unless the device switched into portrait.
+      if (orientationChanged) centerPlateX(sc.mobileFocus);
+    } else if (isPortraitPhone() && selected) {
+      centerPlateX(selected.x);
+    }
+  }
+  window.addEventListener("resize", handleViewportChange);
+  if (portraitQuery.addEventListener) portraitQuery.addEventListener("change", handleViewportChange);
   window.addEventListener("hashchange", () => {
     const id = window.location.hash.replace(/^#/, "");
     if (id && DATA.scenes[id] && id !== state.scene) go(id);
@@ -690,6 +857,7 @@
   /* -------------------- Boot -------------------- */
   buildDrawer();
   buildDirectory();
+  buildArtistPicker();
   layoutFrame();
   const initial = window.location.hash.replace(/^#/, "");
   go(DATA.scenes[initial] ? initial : "ocean-drive");
