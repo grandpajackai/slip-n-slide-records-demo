@@ -1140,6 +1140,10 @@
       worldLayer.querySelectorAll(".vinyl-sleeve-card").forEach((btn) => {
         btn.addEventListener("click", (ev) => {
           ev.stopPropagation();
+          if (crateDragged) {
+            crateDragged = false;
+            return;
+          }
           const idx = Number(btn.dataset.slot);
           const lifted = crate.liftSlot(idx);
           if (lifted) {
@@ -1177,9 +1181,10 @@
 
   /* -------------------- Unified Pointer Gestures -------------------- */
   let ptr = null;
+  let crateDragged = false;
 
   frame.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button, a, .drawer, .room-dialog")) return;
+    if (e.target.closest("button, a, .drawer, .room-dialog") && !e.target.closest(".shop-sleeve")) return;
     const rect = frame.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -1203,6 +1208,7 @@
     // Vinyl crate hit test
     if (state.crate) {
       const sleeveEl = e.target.closest(".shop-sleeve");
+      crateDragged = false;
       ptr = {
         mode: "crate",
         slotIdx: sleeveEl ? Number(sleeveEl.dataset.slot) : -1,
@@ -1267,6 +1273,7 @@
         if (alb) setAlbumCaption(alb);
       } else if (Math.abs(dx) > 36) {
         ptr.acted = true;
+        crateDragged = true;
         hideHint();
         state.crate.browse(dx < 0 ? 1 : -1);
       }

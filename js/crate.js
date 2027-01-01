@@ -61,6 +61,12 @@
 
     this.root.appendChild(prev);
     this.root.appendChild(next);
+    this.root.addEventListener("wheel", (e) => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(dx) < 8) return;
+      e.preventDefault();
+      this.step(dx > 0 ? 1 : -1);
+    }, { passive: false });
     layer.appendChild(this.root);
     this.render();
   };
@@ -103,6 +109,14 @@
         card.style.opacity = abs > (this.mobile ? 1.8 : 2.8) ? "0" : String(Math.max(0.45, 1 - abs * 0.16));
       }
     });
+  };
+
+  AnuelCrate.prototype.browse = function (dir) {
+    this.step(dir);
+  };
+
+  AnuelCrate.prototype.lift = function (slotIdx) {
+    return this.liftSlot(slotIdx);
   };
 
   AnuelCrate.prototype.step = function (dir) {
