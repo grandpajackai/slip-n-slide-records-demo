@@ -390,12 +390,7 @@
     const portraitAsset = usesMobilePortrait(current);
     const aspect = portraitAsset ? 9 / 16 : 16 / 9;
     let fw, fh;
-    if (isPortraitPhone() && state.scene === "vinyl-shop") {
-      // Vinyl room on portrait phones: fit the full crate to the screen width.
-      fw = vw;
-      fh = vw / aspect;
-      state.fitPhone = true;
-    } else if (portraitAsset) {
+    if (portraitAsset) {
       // Dedicated 9:16 arrival shot covers the phone.
       if (vw / vh >= aspect) {
         fw = vw;
