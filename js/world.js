@@ -34,6 +34,50 @@
   const roomDialog = document.getElementById("room-dialog");
   const roomDialogList = document.getElementById("room-dialog-list");
   const closeDialogBtn = document.getElementById("close-dialog-btn");
+  const cameraEl = document.getElementById("camera");
+  const replayIntroBtn = document.getElementById("replay-intro-btn");
+  const introOverlay = document.getElementById("intro-overlay");
+  const introVideo = document.getElementById("intro-video");
+  const skipIntroBtn = document.getElementById("skip-intro-btn");
+  const introCaption = document.getElementById("intro-caption");
+  const introEyebrow = document.getElementById("intro-eyebrow");
+  const introTitle = document.getElementById("intro-title");
+  const introNote = document.getElementById("intro-note");
+  const introProgressBar = document.getElementById("intro-progress-bar");
+  const transitionLayer = document.getElementById("transition-layer");
+  const skipTransBtn = document.getElementById("skip-trans-btn");
+
+  const TRANSITIONS = {
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4",
+    "ocean-drive->origin-story": "assets/video/trans-trunk-to-origin.mp4",
+    "lobby->origin-story": "assets/video/trans-trunk-to-origin.mp4",
+    "lobby->all-artists": "assets/video/trans-lobby-to-session.mp4",
+    "lobby->legacy-hall": "assets/video/trans-lobby-to-legacy.mp4",
+    "lobby->merch-boutique": "assets/video/trans-lobby-to-merch.mp4",
+    "lobby->vinyl-shop": "assets/video/trans-lobby-to-vinyl.mp4",
+    "lobby->label-services": "assets/video/trans-lobby-to-services.mp4"
+  };
+
+  const INTRO_BEATS = [
+    {
+      start: 0.0,
+      eyebrow: "LIBERTY CITY · SUNTOWN RECORDS · 1994",
+      title: "A Promise Made to Hollywood",
+      note: "Ted Lucas's father wired a neighborhood studio. Inside, Derek “Hollywood” Harris planted the seed — and asked Ted to look out for his younger brother, Trick Daddy."
+    },
+    {
+      start: 5.55,
+      eyebrow: "HOMESTEAD FLEA MARKET TO ORLANDO",
+      title: "Every Record From the Trunk",
+      note: "Week after week up the Florida Turnpike, Ted packed his sedan with Slip-N-Slide CDs and built an independent label from the pavement up."
+    },
+    {
+      start: 11.1,
+      eyebrow: "TRICK DADDY · TRINA · 30 MILLION+ RECORDS",
+      title: "“Game Over.” Home of the Hits.",
+      note: "From Trina's breakout verse to Billboard's #1 Independent Record Label — welcome to Ocean Drive."
+    }
+  ];
 
   const state = {
     scene: "ocean-drive",
@@ -47,7 +91,10 @@
     zoom: 1,
     navToken: 0,
     hintShown: {},
-    activeHotspot: null
+    activeHotspot: null,
+    transitioning: false,
+    introActive: false,
+    introBeatIdx: -1
   };
 
   function isMobile() {
@@ -224,7 +271,9 @@
       return;
     }
     const vid = document.createElement("video");
-    vid.className = "plate-video";
+    const scNow = DATA.scenes[state.scene];
+    const useDrift = scNow && scNow.mode !== "boutique" && scNow.mode !== "crate";
+    vid.className = useDrift ? "plate-video is-living-drift" : "plate-video";
     vid.src = src;
     vid.muted = true;
     vid.loop = true;
@@ -537,7 +586,145 @@
   }
 
   /* -------------------- Scene Navigation -------------------- */
-  function go(sceneId) {
+  let activeTransCleanup = null;
+
+  function finishTransitionNow() {
+    if (typeof activeTransCleanup === "function") {
+      const fn = activeTransCleanup;
+      activeTransCleanup = null;
+      fn();
+    }
+  }
+
+  function playFilmedTransition(srcUrl, targetSceneId) {
+    finishTransitionNow();
+    state.transitioning = true;
+    stage.classList.add("is-transitioning");
+    drawer.hidden = true;
+    roomDialog.hidden = true;
+
+    const vid = document.createElement("video");
+    vid.className = "transition-video";
+    vid.src = srcUrl;
+    vid.muted = true;
+    vid.autoplay = true;
+    vid.playsInline = true;
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("muted", "");
+    vid.preload = "auto";
+
+    transitionLayer.querySelectorAll("video").forEach((v) => v.remove());
+    transitionLayer.insertBefore(vid, skipTransBtn);
+    transitionLayer.classList.remove("is-fading");
+    transitionLayer.hidden = false;
+
+    let revealed = false;
+    let committed = false;
+    let closed = false;
+
+    const commitDest = () => {
+      if (committed) return;
+      committed = true;
+      commitScene(targetSceneId);
+    };
+
+    const closeLayer = () => {
+      if (closed) return;
+      closed = true;
+      clearTimeout(safetyTimer);
+      commitDest();
+      transitionLayer.classList.add("is-fading");
+      state.transitioning = false;
+      stage.classList.remove("is-transitioning");
+      setTimeout(() => {
+        transitionLayer.hidden = true;
+        transitionLayer.classList.remove("is-fading");
+        vid.pause();
+        vid.remove();
+      }, 400);
+    };
+
+    activeTransCleanup = closeLayer;
+
+    const reveal = () => {
+      if (revealed || closed) return;
+      revealed = true;
+      vid.classList.add("is-ready");
+      // Swap underlying destination room silently behind the playing transition video
+      setTimeout(commitDest, 220);
+    };
+
+    const p = vid.play();
+    if (p && typeof p.catch === "function") p.catch(() => closeLayer());
+
+    if (typeof vid.requestVideoFrameCallback === "function") {
+      vid.requestVideoFrameCallback(reveal);
+    } else {
+      vid.addEventListener("playing", () => requestAnimationFrame(reveal), { once: true });
+    }
+    setTimeout(() => {
+      if (!revealed && vid.readyState >= 2) reveal();
+    }, 600);
+
+    vid.addEventListener("ended", closeLayer, { once: true });
+    vid.addEventListener("error", closeLayer, { once: true });
+    const safetyTimer = setTimeout(closeLayer, 6500);
+  }
+
+  function playCameraMove(targetSceneId, opts) {
+    if (state.transitioning) {
+      commitScene(targetSceneId);
+      return;
+    }
+    state.transitioning = true;
+    stage.classList.add("is-transitioning");
+
+    // Focal point from active hotspot if moving deeper (e.g. 305 Session -> artist room)
+    const curSc = DATA.scenes[state.scene];
+    const activeHs = curSc && curSc.hotspots
+      ? curSc.hotspots.find((h) => h.id === state.activeHotspot || h.go === targetSceneId)
+      : null;
+    const fx = activeHs ? Math.round(activeHs.x * 100) : 50;
+    const fy = activeHs ? Math.round(activeHs.y * 100) : 50;
+    const isBack = !!(opts && opts.back);
+
+    cameraEl.style.transformOrigin = fx + "% " + fy + "%";
+    cameraEl.classList.add("is-dolly-in");
+    cameraEl.style.transform = isBack ? "scale(0.955)" : "scale(1.14)";
+
+    setTimeout(() => {
+      commitScene(targetSceneId);
+      cameraEl.style.transition = "none";
+      cameraEl.style.transformOrigin = "50% 50%";
+      cameraEl.style.transform = isBack ? "scale(1.06)" : "scale(0.965)";
+      // Force reflow then settle smoothly into destination framing
+      void cameraEl.offsetWidth;
+      cameraEl.style.transition = "";
+      cameraEl.classList.remove("is-dolly-in");
+      cameraEl.style.transform = "scale(1)";
+      state.transitioning = false;
+      stage.classList.remove("is-transitioning");
+    }, 340);
+  }
+
+  function go(sceneId, opts) {
+    const sc = DATA.scenes[sceneId];
+    if (!sc) return;
+
+    const instant = !!(opts && opts.instant);
+    if (!instant && state.scene && state.scene !== sceneId) {
+      const key = state.scene + "->" + sceneId;
+      if (TRANSITIONS[key]) {
+        playFilmedTransition(TRANSITIONS[key], sceneId);
+        return;
+      }
+      playCameraMove(sceneId, opts);
+      return;
+    }
+    commitScene(sceneId);
+  }
+
+  function commitScene(sceneId) {
     const sc = DATA.scenes[sceneId];
     if (!sc) return;
 
@@ -563,11 +750,12 @@
     if (sc.backTo) {
       backBtn.hidden = false;
       backBtn.textContent = sc.backLabel || "← Back";
-      backBtn.onclick = () => go(sc.backTo);
+      backBtn.onclick = () => go(sc.backTo, { back: true });
     } else {
       backBtn.hidden = true;
     }
     viewAllBtn.hidden = sc.mode !== "boutique";
+    if (replayIntroBtn) replayIntroBtn.hidden = sceneId !== "ocean-drive";
 
     // Reset pan to center (portrait phones pan toward the room's subject)
     state.panX = 0;
@@ -851,8 +1039,89 @@
   if (portraitQuery.addEventListener) portraitQuery.addEventListener("change", handleViewportChange);
   window.addEventListener("hashchange", () => {
     const id = window.location.hash.replace(/^#/, "");
-    if (id && DATA.scenes[id] && id !== state.scene) go(id);
+    if (id && DATA.scenes[id] && id !== state.scene) go(id, { instant: true });
   });
+
+  /* -------------------- Cinematic Intro Film -------------------- */
+  function setIntroBeat(idx) {
+    if (idx === state.introBeatIdx || !INTRO_BEATS[idx]) return;
+    state.introBeatIdx = idx;
+    const beat = INTRO_BEATS[idx];
+    introCaption.classList.add("is-switching");
+    setTimeout(() => {
+      introEyebrow.textContent = beat.eyebrow;
+      introTitle.textContent = beat.title;
+      introNote.textContent = beat.note;
+      introCaption.classList.remove("is-switching");
+    }, 180);
+  }
+
+  function finishIntro() {
+    if (!state.introActive) return;
+    state.introActive = false;
+    introOverlay.classList.add("is-fading");
+    setTimeout(() => {
+      introOverlay.hidden = true;
+      introOverlay.classList.remove("is-fading");
+      introVideo.pause();
+      introVideo.removeAttribute("src");
+      introVideo.load();
+    }, 560);
+  }
+
+  function playIntro() {
+    state.introActive = true;
+    state.introBeatIdx = -1;
+    introProgressBar.style.width = "0%";
+    introOverlay.classList.remove("is-fading");
+    introOverlay.hidden = false;
+    introVideo.classList.remove("is-ready");
+    introVideo.src = "assets/video/intro-film.mp4";
+    introVideo.currentTime = 0;
+
+    // Set beat 0 immediately so there's zero blank screen
+    introEyebrow.textContent = INTRO_BEATS[0].eyebrow;
+    introTitle.textContent = INTRO_BEATS[0].title;
+    introNote.textContent = INTRO_BEATS[0].note;
+    state.introBeatIdx = 0;
+
+    const revealIntro = () => introVideo.classList.add("is-ready");
+    if (typeof introVideo.requestVideoFrameCallback === "function") {
+      introVideo.requestVideoFrameCallback(revealIntro);
+    } else {
+      introVideo.addEventListener("playing", () => requestAnimationFrame(revealIntro), { once: true });
+    }
+    setTimeout(revealIntro, 500);
+
+    const p = introVideo.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        // Autoplay blocked fallback: reveal first frame and let user tap anywhere to finish
+        revealIntro();
+      });
+    }
+  }
+
+  introVideo.addEventListener("timeupdate", () => {
+    if (!state.introActive) return;
+    const t = introVideo.currentTime || 0;
+    const dur = introVideo.duration || 17.17;
+    introProgressBar.style.width = Math.min(100, (t / dur) * 100) + "%";
+    let beatIdx = 0;
+    for (let i = 0; i < INTRO_BEATS.length; i++) {
+      if (t >= INTRO_BEATS[i].start) beatIdx = i;
+    }
+    setIntroBeat(beatIdx);
+  });
+  introVideo.addEventListener("ended", finishIntro);
+  skipIntroBtn.addEventListener("click", finishIntro);
+  skipTransBtn.addEventListener("click", finishTransitionNow);
+  if (replayIntroBtn) {
+    replayIntroBtn.addEventListener("click", () => {
+      if (state.scene !== "ocean-drive") commitScene("ocean-drive");
+      playIntro();
+    });
+  }
 
   /* -------------------- Boot -------------------- */
   buildDrawer();
@@ -860,5 +1129,10 @@
   buildArtistPicker();
   layoutFrame();
   const initial = window.location.hash.replace(/^#/, "");
-  go(DATA.scenes[initial] ? initial : "ocean-drive");
+  if (initial && DATA.scenes[initial]) {
+    go(initial, { instant: true });
+  } else {
+    go("ocean-drive", { instant: true });
+    playIntro();
+  }
 })();

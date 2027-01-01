@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/world.css?v=4" />
-  <link rel="stylesheet" href="css/sns-theme.css?v=4" />
+  <link rel="stylesheet" href="css/world.css?v=5" />
+  <link rel="stylesheet" href="css/sns-theme.css?v=5" />
 </head>
 <body>
   <main id="stage" class="stage" data-scene="ocean-drive">
@@ -24,10 +24,29 @@
       </div>
     </div>
 
+    <!-- Filmed storytelling transition video layer (zero black frame) -->
+    <div id="transition-layer" class="transition-layer" hidden aria-hidden="true">
+      <button id="skip-trans-btn" class="quiet-link transition-skip" type="button">Skip →</button>
+    </div>
+
+    <!-- Full Cinematic Intro Film Overlay -->
+    <div id="intro-overlay" class="intro-overlay" hidden role="region" aria-label="Slip-N-Slide Records Founding Film">
+      <video id="intro-video" class="intro-video" muted playsinline preload="auto" poster="assets/plates/origin-story.jpg"></video>
+      <div class="intro-vignette" aria-hidden="true"></div>
+      <button id="skip-intro-btn" class="quiet-link intro-skip" type="button">Skip Film →</button>
+      <section id="intro-caption" class="intro-caption" aria-live="polite">
+        <p id="intro-eyebrow" class="eyebrow"></p>
+        <h1 id="intro-title" class="title"></h1>
+        <p id="intro-note" class="note"></p>
+      </section>
+      <div class="intro-progress" aria-hidden="true"><span id="intro-progress-bar"></span></div>
+    </div>
+
     <div class="chrome-top-left">
       <button id="back-btn" class="quiet-link" type="button" hidden>← Back</button>
     </div>
     <div class="chrome-top-right">
+      <button id="replay-intro-btn" class="quiet-link" type="button" hidden>Replay Film</button>
       <button id="view-all-btn" class="quiet-link" type="button" hidden>View all 6</button>
       <button id="rooms-btn" class="quiet-link" type="button" aria-haspopup="dialog">Rooms</button>
     </div>
@@ -65,9 +84,9 @@
     </div>
   </main>
 
-  <script src="js/data.js?v=4"></script>
-  <script src="js/wardrobe.js?v=4"></script>
-  <script src="js/crate.js?v=4"></script>
-  <script src="js/world.js?v=4"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/wardrobe.js?v=5"></script>
+  <script src="js/crate.js?v=5"></script>
+  <script src="js/world.js?v=5"></script>
 </body>
 </html>

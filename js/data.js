@@ -177,7 +177,7 @@ window.SNS_DATA = {
     {
       title: "Current Artist Wing",
       rooms: [
-        { id: "artist-trick", name: "Trick Daddy", sub: "Liberty City Kitchen & Booth" },
+        { id: "artist-trick", name: "Trick Daddy", sub: "Liberty City Studio & Gold Mic" },
         { id: "artist-trina", name: "Trina", sub: "Diamond Princess Vault" },
         { id: "artist-tnt", name: "TNT (Trick & Trina)", sub: "Miami Live Soundstage" },
         { id: "artist-tyte", name: "TYTE", sub: "The 'Major' 10M+ Control Room" },
@@ -203,7 +203,7 @@ window.SNS_DATA = {
       eyebrow: "OCEAN DRIVE · MIAMI BEACH · EST. 1994",
       title: "Slip-N-Slide Records",
       note: "Welcome to the Home of the Hits. Founded by Ted Lucas in 1994, Slip-N-Slide grew from a promise in Liberty City into 30 million records sold worldwide.",
-      hint: "Step inside HQ Lobby or begin with Ted Lucas's 1994 founding story",
+      hint: "Tap the doors to enter HQ Lobby, or tap the car to open the 1994 trunk story",
       links: [
         { label: "Enter HQ Lobby →", go: "lobby" },
         { label: "1994 Origin Story", short: "Origin", go: "origin-story" },
@@ -220,14 +220,7 @@ window.SNS_DATA = {
             { label: "Visit Label Services Office", go: "label-services" }
           ]
         },
-        { id: "maybach", x: 0.30, y: 0.50, mx: 0.24, my: 0.67, label: "305 Flagship Arrival", short: "Flagship", kind: "station",
-          eyebrow: "MIAMI BEACH · OCEAN DRIVE",
-          title: "From Trunk Hustle to Flagship",
-          note: "In 1994, Ted drove CDs from Homestead Flea Market to Orlando every week. Today, Slip-N-Slide stands as Billboard's celebrated #1 Independent Record Label.",
-          links: [
-            { label: "Enter HQ Lobby →", go: "lobby" }
-          ]
-        }
+        { id: "maybach", x: 0.30, y: 0.50, mx: 0.24, my: 0.67, label: "Open Trunk · 1994 Origin", short: "1994 Trunk", kind: "door", go: "origin-story" }
       ]
     },
 
@@ -239,7 +232,7 @@ window.SNS_DATA = {
       video: "assets/video/origin-story.mp4",
       eyebrow: "1994 ORIGIN ARCHIVE · IN TED LUCAS'S OWN WORDS",
       title: "The Promise to Hollywood",
-      note: "Tap any artifact in the room to walk through the true founding story of Slip-N-Slide Records, sourced directly from Ted Lucas's interviews.",
+      note: "From the Ocean Drive flagship straight back to the 1994 trunk packed with CDs. Tap each artifact to walk through Ted Lucas's real founding story.",
       hint: "Select each artifact to explore the five chapters of 1994",
       links: [
         { label: "Continue to HQ Lobby →", go: "lobby" },
@@ -316,7 +309,7 @@ window.SNS_DATA = {
         id: "grp-tnt", x: 0.17, y: 0.36, mobileFocus: 0.174, label: "TNT", picker: "TNT",
         eyebrow: "CURRENT ROSTER · THE DUO",
         title: "TNT (Trick & Trina)",
-        note: "Trina reviews tour visuals while Trick Daddy pours Miami cafecito. The duo returned with their 2026 Slip-N-Slide remix.",
+        note: "Trina reviews tour visuals while Trick Daddy writes beside his 1994 gold studio mic. The duo returned with their 2026 Slip-N-Slide remix.",
         links: [{ label: "Enter TNT Soundstage →", go: "artist-tnt" }]
       },
       backLabel: "← HQ Lobby",
@@ -356,7 +349,7 @@ window.SNS_DATA = {
           id: "grp-trick", x: 0.28, y: 0.46, mobileFocus: 0.275, picker: "Trick Daddy", label: "Trick Daddy", kind: "station",
           eyebrow: "CURRENT ROSTER · FOUNDING PILLAR",
           title: "Trick Daddy",
-          note: "Pouring Miami cafecito at the marble bar. The first artist Ted Lucas signed in 1994 and the heartbeat of Slip-N-Slide.",
+          note: "Writing verses beside his 1994 gold studio mic and lyric notebook. The first artist Ted Lucas signed in 1994 and the heartbeat of Slip-N-Slide.",
           links: [
             { label: "Enter Trick Daddy's Room →", go: "artist-trick" },
             { label: "TNT Duo Stage", go: "artist-tnt" }
@@ -401,24 +394,24 @@ window.SNS_DATA = {
       video: "assets/video/artist-trick.mp4",
       eyebrow: "CURRENT ARTIST WING · LIBERTY CITY",
       title: "Trick Daddy",
-      note: "The voice that started Slip-N-Slide in 1994. From writing 'Based on a True Story' in prison to multi-platinum classics and Miami culinary icon.",
-      hint: "Tap stations to explore Trick Daddy's catalog and TNT stage",
+      note: "The voice that started Slip-N-Slide in 1994. Trick Daddy wrote 'Based on a True Story' by hand and turned a Liberty City promise into multi-platinum classics.",
+      hint: "Tap his 1994 gold mic or lyric notebook to explore Trick Daddy's story",
       links: [
         { label: "TNT (Trick & Trina) Stage →", go: "artist-tnt" },
         { label: "Official Page", url: "https://slipnsliderecords.com/pages/trick-daddy" },
         { label: "Greatest Hits Vinyl", go: "vinyl-shop" }
       ],
       hotspots: [
-        { id: "trick-mic", x: 0.62, y: 0.52, label: "1994 Gold Mic", short: "Gold Mic", kind: "station",
+        { id: "trick-mic", x: 0.64, y: 0.60, label: "1994 Gold Mic", short: "Gold Mic", kind: "station",
           eyebrow: "TRICK DADDY · CATALOG",
           title: "Based on a True Story → Thugs Are Us",
-          note: "Trick Daddy's grit turned Slip-N-Slide from a Liberty City promise into a national force.",
+          note: "Trick Daddy's raw delivery turned Slip-N-Slide from a neighborhood promise into a national powerhouse.",
           links: [{ label: "Lift His Vinyl in Record Room →", go: "vinyl-shop" }]
         },
-        { id: "trick-kitchen", x: 0.44, y: 0.68, label: "Miami Kitchen", short: "Kitchen", kind: "station",
-          eyebrow: "TRICK DADDY · CULTURE",
-          title: "Heart of the 305",
-          note: "Still the unmistakable public face of Miami hip-hop and Slip-N-Slide's founding pillar.",
+        { id: "trick-notebook", x: 0.46, y: 0.80, label: "1994 Lyric Notebook", short: "Lyrics", kind: "station",
+          eyebrow: "TRICK DADDY · LIBERTY CITY",
+          title: "Written From Real Life",
+          note: "Every verse started on lined paper in Liberty City. Thirty years later, Trick Daddy remains the heartbeat of the 305.",
           links: [{ label: "Next Artist: Trina →", go: "artist-trina" }]
         }
       ]
