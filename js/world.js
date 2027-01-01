@@ -308,6 +308,7 @@
     }
     cancelAllTransitions();
     state.transitioning = true;
+    state.prevScene = state.scene;
     state.transitionTarget = targetSceneId;
     stage.classList.add("is-transitioning");
     drawer.hidden = true;
@@ -1068,6 +1069,7 @@
 
   function playFilmedTransition(srcUrl, targetSceneId, opts) {
     cancelAllTransitions();
+    state.prevScene = state.scene;
     state.transitioning = true;
     state.transitionTarget = targetSceneId;
     stage.classList.add("is-transitioning");
@@ -1162,6 +1164,7 @@
 
   function playCameraMove(targetSceneId, opts) {
     cancelAllTransitions();
+    state.prevScene = state.scene;
     state.transitioning = true;
     state.transitionTarget = targetSceneId;
     stage.classList.add("is-transitioning");
@@ -1254,7 +1257,15 @@
     if (sc.backTo) {
       backBtn.hidden = false;
       backBtn.textContent = sc.backLabel || "← Back";
-      backBtn.onclick = () => go(sc.backTo, { back: true });
+      backBtn.onclick = () => {
+        if (state.transitioning && state.prevScene && state.prevScene !== state.transitionTarget) {
+          const returnTo = state.prevScene;
+          cancelAllTransitions();
+          if (state.scene !== returnTo) commitScene(returnTo, { back: true });
+          return;
+        }
+        go(sc.backTo, { back: true });
+      };
     } else {
       backBtn.hidden = true;
     }

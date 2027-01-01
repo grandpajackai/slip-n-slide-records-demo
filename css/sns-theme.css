@@ -1036,3 +1036,14 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
     display: flex;
   }
 }
+
+.transition-skip {
+  top: auto !important;
+  bottom: max(26px, env(safe-area-inset-bottom, 26px)) !important;
+  right: 26px !important;
+  z-index: 60 !important;
+  padding: 8px 14px !important;
+  background: rgba(12, 9, 6, 0.72) !important;
+  border: 1px solid rgba(221, 192, 145, 0.35) !important;
+  border-radius: 4px !important;
+}
