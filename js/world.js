@@ -63,7 +63,7 @@
   // Every Lobby door uses a true spatial Steadicam focal zoom into its real physical doorway (no spawning doors).
   // Every solo artist transition uses the GTA V-style Miami-Dade aerial switch.
   const TRANSITIONS = {
-    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4?v=26"
+    "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4?v=27"
   };
 
   const INTRO_BEATS = [
@@ -1633,7 +1633,7 @@
     introVideo.classList.remove("is-ready");
     const mobIntro = isPortraitPhone();
     introVideo.poster = mobIntro ? "assets/plates/ocean-drive-mobile.jpg" : "assets/plates/ocean-drive.jpg";
-    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=26" : "assets/video/intro-arrival.mp4?v=26";
+    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=27" : "assets/video/intro-arrival.mp4?v=27";
     introVideo.currentTime = 0;
 
     // Set beat 0 immediately so there's zero blank screen

@@ -488,16 +488,23 @@ html.is-fit-phone.is-portrait-arrival #frame { top: 50%; }
     -webkit-overflow-scrolling: touch;
     padding: 0 4px 28px;
   }
+  .room-dialog {
+    background: rgba(6, 5, 8, 0.94);
+  }
   .room-dialog-head {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #090708;
+    background: transparent;
     padding-top: 16px;
   }
   #close-dialog-btn {
     min-height: 44px;
     min-width: 44px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none;
   }
   .room-dialog .room-nav-item {
     min-height: 48px;
@@ -1303,5 +1310,35 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
   }
   #stage[data-scene="vinyl-shop"] .vinyl-nav-btn {
     top: 44% !important;
+  }
+}
+
+
+/* ==================== v7 Polish: Mobile Directory Close Cleanliness & Mobile Trina Scrim ==================== */
+@media (max-width: 760px) and (orientation: portrait) {
+  #stage::before {
+    height: min(44vh, 340px) !important;
+    background: linear-gradient(180deg, rgba(6, 4, 2, 0) 0%, rgba(6, 4, 2, 0.34) 34%, rgba(6, 4, 2, 0.78) 72%, rgba(6, 4, 2, 0.92) 100%) !important;
+  }
+  /* Mobile Trina room: rich velvet bottom editorial scrim so copy reads cleanly without clashing over sequined dress/legs */
+  #stage[data-scene="artist-trina"]::before {
+    height: min(48vh, 370px) !important;
+    background: linear-gradient(180deg, rgba(6, 4, 2, 0) 0%, rgba(6, 4, 2, 0.48) 36%, rgba(6, 4, 2, 0.86) 70%, rgba(6, 4, 2, 0.96) 100%) !important;
+  }
+  #stage[data-scene="artist-trina"] #caption {
+    bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px)) !important;
+  }
+  /* Keep sticky mobile directory header seamless with modal backdrop and zero box behind CLOSE */
+  .room-dialog-head {
+    background: rgba(6, 5, 8, 0.94) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  #close-dialog-btn,
+  .room-dialog-head button {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 }

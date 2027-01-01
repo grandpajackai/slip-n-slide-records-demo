@@ -273,15 +273,7 @@ window.SNS_DATA = {
         { label: "The 305 Session", short: "305 Session", go: "all-artists" }
       ],
       hotspots: [
-        { id: "enter-hq", x: 0.64, y: 0.56, mx: 0.60, my: 0.54, label: "Enter HQ Lobby", short: "Enter HQ", kind: "door", go: "lobby" },
-        { id: "maybach", x: 0.30, y: 0.62, mx: 0.28, my: 0.64, label: "From Trunk to Flagship", short: "1994 → Now", kind: "station",
-          eyebrow: "TWO-PART ARC · BEFORE & AFTER",
-          title: "From the 1994 Trunk to Ocean Drive",
-          note: "Before the Maybach and Ocean Drive HQ, Ted drove CDs in his trunk from Homestead Flea Market to Orlando every week.",
-          links: [
-            { label: "Rewind to Era I: 1994 Origin Studio →", go: "origin-story" }
-          ]
-        }
+        { id: "enter-hq", x: 0.64, y: 0.56, mx: 0.60, my: 0.54, label: "Enter HQ Lobby", short: "Enter HQ", kind: "door", go: "lobby" }
       ]
     },
 
@@ -768,7 +760,7 @@ window.SNS_DATA = {
       backLabel: "← 305 Session",
       mobileFocus: 0.60,
       plate: "assets/plates/artist-babiij.jpg",
-      video: "assets/video/artist-babiij.mp4",
+      livingStill: true,
       eyebrow: "SIGNED ARTIST · PANAMA CITY (GLENWOOD), FL",
       title: "Babii J",
       note: "Signed to Slip-N-Slide Records in 2021. Former high school star athlete turned trap-hip-hop artist who opened for Yung Bleu and Kevin Gates and recorded with Lil Baby and Fredo Bang.",
