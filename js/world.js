@@ -50,32 +50,71 @@
   const TRANSITIONS = {
     "ocean-drive->lobby": "assets/video/trans-enter-hq.mp4",
     "ocean-drive->origin-story": "assets/video/trans-trunk-to-origin.mp4",
-    "lobby->origin-story": "assets/video/trans-trunk-to-origin.mp4",
+    "lobby->origin-story": "assets/video/trans-lobby-to-origin.mp4",
     "lobby->all-artists": "assets/video/trans-lobby-to-session.mp4",
     "lobby->legacy-hall": "assets/video/trans-lobby-to-legacy.mp4",
     "lobby->merch-boutique": "assets/video/trans-lobby-to-merch.mp4",
     "lobby->vinyl-shop": "assets/video/trans-lobby-to-vinyl.mp4",
-    "lobby->label-services": "assets/video/trans-lobby-to-services.mp4"
+    "lobby->label-services": "assets/video/trans-lobby-to-services.mp4",
+    "all-artists->lobby": "assets/video/trans-session-to-lobby.mp4",
+    "all-artists->artist-trick": "assets/video/trans-session-to-trick.mp4",
+    "all-artists->artist-trina": "assets/video/trans-session-to-trina.mp4",
+    "all-artists->artist-tnt": "assets/video/trans-session-to-tnt.mp4",
+    "all-artists->artist-tyte": "assets/video/trans-session-to-tyte.mp4",
+    "all-artists->artist-mike": "assets/video/trans-session-to-mike.mp4",
+    "all-artists->artist-teenear": "assets/video/trans-session-to-teenear.mp4",
+    "all-artists->artist-sebastian": "assets/video/trans-session-to-sebastian.mp4",
+    "all-artists->artist-babiij": "assets/video/trans-session-to-babiij.mp4"
   };
 
   const INTRO_BEATS = [
     {
       start: 0.0,
-      eyebrow: "LIBERTY CITY · SUNTOWN RECORDS · 1994",
-      title: "A Promise Made to Hollywood",
-      note: "Ted Lucas's father wired a neighborhood studio. Inside, Derek “Hollywood” Harris planted the seed — and asked Ted to look out for his younger brother, Trick Daddy."
+      eyebrow: "LIBERTY CITY · SUNTOWN RECORDS",
+      title: "The Seed Was Planted",
+      note: "Ted Lucas's father wired a local studio called Suntown Records. Inside, Ted met Derek “Hollywood” Harris — Trick Daddy's brother — who sparked his love for music."
     },
     {
       start: 5.55,
-      eyebrow: "HOMESTEAD FLEA MARKET TO ORLANDO",
-      title: "Every Record From the Trunk",
-      note: "Week after week up the Florida Turnpike, Ted packed his sedan with Slip-N-Slide CDs and built an independent label from the pavement up."
+      eyebrow: "COLLEGE PRACTICE · THE LIGHTBULB",
+      title: "Walking Away From the NFL",
+      note: "Realizing the NFL odds were slim, Ted learned Luther Campbell owned his own label. “So you tell me a Black guy can own a record company too? That's when the light bulb clicked.”"
     },
     {
-      start: 11.1,
-      eyebrow: "TRICK DADDY · TRINA · 30 MILLION+ RECORDS",
-      title: "“Game Over.” Home of the Hits.",
-      note: "From Trina's breakout verse to Billboard's #1 Independent Record Label — welcome to Ocean Drive."
+      start: 12.10,
+      eyebrow: "THE PROMISE · LIBERTY CITY",
+      title: "Keeping Word to Hollywood",
+      note: "After Hollywood was tragically killed, Ted honored his promise to look after his younger brother. While Trick Daddy wrote “Based on a True Story” in prison, Ted built a label waiting for his release."
+    },
+    {
+      start: 18.65,
+      eyebrow: "EST. 1994 · SLIP-N-SLIDE RECORDS",
+      title: "“Slide to the Top”",
+      note: "In 1994, Ted Lucas founded Slip-N-Slide Records in Miami, betting everything on the raw, unfiltered sound of Liberty City and the 305."
+    },
+    {
+      start: 23.20,
+      eyebrow: "HOMESTEAD FLEA MARKET TO ORLANDO",
+      title: "Every Record From the Trunk",
+      note: "Week after week up the Florida Turnpike, Ted packed his sedan trunk with Slip-N-Slide CDs, selling hand to hand from Homestead to Orlando until Florida caught fire."
+    },
+    {
+      start: 28.75,
+      eyebrow: "1998 · LIBERTY CITY'S DIAMOND PRINCESS",
+      title: "Trina Signs. “Game Over.”",
+      note: "Trick Daddy brought in Trina for one breakout verse on “Nann.” The moment Ted heard her in the booth, he signed her — and Miami hip-hop changed forever."
+    },
+    {
+      start: 35.30,
+      eyebrow: "30 MILLION+ RECORDS SOLD",
+      title: "Billboard #1 Indie & Key to the City",
+      note: "From multi-platinum classics to Billboard's #1 Independent Record Label and the Key to the City of Miami, Slip-N-Slide proved independent ownership could rule the world."
+    },
+    {
+      start: 39.85,
+      eyebrow: "OCEAN DRIVE · MIAMI BEACH",
+      title: "Home of the Hits",
+      note: "Thirty years later, the doors are open. Welcome to Slip-N-Slide Records HQ."
     }
   ];
 
@@ -1105,7 +1144,7 @@
   introVideo.addEventListener("timeupdate", () => {
     if (!state.introActive) return;
     const t = introVideo.currentTime || 0;
-    const dur = introVideo.duration || 17.17;
+    const dur = introVideo.duration || 45.88;
     introProgressBar.style.width = Math.min(100, (t / dur) * 100) + "%";
     let beatIdx = 0;
     for (let i = 0; i < INTRO_BEATS.length; i++) {
