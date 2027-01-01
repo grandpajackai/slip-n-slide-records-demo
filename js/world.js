@@ -1008,8 +1008,32 @@
         plateSrc: sc.plate
       });
       state.crate = crate;
+      worldLayer.querySelectorAll(".vinyl-sleeve-card").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const idx = Number(btn.dataset.slot);
+          const lifted = crate.liftSlot(idx);
+          if (lifted) {
+            setAlbumCaption(lifted);
+          } else {
+            stopVinylAudio();
+            const vsc = DATA.scenes["vinyl-shop"];
+            setCaption(vsc.eyebrow, vsc.title, vsc.note, vsc.links);
+          }
+        });
+      });
     } else {
       renderHotspots(sc);
+      if (sceneId === "legacy-hall" && DATA.legacyBanners) {
+        DATA.legacyBanners.forEach((b) => {
+          const el = document.createElement("div");
+          el.className = "legacy-banner";
+          el.style.left = (b.x * 100) + "%";
+          el.style.top = (b.y * 100) + "%";
+          el.innerHTML = '<img src="' + b.img + '" alt="' + b.name + '" /><strong>' + b.name + '</strong><span>' + b.sub + '</span>';
+          worldLayer.appendChild(el);
+        });
+      }
     }
 
     setCaption(sc.eyebrow, sc.title, sc.note, sc.links);

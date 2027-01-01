@@ -123,12 +123,7 @@ window.SNS_DATA = {
     }
   ],
 
-  boutiqueRail: {
-    left: 0.24,
-    right: 0.76,
-    y: 0.345,
-    garmentHeight: 0.45
-  },
+  boutiqueRail: [[0.335, 0.398], [0.725, 0.398]],
 
   albums: [
     {
