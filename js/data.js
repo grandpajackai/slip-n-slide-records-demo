@@ -328,7 +328,7 @@ window.SNS_DATA = {
     "lobby": {
       backTo: "ocean-drive",
       backLabel: "← Ocean Drive",
-      mobileFocus: 0.23,
+      mobileFocus: 0.5,
       plate: "assets/plates/lobby.jpg?v=36",
       video: "assets/video/lobby-npc-v2.mp4?v=36",
       eyebrow: "ERA II · SLIP-N-SLIDE HEADQUARTERS · MIAMI",
