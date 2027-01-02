@@ -255,17 +255,12 @@ window.SNS_DATA = {
   scenes: {
     "ocean-drive": {
       backTo: null,
-      mobileFocus: 0.446,
-      plate: "assets/plates/ocean-drive.jpg",
-      video: "assets/video/ocean-drive.mp4?v=31",
-      mobilePortrait: {
-        plate: "assets/plates/ocean-drive-mobile.jpg",
-        video: "assets/video/ocean-drive-mobile.mp4?v=31",
-        focus: 0.54
-      },
+      mobileFocus: 0.48,
+      plate: "assets/plates/ocean-drive.jpg?v=34",
+      video: "assets/video/ocean-drive.mp4?v=34",
       eyebrow: "ERA II · OCEAN DRIVE · MIAMI BEACH",
       title: "Slip-N-Slide Records HQ",
-      note: "Ted Lucas just stepped inside. Enter the golden Art Deco doors to tour the Home of the Hits, or rewind to Era I where it all began in 1994.",
+      note: "Ted Lucas waits by the Maybach outside Slip-N-Slide HQ. Tap the golden Art Deco doors to step inside the Home of the Hits, or rewind to Era I where it all began in 1994.",
       hint: "Tap the golden doors to step inside HQ Lobby, or rewind to Era I (1994)",
       links: [
         { label: "Enter HQ Lobby →", go: "lobby" },
@@ -273,10 +268,9 @@ window.SNS_DATA = {
         { label: "The 305 Session", short: "305 Session", go: "all-artists" }
       ],
       hotspots: [
-        { id: "enter-hq", x: 0.64, y: 0.56, mx: 0.60, my: 0.54, label: "Enter HQ Lobby", short: "Enter HQ", kind: "door", go: "lobby" }
+        { id: "enter-hq", x: 0.64, y: 0.56, mx: 0.64, my: 0.56, label: "Enter HQ Lobby", short: "Enter HQ", kind: "door", go: "lobby" }
       ]
     },
-
     "origin-story": {
       backTo: "ocean-drive",
       backLabel: "← Ocean Drive",
@@ -360,12 +354,12 @@ window.SNS_DATA = {
     "all-artists": {
       backTo: "lobby",
       backLabel: "← HQ Lobby",
-      mobileFocus: 0.25,
-      plate: "assets/plates/all-artists.jpg",
-      video: "assets/video/artist-trina.mp4?v=33",
+      mobileFocus: 0.48,
+      plate: "assets/plates/all-artists.jpg?v=34",
+      video: "assets/video/all-artists.mp4?v=34",
       eyebrow: "CURRENT ROSTER · 7 SIGNED ARTISTS · MIAMI PENTHOUSE",
       title: "The 305 Session",
-      note: "All seven current Slip-N-Slide signed artists together overlooking Biscayne Bay. Select any artist to fly across the Miami-Dade aerial map into their personal studio.",
+      note: "All seven current Slip-N-Slide signed artists spread across the Biscayne Bay penthouse studio. Select any artist to fly across Miami-Dade into their personal suite.",
       hint: "Click any artist to fly directly across Miami-Dade into their solo studio",
       links: [
         { label: "TNT (Trick & Trina) Cultural Stage →", go: "artist-tnt" },
@@ -373,17 +367,7 @@ window.SNS_DATA = {
       ],
       hotspots: [
         {
-          id: "grp-trina", x: 0.085, y: 0.325, mobileFocus: 0.12, picker: "Trina", label: "Trina", short: "Trina", kind: "door", go: "artist-trina",
-          eyebrow: "SIGNED ARTIST · DIAMOND PRINCESS",
-          title: "Trina",
-          note: "Miami's Diamond Princess beneath the gold plaques. Active founding royalty alongside Trick Daddy.",
-          links: [
-            { label: "Fly to Trina's Miami Beach Vault →", go: "artist-trina" },
-            { label: "TNT Duo Stage", go: "artist-tnt" }
-          ]
-        },
-        {
-          id: "grp-trick", x: 0.250, y: 0.325, mobileFocus: 0.24, picker: "Trick Daddy", label: "Trick Daddy", short: "Trick Daddy", kind: "door", go: "artist-trick",
+          id: "grp-trick", x: 0.13, y: 0.44, mobileFocus: 0.14, picker: "Trick Daddy", label: "Trick Daddy", short: "Trick Daddy", kind: "door", go: "artist-trick",
           eyebrow: "SIGNED ARTIST · FOUNDING PILLAR",
           title: "Trick Daddy",
           note: "Writing verses beside his 1994 gold mic. The first artist Ted Lucas signed and the OG voice of Liberty City.",
@@ -393,43 +377,52 @@ window.SNS_DATA = {
           ]
         },
         {
-          id: "grp-babii", x: 0.388, y: 0.270, mobileFocus: 0.39, picker: "Babii J", label: "Babii J", short: "Babii J", kind: "door", go: "artist-babiij",
-          eyebrow: "SIGNED ARTIST · PANAMA CITY, FL",
-          title: "Babii J",
-          note: "Signed Slip-N-Slide rapper out of Glenwood, Panama City, FL. Opened for Yung Bleu and Kevin Gates; collaborated with Lil Baby and Fredo Bang.",
-          links: [{ label: "Fly to Babii J's Glenwood Block →", go: "artist-babiij" }]
+          id: "grp-trina", x: 0.21, y: 0.24, mobileFocus: 0.21, picker: "Trina", label: "Trina", short: "Trina", kind: "door", go: "artist-trina",
+          eyebrow: "SIGNED ARTIST · DIAMOND PRINCESS",
+          title: "Trina",
+          note: "Miami's Diamond Princess at her studio mic overlooking Biscayne Bay. Active founding royalty alongside Trick Daddy.",
+          links: [
+            { label: "Fly to Trina's Miami Beach Vault →", go: "artist-trina" },
+            { label: "TNT Duo Stage", go: "artist-tnt" }
+          ]
         },
         {
-          id: "lead-tyte", x: 0.548, y: 0.360, mobileFocus: 0.54, picker: "TYTE", label: "TYTE · Lead", short: "TYTE", kind: "lead", go: "artist-tyte",
-          eyebrow: "SIGNED ARTIST · BREAKOUT LEAD",
-          title: "TYTE",
-          note: "Leading Slip-N-Slide's modern wave at the SSL console behind his breakout single 'Major.'",
-          links: [{ label: "Fly to TYTE's Brickell Control Room →", go: "artist-tyte" }]
-        },
-        {
-          id: "grp-sebastian", x: 0.665, y: 0.235, mobileFocus: 0.65, picker: "Sebastian", label: "Sebastian Mikael", short: "Sebastian", kind: "door", go: "artist-sebastian",
+          id: "grp-sebastian", x: 0.39, y: 0.25, mobileFocus: 0.39, picker: "Sebastian", label: "Sebastian Mikael", short: "Sebastian", kind: "door", go: "artist-sebastian",
           eyebrow: "SIGNED ARTIST · R&B / SOUL",
           title: "Sebastian Mikael",
           note: "Stockholm-born, Miami-backed singer-songwriter and guitarist bringing warm analog soul to the Slip-N-Slide roster.",
           links: [{ label: "Fly to Sebastian's Analog Loft →", go: "artist-sebastian" }]
         },
         {
-          id: "grp-teenear", x: 0.752, y: 0.285, mobileFocus: 0.75, picker: "Teenear", label: "Teenear", short: "Teenear", kind: "door", go: "artist-teenear",
+          id: "lead-tyte", x: 0.48, y: 0.44, mobileFocus: 0.48, picker: "TYTE", label: "TYTE · Lead", short: "TYTE", kind: "lead", go: "artist-tyte",
+          eyebrow: "SIGNED ARTIST · BREAKOUT LEAD",
+          title: "TYTE",
+          note: "Leading Slip-N-Slide's modern wave at the central SSL console behind his breakout single 'Major.'",
+          links: [{ label: "Fly to TYTE's Brickell Control Room →", go: "artist-tyte" }]
+        },
+        {
+          id: "grp-teenear", x: 0.59, y: 0.28, mobileFocus: 0.59, picker: "Teenear", label: "Teenear", short: "Teenear", kind: "door", go: "artist-teenear",
           eyebrow: "SIGNED ARTIST · R&B",
           title: "Teenear",
-          note: "Seated at the grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide alongside records with Lil Baby and Wale.",
+          note: "Singing beside the white grand piano. Released 'Moment' featuring Rick Ross on Slip-N-Slide alongside records with Lil Baby and Wale.",
           links: [{ label: "Fly to Teenear's Conservatory →", go: "artist-teenear" }]
         },
         {
-          id: "grp-mike", x: 0.905, y: 0.190, mobileFocus: 0.88, picker: "Mike Smiff", label: "Mike Smiff", short: "Mike Smiff", kind: "door", go: "artist-mike",
+          id: "grp-mike", x: 0.79, y: 0.37, mobileFocus: 0.79, picker: "Mike Smiff", label: "Mike Smiff", short: "Mike Smiff", kind: "door", go: "artist-mike",
           eyebrow: "SIGNED ARTIST · SOUTH MIAMI",
           title: "Mike Smiff",
           note: "The Voice of the Voiceless. Known for 'Chase Dis Money,' 'All Gas No Brakes Vol. 3,' and 'Paradise' with Trick Daddy and Trina.",
           links: [{ label: "Fly to Mike Smiff's Wynwood Courtyard →", go: "artist-mike" }]
+        },
+        {
+          id: "grp-babii", x: 0.91, y: 0.22, mobileFocus: 0.89, picker: "Babii J", label: "Babii J", short: "Babii J", kind: "door", go: "artist-babiij",
+          eyebrow: "SIGNED ARTIST · PANAMA CITY, FL",
+          title: "Babii J",
+          note: "Signed Slip-N-Slide rapper out of Glenwood, Panama City, FL. Opened for Yung Bleu and Kevin Gates; collaborated with Lil Baby and Fredo Bang.",
+          links: [{ label: "Fly to Babii J's Glenwood Block →", go: "artist-babiij" }]
         }
       ]
     },
-
     "legacy-hall": {
       backTo: "lobby",
       backLabel: "← HQ Lobby",

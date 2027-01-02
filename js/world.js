@@ -1777,8 +1777,8 @@
     introOverlay.hidden = false;
     introVideo.classList.remove("is-ready");
     const mobIntro = isPortraitPhone();
-    introVideo.poster = mobIntro ? "assets/plates/ocean-drive-mobile.jpg" : "assets/plates/ocean-drive.jpg";
-    introVideo.src = mobIntro ? "assets/video/intro-arrival-mobile.mp4?v=31" : "assets/video/intro-arrival.mp4?v=31";
+    introVideo.poster = "assets/plates/ocean-drive.jpg?v=34";
+    introVideo.src = "assets/video/intro-arrival.mp4?v=34";
     introVideo.currentTime = 0;
 
     // Set beat 0 immediately so there's zero blank screen
