@@ -282,7 +282,7 @@ window.SNS_DATA = {
       backLabel: "← Ocean Drive",
       mobileFocus: 0.542,
       plate: "assets/plates/origin-story.jpg",
-      livingStill: true,
+      video: "assets/video/artist-trick.mp4?v=33",
       oneWayPush: true,
       eyebrow: "ERA I · 1994: THE GRIND · IN TED LUCAS'S OWN WORDS",
       title: "The Promise to Hollywood",
@@ -362,7 +362,7 @@ window.SNS_DATA = {
       backLabel: "← HQ Lobby",
       mobileFocus: 0.25,
       plate: "assets/plates/all-artists.jpg",
-      livingStill: true,
+      video: "assets/video/artist-trina.mp4?v=33",
       eyebrow: "CURRENT ROSTER · 7 SIGNED ARTISTS · MIAMI PENTHOUSE",
       title: "The 305 Session",
       note: "All seven current Slip-N-Slide signed artists together overlooking Biscayne Bay. Select any artist to fly across the Miami-Dade aerial map into their personal studio.",
@@ -519,72 +519,63 @@ window.SNS_DATA = {
       backTo: "lobby",
       backLabel: "← HQ Lobby",
       mobileFocus: 0.65,
-      plate: "assets/plates/label-services.jpg",
-      livingStill: true,
+      plate: "assets/plates/label-services.jpg?v=33",
+      video: "assets/video/label-services.mp4?v=33",
       eyebrow: "EXECUTIVE COMMAND CENTER · LABEL-IN-A-BOX FOR TED LUCAS",
       title: "Built to Scale the Next 30 Years",
-      note: "From a 1994 trunk hustle to a modern digital empire. Select any growth pillar below to inspect the Gil Marketing Label-in-a-Box operating system.",
-      hint: "Select any pillar below to inspect the Label-in-a-Box system",
+      note: "From a 1994 trunk hustle to a modern digital empire. Select any of the five command stations in the room to inspect the Label-in-a-Box system.",
+      hint: "Select any station in the command office to inspect the Label-in-a-Box system",
       links: [
         { label: "1 · 3D Worlds", focus: "svc-worlds" },
-        { label: "2 · Clipping", focus: "svc-clipping" },
-        { label: "3 · Merch", focus: "svc-merch" },
-        { label: "4 · Sponsors", focus: "svc-sponsors" },
-        { label: "5 · Events", focus: "svc-events" },
-        { label: "6 · AI Ops", focus: "svc-ops" }
+        { label: "2 · Sponsors", focus: "svc-sponsors" },
+        { label: "3 · Clipping", focus: "svc-clipping" },
+        { label: "4 · Merch & Events", focus: "svc-merch" },
+        { label: "5 · AI Ops", focus: "svc-ops" }
       ],
       hotspots: [
         {
-          id: "svc-worlds", x: 0.14, y: 0.34, label: "1 · 3D Worlds", short: "1 · 3D Worlds", kind: "station",
-          eyebrow: "PILLAR I · IMMERSIVE RELEASES",
+          id: "svc-worlds", x: 0.14, y: 0.30, label: "1 · Global Reach", short: "1 · 3D Worlds", kind: "station",
+          eyebrow: "STATION I · GLOBAL REACH SCREEN",
           title: "Turnkey 3D World Per Album Drop",
           note: "Give every roster release its own browser-native cinematic world uniting living video, Shopify merch racks, and playable vinyl — zero app download required.",
-          links: [{ label: "See Live 305 Session →", go: "all-artists" }, { label: "Next: Clipping", focus: "svc-clipping" }]
+          links: [{ label: "See Live 305 Session →", go: "all-artists" }, { label: "Next: Sponsors", focus: "svc-sponsors" }]
         },
         {
-          id: "svc-clipping", x: 0.25, y: 0.34, label: "2 · Clipping", short: "2 · Clipping", kind: "station",
-          eyebrow: "PILLAR II · SHORT-FORM ENGINE",
-          title: "High-Retention Clipping & Daily Distribution",
-          note: "Turn studio sessions, classic Trick & Trina catalog moments, and new drops into viral short-form clip campaigns across TikTok, Reels, and Shorts.",
-          links: [{ label: "See TNT Cultural Stage →", go: "artist-tnt" }, { label: "Next: Merch", focus: "svc-merch" }]
-        },
-        {
-          id: "svc-merch", x: 0.36, y: 0.34, label: "3 · Merch", short: "3 · Merch", kind: "station",
-          eyebrow: "PILLAR III · DIRECT-TO-FAN COMMERCE",
-          title: "Merch Drops & Live Shopify Sync",
-          note: "Design limited capsule collections and connect live Shopify inventory straight into interactive 3D boutiques so fans buy where they discover.",
-          links: [{ label: "Open Live Merch Boutique →", go: "merch-boutique" }, { label: "Next: Sponsors", focus: "svc-sponsors" }]
-        },
-        {
-          id: "svc-sponsors", x: 0.14, y: 0.48, label: "4 · Sponsors", short: "4 · Sponsors", kind: "station",
-          eyebrow: "PILLAR IV · PARTNERSHIPS",
-          title: "Outbound Outreach, Brand & Sponsor Deals",
+          id: "svc-sponsors", x: 0.19, y: 0.61, label: "2 · Plaques & Deals", short: "2 · Sponsors", kind: "station",
+          eyebrow: "STATION II · CREDENZA & LEDGERS",
+          title: "Brand Partnerships & Sponsor Deals",
           note: "Targeted founder-level outreach packaging Slip-N-Slide's 30-year Miami cultural authority into recurring brand sponsorships and commercial partnerships.",
-          links: [{ label: "Explore Legacy Hall →", go: "legacy-hall" }, { label: "Next: Events", focus: "svc-events" }]
+          links: [{ label: "Explore Legacy Hall →", go: "legacy-hall" }, { label: "Next: Clipping", focus: "svc-clipping" }]
         },
         {
-          id: "svc-events", x: 0.25, y: 0.48, label: "5 · Events", short: "5 · Events", kind: "station",
-          eyebrow: "PILLAR V · PACKAGES & ACTIVATIONS",
-          title: "Label Deals, Packages & Live Events",
-          note: "Custom release packages, artist rollout campaigns, Art Week / Miami activations, and VIP event sponsorships structured to drive immediate revenue.",
-          links: [{ label: "Listen in Vinyl Room →", go: "vinyl-shop" }, { label: "Next: AI Ops", focus: "svc-ops" }]
+          id: "svc-clipping", x: 0.34, y: 0.80, label: "3 · Global Table", short: "3 · Clipping", kind: "station",
+          eyebrow: "STATION III · INLAID MAP TABLE",
+          title: "High-Retention Clipping & Distribution",
+          note: "Turn studio sessions, classic Trick & Trina catalog moments, and new drops into viral short-form clip campaigns across TikTok, Reels, and Shorts.",
+          links: [{ label: "See TNT Cultural Stage →", go: "artist-tnt" }, { label: "Next: Merch & Events", focus: "svc-merch" }]
         },
         {
-          id: "svc-ops", x: 0.36, y: 0.48, label: "6 · AI Ops", short: "6 · AI Ops", kind: "station",
-          eyebrow: "PILLAR VI · ALWAYS-ON INFRASTRUCTURE",
-          title: "Automated Release Ops & Catalog Monetization",
+          id: "svc-merch", x: 0.48, y: 0.68, label: "4 · Drops & Events", short: "4 · Merch", kind: "station",
+          eyebrow: "STATION IV · COMMAND TABLE CONSOLE",
+          title: "Merch Drops, Shopify Sync & Live Events",
+          note: "Design limited capsule collections wired directly into interactive 3D boutiques, paired with Art Week and Miami VIP activations that drive immediate revenue.",
+          links: [{ label: "Open Live Merch Boutique →", go: "merch-boutique" }, { label: "Next: AI Ops", focus: "svc-ops" }]
+        },
+        {
+          id: "svc-ops", x: 0.93, y: 0.30, label: "5 · Label Services", short: "5 · AI Ops", kind: "station",
+          eyebrow: "STATION V · LABEL SERVICES SCREEN",
+          title: "Automated Release Ops & Catalog Engine",
           note: "Round-the-clock artist intake, press kits, streaming milestone alerts, and catalog revitalization keeping every Slip-N-Slide artist moving without overhead.",
           links: [{ label: "Return to HQ Lobby →", go: "lobby" }]
         }
       ]
     },
-
     "artist-trick": {
       backTo: "all-artists",
       backLabel: "← 305 Session",
       mobileFocus: 0.58,
       plate: "assets/plates/artist-trick.jpg",
-      livingStill: true,
+      video: "assets/video/artist-tyte.mp4?v=33",
       eyebrow: "LIBERTY CITY · CAROL CITY ROOTS MEET LUXURY",
       title: "Trick Daddy",
       note: "The voice that launched Slip-N-Slide in 1994. Liberty City brick meets multi-platinum gold — writing 'Based on a True Story' by hand and carrying the 305 worldwide.",
@@ -615,7 +606,7 @@ window.SNS_DATA = {
       backLabel: "← 305 Session",
       mobileFocus: 0.5,
       plate: "assets/plates/artist-trina.jpg",
-      livingStill: true,
+      video: "assets/video/artist-mike.mp4?v=33",
       eyebrow: "MIAMI BEACH · DIAMOND PRINCESS VAULT",
       title: "Trina",
       note: "Liberty City's Diamond Princess. Once Ted Lucas signed Trina after 'Nann,' he said it was game over — and she still sets the blueprint for Miami royalty.",
@@ -640,7 +631,7 @@ window.SNS_DATA = {
       backLabel: "← 305 Session",
       mobileFocus: 0.43,
       plate: "assets/plates/artist-tnt.jpg?v=31",
-      livingStill: true,
+      video: "assets/video/artist-teenear.mp4?v=33",
       eyebrow: "FEATURED CULTURAL PILLAR · MIAMI ROYALTY",
       title: "TNT — Trick Daddy & Trina",
       note: "The two founding titans who built Slip-N-Slide from the pavement up and still carry the label's torch today — from 'Nann' in 1998 to their 2026 Slip-N-Slide remix.",
@@ -665,7 +656,7 @@ window.SNS_DATA = {
       backLabel: "← 305 Session",
       mobileFocus: 0.5,
       plate: "assets/plates/artist-tyte.jpg",
-      livingStill: true,
+      video: "assets/video/artist-sebastian.mp4?v=33",
       eyebrow: "BRICKELL · SSL CONTROL TOWER",
       title: "TYTE",
       note: "Leading Slip-N-Slide's modern wave from his Brickell SSL control room behind his breakout single 'Major.'",
@@ -689,7 +680,7 @@ window.SNS_DATA = {
       backLabel: "← 305 Session",
       mobileFocus: 0.42,
       plate: "assets/plates/artist-mike.jpg",
-      livingStill: true,
+      video: "assets/video/artist-babiij.mp4?v=33",
       eyebrow: "WYNWOOD WALLS · COURTYARD STUDIO",
       title: "Mike Smiff",
       note: "The Voice of the Voiceless. Signed to Slip-N-Slide in 2017 behind his breakout 'Chase Dis Money,' 'All Gas No Brakes Vol. 3,' and 'Paradise' with Trick Daddy and Trina.",
