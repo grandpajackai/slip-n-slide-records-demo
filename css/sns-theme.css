@@ -1143,35 +1143,7 @@ html.is-portrait-phone .edge-right span { transform: rotate(45deg); }
 }
 
 
-/* ==================== v4 Polish: Living Still Shimmer, Clean Scrim, Zero Overlap, Zero Double Title ==================== */
-.living-shimmer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  overflow: hidden;
-  mix-blend-mode: screen;
-}
-.living-shimmer::before {
-  content: "";
-  position: absolute;
-  top: -20%;
-  left: -60%;
-  width: 55%;
-  height: 140%;
-  background: linear-gradient(108deg, rgba(255, 214, 150, 0) 0%, rgba(255, 214, 150, 0.085) 48%, rgba(255, 238, 195, 0.03) 62%, rgba(255, 214, 150, 0) 100%);
-  transform: skewX(-16deg) translateX(0%);
-  animation: snsForwardLightSweep 14s linear infinite;
-}
-@keyframes snsForwardLightSweep {
-  0%   { transform: skewX(-16deg) translateX(0%); opacity: 0; }
-  10%  { opacity: 1; }
-  85%  { opacity: 1; }
-  100% { transform: skewX(-16deg) translateX(360%); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .living-shimmer::before { animation: none; opacity: 0; }
-}
+/* ==================== v4 Polish: Clean Scrim, Zero Overlap, Zero Double Title ==================== */
 
 /* Fade Miami aerial HUD out before destination #caption fades in (prevents duplicate artist title) */
 .miami-switch.is-hud-out .miami-switch-hud {

@@ -1410,14 +1410,11 @@
     if (lobbyPicker) lobbyPicker.hidden = sceneId !== "lobby";
     updateArtistPicker();
     plate.classList.toggle("is-ambient-breathe", !!sc.ambientBreathe);
-    plate.classList.toggle("is-living-still", !!sc.livingStill);
     plate.classList.remove("is-one-way-push");
     if (sc.oneWayPush) {
       void plate.offsetWidth;
       plate.classList.add("is-one-way-push");
     }
-    const livingShimmer = document.getElementById("living-shimmer");
-    if (livingShimmer) livingShimmer.hidden = !sc.livingStill;
     plate.src = media.plate;
     const backdrop = document.getElementById("scene-backdrop");
     if (backdrop) backdrop.style.backgroundImage = 'url("' + media.plate + '")';
