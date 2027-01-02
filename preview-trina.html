@@ -11,6 +11,13 @@
   <link rel="stylesheet" href="css/world.css?v=32" />
   <link rel="stylesheet" href="css/sns-theme.css?v=32" />
   <style>
+    #camera,
+    #frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
     .pilot-video {
       position: absolute;
       inset: 0;
@@ -93,7 +100,7 @@
     <a class="quiet-link back-link" href="./" style="opacity:1;pointer-events:auto;">← Live World</a>
 
     <div class="pilot-controls" aria-label="Pilot preview controls">
-      <span id="pilot-state" class="pilot-state">Playing · Forward</span>
+      <span id="pilot-state" class="pilot-state">Forward · 5s</span>
       <button id="btn-replay" type="button">Replay</button>
       <button id="btn-hold" type="button">Hold Still</button>
     </div>
@@ -130,7 +137,7 @@
         clearHold();
         manualHold = false;
         btnHold.textContent = "Hold Still";
-        stateEl.textContent = "Playing · Forward";
+        stateEl.textContent = "Forward · 5s";
         try {
           video.currentTime = 0;
         } catch {}
@@ -141,7 +148,7 @@
       function holdOnFinalFrame() {
         clearHold();
         video.pause();
-        stateEl.textContent = "Holding · Exact Frame";
+        stateEl.textContent = "Hold · Still";
       }
 
       video.addEventListener("loadeddata", () => {
@@ -151,7 +158,7 @@
 
       video.addEventListener("ended", () => {
         // Exact final frame stays painted on screen — zero swap, zero flash, zero shimmer
-        stateEl.textContent = "Holding · Exact Frame (3.5s)";
+        stateEl.textContent = "Hold · 3.5s";
         if (!manualHold) {
           clearHold();
           holdTimer = setTimeout(() => {
